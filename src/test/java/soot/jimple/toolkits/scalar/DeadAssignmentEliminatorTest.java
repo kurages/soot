@@ -2,6 +2,7 @@ package soot.jimple.toolkits.scalar;
 
 import static org.junit.Assert.assertEquals;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
@@ -32,6 +33,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import soot.ArrayType;
+import soot.ByteType;
 import soot.DoubleType;
 import soot.G;
 import soot.IntType;
@@ -43,6 +45,7 @@ import soot.SootClass;
 import soot.SootMethod;
 import soot.Unit;
 import soot.UnitPatchingChain;
+import soot.VoidType;
 import soot.jimple.Jimple;
 import soot.jimple.JimpleBody;
 import soot.jimple.NullConstant;
@@ -207,5 +210,48 @@ public class DeadAssignmentEliminatorTest {
     assertEquals(addition, it.next());
     assertEquals(ret, it.next());
     assertEquals(4, units.size());
+  }
+
+  /**
+   * Tests if the eliminator keeps checked expressions, which can throw an exception on overflow.
+   */
+  @Test
+  public void keepCheckedExpressions() {
+    // create test method and body
+    SootClass cl = new SootClass("TestClass", Modifier.PUBLIC);
+    SootMethod method = new SootMethod("testMethod", Collections.singletonList(IntType.v()), VoidType.v(), Modifier.PUBLIC);
+    cl.addMethod(method);
+    JimpleBody body = Jimple.v().newBody(method);
+    method.setActiveBody(body);
+
+    // create locals
+    Chain<Local> locals = body.getLocals();
+    Local a = Jimple.v().newLocal("a", IntType.v());
+    locals.add(a);
+    Local b = Jimple.v().newLocal("b", IntType.v());
+    locals.add(b);
+    Local c = Jimple.v().newLocal("c", ByteType.v());
+    locals.add(c);
+
+    // create code
+    UnitPatchingChain units = body.getUnits();
+    Unit identity0 = Jimple.v().newIdentityStmt(a, Jimple.v().newParameterRef(IntType.v(), 0));
+    units.add(identity0);
+    Unit add = Jimple.v().newAssignStmt(b, Jimple.v().newCheckedAddExpr(a, a));
+    units.add(add);
+    Unit sub = Jimple.v().newAssignStmt(b, Jimple.v().newCheckedSubExpr(a, a));
+    units.add(sub);
+    Unit mul = Jimple.v().newAssignStmt(b, Jimple.v().newCheckedMulExpr(a, a));
+    units.add(mul);
+    Unit cast = Jimple.v().newAssignStmt(c, Jimple.v().newCheckedCastExpr(a, ByteType.v()));
+    units.add(cast);
+    Unit ret = Jimple.v().newReturnVoidStmt();
+    units.add(ret);
+
+    // execute transform
+    DeadAssignmentEliminator.v().internalTransform(body, "testPhase", Collections.emptyMap());
+
+    // check resulting code (checked expressions should be preserved)
+    assertEquals(Arrays.asList(identity0, add, sub, mul, cast, ret), new ArrayList<>(units));
   }
 }

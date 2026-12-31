@@ -71,6 +71,7 @@ import soot.jimple.NopStmt;
 import soot.jimple.NullConstant;
 import soot.jimple.RemExpr;
 import soot.jimple.Stmt;
+import soot.jimple.internal.ICheckedExpr;
 import soot.jimple.toolkits.callgraph.CallGraph;
 import soot.options.Options;
 import soot.tagkit.TagManager;
@@ -169,7 +170,10 @@ public class DeadAssignmentEliminator extends BodyTransformer {
             checkInvoke = as.containsInvokeExpr();
           }
 
-          if (rhs instanceof CastExpr) {
+          if (rhs instanceof ICheckedExpr) {
+            // ICheckedExpr : can throw an exception on overflow
+            isEssential = true;
+          } else if (rhs instanceof CastExpr) {
             // CastExpr : can trigger ClassCastException, but null-casts never fail
             CastExpr ce = (CastExpr) rhs;
             Type t = ce.getCastType();
