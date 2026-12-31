@@ -20,6 +20,43 @@ namespace Soot.SystemTest.Dotnet
             }
         }
 
+        /// <summary>
+        /// The compiler subtracts the first key and uses a jump table.
+        /// </summary>
+        public static int UnsignedTable(uint value)
+        {
+            switch (value)
+            {
+                case 0x7FFFFFFE: return 1;
+                case 0x7FFFFFFF: return 2;
+                case 0x80000000: return 3;
+                case 0x80000001: return 4;
+                case 0x80000002: return 5;
+                case 0x80000003: return 6;
+                default: return 0;
+            }
+        }
+
+        public enum LongEnum : long
+        {
+            One = 1,
+            Large = 4294967297,
+            Larger = 20000000000,
+            Largest = 30000000000
+        }
+
+        public static int LongEnumKeys(LongEnum value)
+        {
+            switch (value)
+            {
+                case LongEnum.One: return 1;
+                case LongEnum.Large: return 2;
+                case LongEnum.Larger: return 3;
+                case LongEnum.Largest: return 4;
+                default: return 0;
+            }
+        }
+
         public static int UnsignedLongKeys(ulong value)
         {
             switch (value)

@@ -3636,7 +3636,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
 
     /**
      * <pre>
-     * CONV LDLEN UNBOXANY
+     * CONV LDLEN UNBOXANY SWITCH (type of the key)
      * </pre>
      *
      * <code>.IlInstructionMsg.IlStackType result_type = 27;</code>
@@ -3645,7 +3645,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
     int getResultTypeValue();
     /**
      * <pre>
-     * CONV LDLEN UNBOXANY
+     * CONV LDLEN UNBOXANY SWITCH (type of the key)
      * </pre>
      *
      * <code>.IlInstructionMsg.IlStackType result_type = 27;</code>
@@ -6700,7 +6700,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
     private int resultType_ = 0;
     /**
      * <pre>
-     * CONV LDLEN UNBOXANY
+     * CONV LDLEN UNBOXANY SWITCH (type of the key)
      * </pre>
      *
      * <code>.IlInstructionMsg.IlStackType result_type = 27;</code>
@@ -6711,7 +6711,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * CONV LDLEN UNBOXANY
+     * CONV LDLEN UNBOXANY SWITCH (type of the key)
      * </pre>
      *
      * <code>.IlInstructionMsg.IlStackType result_type = 27;</code>
@@ -11855,7 +11855,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       private int resultType_ = 0;
       /**
        * <pre>
-       * CONV LDLEN UNBOXANY
+       * CONV LDLEN UNBOXANY SWITCH (type of the key)
        * </pre>
        *
        * <code>.IlInstructionMsg.IlStackType result_type = 27;</code>
@@ -11866,7 +11866,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       }
       /**
        * <pre>
-       * CONV LDLEN UNBOXANY
+       * CONV LDLEN UNBOXANY SWITCH (type of the key)
        * </pre>
        *
        * <code>.IlInstructionMsg.IlStackType result_type = 27;</code>
@@ -11881,7 +11881,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       }
       /**
        * <pre>
-       * CONV LDLEN UNBOXANY
+       * CONV LDLEN UNBOXANY SWITCH (type of the key)
        * </pre>
        *
        * <code>.IlInstructionMsg.IlStackType result_type = 27;</code>
@@ -11894,7 +11894,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       }
       /**
        * <pre>
-       * CONV LDLEN UNBOXANY
+       * CONV LDLEN UNBOXANY SWITCH (type of the key)
        * </pre>
        *
        * <code>.IlInstructionMsg.IlStackType result_type = 27;</code>
@@ -11911,7 +11911,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       }
       /**
        * <pre>
-       * CONV LDLEN UNBOXANY
+       * CONV LDLEN UNBOXANY SWITCH (type of the key)
        * </pre>
        *
        * <code>.IlInstructionMsg.IlStackType result_type = 27;</code>

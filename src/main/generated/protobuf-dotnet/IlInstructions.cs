@@ -1364,7 +1364,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
     public const int ResultTypeFieldNumber = 27;
     private global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlStackType resultType_ = global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlStackType.NoneStackType;
     /// <summary>
-    /// CONV LDLEN UNBOXANY
+    /// CONV LDLEN UNBOXANY SWITCH (type of the key)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]

@@ -272,19 +272,22 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
                     break;
                 case SwitchInstruction i:
                     protoMsg.OpCode = IlInstructionMsg.Types.IlOpCode.Switch;
+                    var labels = SwitchLabels.Normalize(i.Sections.Select(section => section.Labels).ToArray(),
+                        i.Value.ResultType);
+                    var sections = i.Sections.Zip(labels, (section, keys) => (section.Body, Keys: keys)).ToArray();
                     // Together, the sections cover all possible keys, so any of them can be the default one. Use the
                     // largest: it contains the gaps between the cases.
-                    var defaultSection = i.Sections.OrderByDescending(section => section.Labels.Count())
-                        .FirstOrDefault();
+                    var defaultSection = sections.OrderByDescending(section => section.Keys.Count()).FirstOrDefault();
 
                     protoMsg.KeyInstr = VisitIlAst(i.Value);
-                    if (defaultSection != null)
+                    protoMsg.ResultType = EnumConverter.ToIlStackTypeEnum(i.Value.ResultType);
+                    if (defaultSection.Body != null)
                         protoMsg.DefaultInst = VisitIlAst(defaultSection.Body);
                     // Keep the intervals: a single one may contain billions of keys, e.g. for a binary search over
                     // the hash codes of strings.
-                    foreach (var (label, target) in i.Sections
-                                 .Where(section => section != defaultSection)
-                                 .SelectMany(section => section.Labels.Intervals.Select(l => (l, section.Body)))
+                    foreach (var (label, target) in sections
+                                 .Where(section => section.Body != defaultSection.Body)
+                                 .SelectMany(section => section.Keys.Intervals.Select(l => (l, section.Body)))
                                  .OrderBy(pair => pair.l.Start))
                         protoMsg.SwitchSections.Add(new IlSwitchSectionMsg
                         {

@@ -25,13 +25,15 @@ package soot.dotnet;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.junit.Before;
 import org.junit.Test;
 
 import soot.Unit;
 import soot.Value;
+import soot.jimple.AssignStmt;
 import soot.jimple.ConditionExpr;
 import soot.jimple.EqExpr;
 import soot.jimple.GotoStmt;
@@ -45,7 +47,10 @@ import soot.jimple.LongConstant;
 import soot.jimple.LookupSwitchStmt;
 import soot.jimple.LtExpr;
 import soot.jimple.NeExpr;
+import soot.jimple.ParameterRef;
 import soot.jimple.ReturnStmt;
+import soot.jimple.StaticInvokeExpr;
+import soot.jimple.StringConstant;
 import soot.jimple.SwitchStmt;
 import soot.options.Options;
 
@@ -63,9 +68,10 @@ public class DotnetSwitchesTest extends AbstractDotnetTestingFramework {
   }
 
   /**
-   * Runs the body, which must only consist of jumps depending on the parameter, and returns its result.
+   * Runs the body, which must only consist of jumps and calls needed for a switch over strings, and returns its result.
    */
-  private static int run(JimpleBody b, long argument) {
+  private static int run(JimpleBody b, Object argument) {
+    Map<Value, Object> locals = new HashMap<>();
     Unit u = b.getUnits().getFirst();
     for (int steps = 0; steps < 1000; steps++) {
       if (u instanceof ReturnStmt) {
@@ -73,20 +79,28 @@ public class DotnetSwitchesTest extends AbstractDotnetTestingFramework {
       } else if (u instanceof GotoStmt) {
         u = ((GotoStmt) u).getTarget();
       } else if (u instanceof SwitchStmt) {
-        assertEquals("A switch has int keys only", (int) argument, argument);
-        u = ((SwitchStmt) u).getTargetForValue((int) argument);
-      } else if (u instanceof IfStmt && holds((ConditionExpr) ((IfStmt) u).getCondition(), argument)) {
+        long key = number(((SwitchStmt) u).getKey(), locals);
+        assertEquals("A switch has int keys only", (int) key, key);
+        u = ((SwitchStmt) u).getTargetForValue((int) key);
+      } else if (u instanceof IfStmt && holds((ConditionExpr) ((IfStmt) u).getCondition(), locals)) {
         u = ((IfStmt) u).getTarget();
       } else {
-        assertTrue("Unexpected statement " + u, u instanceof IfStmt || u instanceof IdentityStmt);
+        if (u instanceof IdentityStmt) {
+          assertTrue("Unexpected statement " + u, ((IdentityStmt) u).getRightOp() instanceof ParameterRef);
+          locals.put(((IdentityStmt) u).getLeftOp(), argument);
+        } else if (u instanceof AssignStmt) {
+          locals.put(((AssignStmt) u).getLeftOp(), value(((AssignStmt) u).getRightOp(), locals));
+        } else {
+          assertTrue("Unexpected statement " + u, u instanceof IfStmt);
+        }
         u = b.getUnits().getSuccOf(u);
       }
     }
     throw new AssertionError("No result in " + b);
   }
 
-  private static boolean holds(ConditionExpr condition, long argument) {
-    int c = Long.compare(value(condition.getOp1(), argument), value(condition.getOp2(), argument));
+  private static boolean holds(ConditionExpr condition, Map<Value, Object> locals) {
+    int c = Long.compare(number(condition.getOp1(), locals), number(condition.getOp2(), locals));
     if (condition instanceof EqExpr) {
       return c == 0;
     } else if (condition instanceof NeExpr) {
@@ -101,11 +115,42 @@ public class DotnetSwitchesTest extends AbstractDotnetTestingFramework {
     return c >= 0;
   }
 
-  private static long value(Value v, long argument) {
+  private static long number(Value v, Map<Value, Object> locals) {
+    return ((Number) value(v, locals)).longValue();
+  }
+
+  private static Object value(Value v, Map<Value, Object> locals) {
     if (v instanceof IntConstant) {
       return ((IntConstant) v).value;
+    } else if (v instanceof LongConstant) {
+      return ((LongConstant) v).value;
+    } else if (v instanceof StringConstant) {
+      return ((StringConstant) v).value;
+    } else if (v instanceof StaticInvokeExpr) {
+      StaticInvokeExpr call = (StaticInvokeExpr) v;
+      Object first = value(call.getArg(0), locals);
+      switch (call.getMethodRef().getName()) {
+        case "ComputeStringHash":
+          return hash((String) first);
+        case "op_Equality":
+          return first.equals(value(call.getArg(1), locals)) ? 1 : 0;
+        default:
+          throw new AssertionError("Unexpected call " + v);
+      }
     }
-    return v instanceof LongConstant ? ((LongConstant) v).value : argument;
+    assertTrue("Unknown value " + v, locals.containsKey(v));
+    return locals.get(v);
+  }
+
+  /**
+   * The hash code (FNV-1a) used by the C# compiler.
+   */
+  private static int hash(String s) {
+    int hash = (int) 2166136261L;
+    for (char c : s.toCharArray()) {
+      hash = (hash ^ c) * 16777619;
+    }
+    return hash;
   }
 
   /**
@@ -146,7 +191,14 @@ public class DotnetSwitchesTest extends AbstractDotnetTestingFramework {
   }
 
   @Test
+  public void unsignedTableAcrossSignBoundary() {
+    assertResults("UnsignedTable", 0x7FFFFFFD, 0, 0x7FFFFFFE, 1, 0x7FFFFFFF, 2, (int) 0x80000000L, 3, (int) 0x80000001L, 4,
+        (int) 0x80000002L, 5, (int) 0x80000003L, 6, (int) 0x80000004L, 0, 0, 0, -1, 0);
+  }
+
+  @Test
   public void longKeysAreNotTruncated() {
+    assertResults("LongEnumKeys", 1, 1, 4294967297L, 2, 20000000000L, 3, 30000000000L, 4, 0, 0);
     assertResults("LongKeys", 1, 1, 10000000000L, 2, 20000000000L, 3, 30000000000L, 4, 4294967297L, 0, -1, 0);
     assertResults("UnsignedLongKeys", 1, 1, 4294967297L, 2, Long.MIN_VALUE, 3, Long.MIN_VALUE + 1, 0, Long.MAX_VALUE, 0, -1,
         4, -2, 0, 20000000000L, 5, 30000000000L, 6, 40000000000L, 7);
@@ -156,11 +208,12 @@ public class DotnetSwitchesTest extends AbstractDotnetTestingFramework {
   public void stringHashesKeepAllCases() {
     JimpleBody b = body(testClass("Switches"), "Strings", 1);
 
-    LookupSwitchStmt s = assertUnit(b, LookupSwitchStmt.class);
-    List<IntConstant> keys = s.getLookupValues();
-    assertEquals(9, keys.size());
-    for (int i = 1; i <= 9; i++) {
-      assertJimple(b, "return " + i);
+    assertEquals(9, assertUnit(b, LookupSwitchStmt.class).getLookupValues().size());
+    String[] cases = { "aa", "ab", "ac", "ba", "bb", "bc", "ca", "cb", "cc" };
+    for (int i = 0; i < cases.length; i++) {
+      assertEquals(cases[i], i + 1, run(b, cases[i]));
     }
+    assertEquals(0, run(b, "dd"));
+    assertEquals(0, run(b, ""));
   }
 }

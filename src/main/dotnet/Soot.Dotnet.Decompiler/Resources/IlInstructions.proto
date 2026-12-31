@@ -253,7 +253,7 @@ message IlInstructionMsg {
   // CONV CASTCLASS ISINST BOX UNBOXANY
   IlInstructionMsg argument = 29;
 
-  // CONV LDLEN UNBOXANY
+  // CONV LDLEN UNBOXANY SWITCH (type of the key)
   IlStackType result_type = 27;
   
   // NEWARR LDELEMA
