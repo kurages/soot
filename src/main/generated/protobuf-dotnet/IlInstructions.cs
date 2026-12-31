@@ -3642,7 +3642,8 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
   }
 
   /// <summary>
-  /// All keys from label to end_label (both inclusive) lead to the target
+  /// All keys from label to end_label (both inclusive) lead to the target. Both sides of the bridge are always
+  /// released together, so end_label is always set.
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class IlSwitchSectionMsg : pb::IMessage<IlSwitchSectionMsg>

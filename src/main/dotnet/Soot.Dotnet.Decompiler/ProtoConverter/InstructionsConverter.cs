@@ -272,10 +272,10 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
                     break;
                 case SwitchInstruction i:
                     protoMsg.OpCode = IlInstructionMsg.Types.IlOpCode.Switch;
-                    // Together, the sections cover all possible keys. The section with the unbounded intervals is the
-                    // default one; its other intervals are the gaps between the cases.
-                    var defaultSection = i.Sections.FirstOrDefault(section => section.Labels.Intervals.Any(label =>
-                        label.Start == long.MinValue || label.InclusiveEnd == long.MaxValue));
+                    // Together, the sections cover all possible keys, so any of them can be the default one. Use the
+                    // largest: it contains the gaps between the cases.
+                    var defaultSection = i.Sections.OrderByDescending(section => section.Labels.Count())
+                        .FirstOrDefault();
 
                     protoMsg.KeyInstr = VisitIlAst(i.Value);
                     if (defaultSection != null)

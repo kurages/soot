@@ -5,35 +5,47 @@ namespace Soot.SystemTest.Dotnet
     /// </summary>
     public class Switches
     {
-        // Same shape as the binary search over string hash codes that compilers generate.
-        public static int BinarySearch(uint hash)
+        public static int UnsignedKeys(uint value)
         {
-            if (hash <= 2000000000u)
+            switch (value)
             {
-                if (hash == 1000000000u)
-                {
-                    return 1;
-                }
-
-                if (hash == 2000000000u)
-                {
-                    return 2;
-                }
+                case 0: return 1;
+                case 0x7FFFFFFF: return 2;
+                case 0x80000000: return 3;
+                case 0xFFFFFFFF: return 4;
+                case 77: return 5;
+                case 1000: return 6;
+                case 5000: return 7;
+                default: return 0;
             }
-            else
+        }
+
+        public static int UnsignedLongKeys(ulong value)
+        {
+            switch (value)
             {
-                if (hash == 3000000000u)
-                {
-                    return 3;
-                }
-
-                if (hash == 4000000000u)
-                {
-                    return 4;
-                }
+                case 1: return 1;
+                case 4294967297: return 2;
+                case 0x8000000000000000: return 3;
+                case 0xFFFFFFFFFFFFFFFF: return 4;
+                case 20000000000: return 5;
+                case 30000000000: return 6;
+                case 40000000000: return 7;
+                default: return 0;
             }
+        }
 
-            return 0;
+        public static int SignedLimits(int value)
+        {
+            switch (value)
+            {
+                case int.MinValue: return 1;
+                case int.MaxValue: return 2;
+                case -1: return 3;
+                case >= 1000 and <= 1255: return 4;
+                case >= 2000 and <= 2256: return 5;
+                default: return 0;
+            }
         }
 
         public static int Ranges(int value)

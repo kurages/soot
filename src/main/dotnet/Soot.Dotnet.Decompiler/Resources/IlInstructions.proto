@@ -311,7 +311,8 @@ message IlTryCatchHandlerMsg {
   bool has_filter = 4;
 }
 
-// All keys from label to end_label (both inclusive) lead to the target
+// All keys from label to end_label (both inclusive) lead to the target. Both sides of the bridge are always
+// released together, so end_label is always set.
 message IlSwitchSectionMsg {
   int64 label = 1;
   IlInstructionMsg target_instr = 2;

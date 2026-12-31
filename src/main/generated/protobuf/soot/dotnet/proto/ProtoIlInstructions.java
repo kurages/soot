@@ -15846,7 +15846,8 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * All keys from label to end_label (both inclusive) lead to the target
+   * All keys from label to end_label (both inclusive) lead to the target. Both sides of the bridge are always
+   * released together, so end_label is always set.
    * </pre>
    *
    * Protobuf type {@code IlSwitchSectionMsg}
@@ -16131,7 +16132,8 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * All keys from label to end_label (both inclusive) lead to the target
+     * All keys from label to end_label (both inclusive) lead to the target. Both sides of the bridge are always
+     * released together, so end_label is always set.
      * </pre>
      *
      * Protobuf type {@code IlSwitchSectionMsg}

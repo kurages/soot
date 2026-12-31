@@ -29,6 +29,8 @@ import java.util.TreeMap;
 
 import soot.Body;
 import soot.LongType;
+import soot.UIntType;
+import soot.ULongType;
 import soot.Unit;
 import soot.Value;
 import soot.dotnet.exceptions.NoExpressionInstructionException;
@@ -43,6 +45,8 @@ import soot.jimple.NopStmt;
 public class CilSwitchInstruction extends AbstractCilnstruction {
   /** Largest number of keys of a single interval that are listed in a switch statement. */
   private static final int MAX_ENUMERATED_KEYS = 256;
+
+  private static final long MAX_UINT = 0xFFFFFFFFL;
 
   public CilSwitchInstruction(ProtoIlInstructions.IlInstructionMsg instruction, DotnetBody dotnetBody, CilBlock cilBlock) {
     super(instruction, dotnetBody, cilBlock);
@@ -107,21 +111,14 @@ public class CilSwitchInstruction extends AbstractCilnstruction {
    */
   private void addJumps(Body jb, Value key, List<Unit> targets, Unit defaultTarget) {
     Jimple j = Jimple.v();
-    boolean isLong = key.getType() instanceof LongType;
     TreeMap<Integer, Unit> keys = new TreeMap<>();
-
     for (int i = 0; i < targets.size(); i++) {
       ProtoIlInstructions.IlSwitchSectionMsg section = instruction.getSwitchSections(i);
-      long start = section.getLabel();
-      long end = section.getEndLabel();
-      if (isLong || end <= Integer.MAX_VALUE) {
-        addInterval(jb, key, start, end, targets.get(i), keys);
+      if (is64Bit(key)) {
+        // the labels are the signed values already, even if the key is unsigned
+        addInterval(jb, key, section.getLabel(), section.getEndLabel(), targets.get(i), keys);
       } else {
-        // unsigned keys: the upper half of the value range is negative in Jimple
-        if (start <= Integer.MAX_VALUE) {
-          addInterval(jb, key, start, Integer.MAX_VALUE, targets.get(i), keys);
-        }
-        addInterval(jb, key, (int) Math.max(start, Integer.MAX_VALUE + 1L), (int) end, targets.get(i), keys);
+        addIntIntervals(jb, key, section.getLabel(), section.getEndLabel(), targets.get(i), keys);
       }
     }
 
@@ -143,12 +140,37 @@ public class CilSwitchInstruction extends AbstractCilnstruction {
     }
   }
 
+  private static boolean is64Bit(Value key) {
+    return key.getType() instanceof LongType || key.getType() instanceof ULongType;
+  }
+
+  /**
+   * Restricts the interval to the values of a 32 bit key. Jimple compares the signed values, thus the upper half of the
+   * unsigned values is mapped to the negative ones.
+   */
+  private void addIntIntervals(Body jb, Value key, long start, long end, Unit target, Map<Integer, Unit> keys) {
+    boolean unsigned = key.getType() instanceof UIntType;
+    // unbounded intervals cover the value range of the type
+    if (start == Long.MIN_VALUE) {
+      start = unsigned ? 0 : Integer.MIN_VALUE;
+    }
+    if (end == Long.MAX_VALUE) {
+      end = unsigned ? MAX_UINT : Integer.MAX_VALUE;
+    }
+    if (start <= Integer.MAX_VALUE) {
+      addInterval(jb, key, start, Math.min(end, Integer.MAX_VALUE), target, keys);
+    }
+    if (end > Integer.MAX_VALUE) {
+      addInterval(jb, key, (int) Math.max(start, Integer.MAX_VALUE + 1L), (int) end, target, keys);
+    }
+  }
+
   /**
    * Adds the keys of a small interval to the map, and comparisons for any other interval to the body.
    */
   private void addInterval(Body jb, Value key, long start, long end, Unit target, Map<Integer, Unit> keys) {
     Jimple j = Jimple.v();
-    boolean isLong = key.getType() instanceof LongType;
+    boolean isLong = is64Bit(key);
     // the difference overflows for huge intervals
     if (!isLong && end - start >= 0 && end - start < MAX_ENUMERATED_KEYS) {
       for (long k = start; k <= end; k++) {
