@@ -34,6 +34,7 @@ import soot.Scene;
 import soot.Singletons;
 import soot.SootMethod;
 import soot.Type;
+import soot.Unit;
 import soot.UnknownType;
 import soot.Value;
 import soot.baf.ArrayLengthInst;
@@ -427,8 +428,8 @@ public class DotnetThrowAnalysis extends UnitThrowAnalysis {
   }
 
   @Override
-  protected ValueSwitch valueSwitch() {
-    return new UnitThrowAnalysis.ValueSwitch() {
+  protected ValueSwitch valueSwitch(Unit unit) {
+    return new UnitThrowAnalysis.ValueSwitch(unit) {
 
       @Override
       public void caseCheckedAddExpr(JCheckedAddExpr v) {
