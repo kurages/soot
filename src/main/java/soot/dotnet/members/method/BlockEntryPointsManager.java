@@ -30,7 +30,7 @@ import soot.Body;
 import soot.Unit;
 import soot.jimple.GotoStmt;
 import soot.jimple.IfStmt;
-import soot.jimple.TableSwitchStmt;
+import soot.jimple.SwitchStmt;
 
 /**
  * Part of DotnetBody Manager for entry points (leave, branch instructions) ILSpy AST Blocks are labeled with a string.
@@ -92,10 +92,10 @@ public class BlockEntryPointsManager {
         }
         ((IfStmt) unit).setTarget(unitToSwap);
       }
-      if (unit instanceof TableSwitchStmt) {
-        TableSwitchStmt tableSwitchStmt = (TableSwitchStmt) unit;
+      if (unit instanceof SwitchStmt) {
+        SwitchStmt switchStmt = (SwitchStmt) unit;
         // swap all targets from nop to selected target
-        List<Unit> targets = tableSwitchStmt.getTargets();
+        List<Unit> targets = switchStmt.getTargets();
         for (int i = 0; i < targets.size(); i++) {
           Unit target = targets.get(i);
           String entryPointString = gotoTargetsInBody.get(target);
@@ -106,11 +106,11 @@ public class BlockEntryPointsManager {
           if (unitToSwap == null) {
             continue;
           }
-          tableSwitchStmt.setTarget(i, unitToSwap);
+          switchStmt.setTarget(i, unitToSwap);
         }
 
         // swap default target
-        String entryPointStringDefault = gotoTargetsInBody.get(tableSwitchStmt.getDefaultTarget());
+        String entryPointStringDefault = gotoTargetsInBody.get(switchStmt.getDefaultTarget());
         if (entryPointStringDefault == null) {
           continue;
         }
@@ -118,7 +118,7 @@ public class BlockEntryPointsManager {
         if (unitToSwap == null) {
           continue;
         }
-        tableSwitchStmt.setDefaultTarget(unitToSwap);
+        switchStmt.setDefaultTarget(unitToSwap);
       }
     }
   }

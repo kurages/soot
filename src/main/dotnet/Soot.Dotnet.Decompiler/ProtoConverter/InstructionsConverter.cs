@@ -20,7 +20,6 @@
  * #L%
  */
 
-using System.Collections.Generic;
 using System.Linq;
 using ICSharpCode.Decompiler.IL;
 using ICSharpCode.Decompiler.TypeSystem;
@@ -273,28 +272,26 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
                     break;
                 case SwitchInstruction i:
                     protoMsg.OpCode = IlInstructionMsg.Types.IlOpCode.Switch;
-                    var sectionsDict = new SortedDictionary<long, ILInstruction>();
-                    ILInstruction defaultTargetInstr = null;
-                    foreach (var switchSection in i.Sections)
-                    {
-                        var targetInstruction = switchSection.Body;
-                        foreach (var label in switchSection.Labels.Intervals)
-                            if (label.InclusiveEnd.Equals(long.MaxValue)
-                                || label.Start.Equals(long.MinValue)) // check if min in range
-                                defaultTargetInstr = targetInstruction;
-                            else
-                                for (var l = label.Start; l < label.End; l++)
-                                    sectionsDict.Add(l, targetInstruction);
-                    }
+                    // Together, the sections cover all possible keys. The section with the unbounded intervals is the
+                    // default one; its other intervals are the gaps between the cases.
+                    var defaultSection = i.Sections.FirstOrDefault(section => section.Labels.Intervals.Any(label =>
+                        label.Start == long.MinValue || label.InclusiveEnd == long.MaxValue));
 
-                    // FILL Proto MSG
                     protoMsg.KeyInstr = VisitIlAst(i.Value);
-                    if (defaultTargetInstr != null)
-                        protoMsg.DefaultInst = VisitIlAst(defaultTargetInstr);
-                    foreach (var protoSection in
-                             sectionsDict.Select(pair =>
-                                 new IlSwitchSectionMsg { Label = pair.Key, TargetInstr = VisitIlAst(pair.Value) }))
-                        protoMsg.SwitchSections.Add(protoSection);
+                    if (defaultSection != null)
+                        protoMsg.DefaultInst = VisitIlAst(defaultSection.Body);
+                    // Keep the intervals: a single one may contain billions of keys, e.g. for a binary search over
+                    // the hash codes of strings.
+                    foreach (var (label, target) in i.Sections
+                                 .Where(section => section != defaultSection)
+                                 .SelectMany(section => section.Labels.Intervals.Select(l => (l, section.Body)))
+                                 .OrderBy(pair => pair.l.Start))
+                        protoMsg.SwitchSections.Add(new IlSwitchSectionMsg
+                        {
+                            Label = label.Start,
+                            EndLabel = label.InclusiveEnd,
+                            TargetInstr = VisitIlAst(target)
+                        });
                     break;
                 case LdFtn i:
                     protoMsg.OpCode = IlInstructionMsg.Types.IlOpCode.LdFtn;

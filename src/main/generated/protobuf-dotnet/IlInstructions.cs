@@ -125,11 +125,11 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
             "UkFSWRAOIpYBChRJbFRyeUNhdGNoSGFuZGxlck1zZxIiCgRib2R5GAEgASgL",
             "MhQuSWxCbG9ja0NvbnRhaW5lck1zZxIgCgh2YXJpYWJsZRgCIAEoCzIOLkls",
             "VmFyaWFibGVNc2cSJAoGZmlsdGVyGAMgASgLMhQuSWxCbG9ja0NvbnRhaW5l",
-            "ck1zZxISCgpoYXNfZmlsdGVyGAQgASgIIkwKEklsU3dpdGNoU2VjdGlvbk1z",
+            "ck1zZxISCgpoYXNfZmlsdGVyGAQgASgIIl8KEklsU3dpdGNoU2VjdGlvbk1z",
             "ZxINCgVsYWJlbBgBIAEoAxInCgx0YXJnZXRfaW5zdHIYAiABKAsyES5JbElu",
-            "c3RydWN0aW9uTXNnQlEKEXNvb3QuZG90bmV0LnByb3RvQhNQcm90b0lsSW5z",
-            "dHJ1Y3Rpb25zqgImU29vdC5Eb3RuZXQuRGVjb21waWxlci5Nb2RlbHMuUHJv",
-            "dG9idWZiBnByb3RvMw=="));
+            "c3RydWN0aW9uTXNnEhEKCWVuZF9sYWJlbBgDIAEoA0JRChFzb290LmRvdG5l",
+            "dC5wcm90b0ITUHJvdG9JbEluc3RydWN0aW9uc6oCJlNvb3QuRG90bmV0LkRl",
+            "Y29tcGlsZXIuTW9kZWxzLlByb3RvYnVmYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Soot.Dotnet.Decompiler.Models.Protobuf.AssemblyAllTypesReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -139,7 +139,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
             new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Parser, new[]{ "OpCode", "Method", "Arguments", "ValueInstruction", "LambdaFunction", "ValueConstantString", "ValueConstantInt64", "ValueConstantFloat", "ValueConstantDouble", "ValueConstantBool", "ValueConstantUint64", "ConstantType", "Target", "Type", "Field", "Variable", "Operator", "Sign", "Left", "Right", "TargetLabel", "ComparisonKind", "Condition", "TrueInst", "FalseInst", "Array", "ConversionKind", "InputType", "TargetType", "Argument", "ResultType", "Indices", "TryBlock", "Handlers", "FinallyBlock", "FaultBlock", "Body", "KeyInstr", "DefaultInst", "SwitchSections", "CheckForOverflow", "IsLeavingFunction" }, null, new[]{ typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlOpCode), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlBinaryNumericOperator), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlSign), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlComparisonKind), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlConversionKind), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlStackType), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlPrimitiveType) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlVariableMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlVariableMsg.Parser, new[]{ "Type", "Name", "HasInitialValue", "VariableKind" }, null, new[]{ typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlVariableMsg.Types.IlVariableKind) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlTryCatchHandlerMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlTryCatchHandlerMsg.Parser, new[]{ "Body", "Variable", "Filter", "HasFilter" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSwitchSectionMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSwitchSectionMsg.Parser, new[]{ "Label", "TargetInstr" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSwitchSectionMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSwitchSectionMsg.Parser, new[]{ "Label", "TargetInstr", "EndLabel" }, null, null, null, null)
           }));
     }
     #endregion
@@ -3641,6 +3641,9 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
 
   }
 
+  /// <summary>
+  /// All keys from label to end_label (both inclusive) lead to the target
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class IlSwitchSectionMsg : pb::IMessage<IlSwitchSectionMsg>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3678,6 +3681,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
     public IlSwitchSectionMsg(IlSwitchSectionMsg other) : this() {
       label_ = other.label_;
       targetInstr_ = other.targetInstr_ != null ? other.targetInstr_.Clone() : null;
+      endLabel_ = other.endLabel_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -3711,6 +3715,18 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       }
     }
 
+    /// <summary>Field number for the "end_label" field.</summary>
+    public const int EndLabelFieldNumber = 3;
+    private long endLabel_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long EndLabel {
+      get { return endLabel_; }
+      set {
+        endLabel_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -3728,6 +3744,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       }
       if (Label != other.Label) return false;
       if (!object.Equals(TargetInstr, other.TargetInstr)) return false;
+      if (EndLabel != other.EndLabel) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -3737,6 +3754,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       int hash = 1;
       if (Label != 0L) hash ^= Label.GetHashCode();
       if (targetInstr_ != null) hash ^= TargetInstr.GetHashCode();
+      if (EndLabel != 0L) hash ^= EndLabel.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -3763,6 +3781,10 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
         output.WriteRawTag(18);
         output.WriteMessage(TargetInstr);
       }
+      if (EndLabel != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(EndLabel);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -3781,6 +3803,10 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
         output.WriteRawTag(18);
         output.WriteMessage(TargetInstr);
       }
+      if (EndLabel != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(EndLabel);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -3796,6 +3822,9 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       }
       if (targetInstr_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(TargetInstr);
+      }
+      if (EndLabel != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(EndLabel);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -3817,6 +3846,9 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
           TargetInstr = new global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg();
         }
         TargetInstr.MergeFrom(other.TargetInstr);
+      }
+      if (other.EndLabel != 0L) {
+        EndLabel = other.EndLabel;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -3848,6 +3880,10 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
             input.ReadMessage(TargetInstr);
             break;
           }
+          case 24: {
+            EndLabel = input.ReadInt64();
+            break;
+          }
         }
       }
     #endif
@@ -3876,6 +3912,10 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
               TargetInstr = new global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg();
             }
             input.ReadMessage(TargetInstr);
+            break;
+          }
+          case 24: {
+            EndLabel = input.ReadInt64();
             break;
           }
         }

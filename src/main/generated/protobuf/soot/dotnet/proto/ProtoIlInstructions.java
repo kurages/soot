@@ -15837,8 +15837,18 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
      * <code>.IlInstructionMsg target_instr = 2;</code>
      */
     soot.dotnet.proto.ProtoIlInstructions.IlInstructionMsgOrBuilder getTargetInstrOrBuilder();
+
+    /**
+     * <code>int64 end_label = 3;</code>
+     * @return The endLabel.
+     */
+    long getEndLabel();
   }
   /**
+   * <pre>
+   * All keys from label to end_label (both inclusive) lead to the target
+   * </pre>
+   *
    * Protobuf type {@code IlSwitchSectionMsg}
    */
   public static final class IlSwitchSectionMsg extends
@@ -15918,6 +15928,17 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       return targetInstr_ == null ? soot.dotnet.proto.ProtoIlInstructions.IlInstructionMsg.getDefaultInstance() : targetInstr_;
     }
 
+    public static final int END_LABEL_FIELD_NUMBER = 3;
+    private long endLabel_ = 0L;
+    /**
+     * <code>int64 end_label = 3;</code>
+     * @return The endLabel.
+     */
+    @java.lang.Override
+    public long getEndLabel() {
+      return endLabel_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -15938,6 +15959,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(2, getTargetInstr());
       }
+      if (endLabel_ != 0L) {
+        output.writeInt64(3, endLabel_);
+      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -15949,6 +15973,10 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, getTargetInstr());
+      }
+      if (endLabel_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, endLabel_);
       }
       return size;
     }
@@ -15981,6 +16009,8 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         if (!getTargetInstr()
             .equals(other.getTargetInstr())) return false;
       }
+      if (getEndLabel()
+          != other.getEndLabel()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -15999,6 +16029,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         hash = (37 * hash) + TARGET_INSTR_FIELD_NUMBER;
         hash = (53 * hash) + getTargetInstr().hashCode();
       }
+      hash = (37 * hash) + END_LABEL_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getEndLabel());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -16097,6 +16130,10 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       return builder;
     }
     /**
+     * <pre>
+     * All keys from label to end_label (both inclusive) lead to the target
+     * </pre>
+     *
      * Protobuf type {@code IlSwitchSectionMsg}
      */
     public static final class Builder extends
@@ -16142,6 +16179,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
           targetInstrBuilder_.dispose();
           targetInstrBuilder_ = null;
         }
+        endLabel_ = 0L;
         return this;
       }
 
@@ -16185,6 +16223,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
               : targetInstrBuilder_.build();
           to_bitField0_ |= 0x00000001;
         }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.endLabel_ = endLabel_;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -16205,6 +16246,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         }
         if (other.hasTargetInstr()) {
           mergeTargetInstr(other.getTargetInstr());
+        }
+        if (other.getEndLabel() != 0L) {
+          setEndLabel(other.getEndLabel());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -16242,6 +16286,11 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
                 bitField0_ |= 0x00000002;
                 break;
               } // case 18
+              case 24: {
+                endLabel_ = input.readInt64();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -16408,6 +16457,38 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
           targetInstr_ = null;
         }
         return targetInstrBuilder_;
+      }
+
+      private long endLabel_ ;
+      /**
+       * <code>int64 end_label = 3;</code>
+       * @return The endLabel.
+       */
+      @java.lang.Override
+      public long getEndLabel() {
+        return endLabel_;
+      }
+      /**
+       * <code>int64 end_label = 3;</code>
+       * @param value The endLabel to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEndLabel(long value) {
+
+        endLabel_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 end_label = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEndLabel() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        endLabel_ = 0L;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:IlSwitchSectionMsg)
@@ -16619,11 +16700,11 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       "g\022\"\n\004body\030\001 \001(\0132\024.IlBlockContainerMsg\022 \n" +
       "\010variable\030\002 \001(\0132\016.IlVariableMsg\022$\n\006filte" +
       "r\030\003 \001(\0132\024.IlBlockContainerMsg\022\022\n\nhas_fil" +
-      "ter\030\004 \001(\010\"L\n\022IlSwitchSectionMsg\022\r\n\005label" +
+      "ter\030\004 \001(\010\"_\n\022IlSwitchSectionMsg\022\r\n\005label" +
       "\030\001 \001(\003\022\'\n\014target_instr\030\002 \001(\0132\021.IlInstruc" +
-      "tionMsgBQ\n\021soot.dotnet.protoB\023ProtoIlIns" +
-      "tructions\252\002&Soot.Dotnet.Decompiler.Model" +
-      "s.Protobufb\006proto3"
+      "tionMsg\022\021\n\tend_label\030\003 \001(\003BQ\n\021soot.dotne" +
+      "t.protoB\023ProtoIlInstructions\252\002&Soot.Dotn" +
+      "et.Decompiler.Models.Protobufb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -16671,7 +16752,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
     internal_static_IlSwitchSectionMsg_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_IlSwitchSectionMsg_descriptor,
-        new java.lang.String[] { "Label", "TargetInstr", });
+        new java.lang.String[] { "Label", "TargetInstr", "EndLabel", });
     descriptor.resolveAllFeaturesImmutable();
     soot.dotnet.proto.ProtoAssemblyAllTypes.getDescriptor();
   }

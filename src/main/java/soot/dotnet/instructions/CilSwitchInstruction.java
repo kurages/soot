@@ -2,6 +2,8 @@ package soot.dotnet.instructions;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 /*-
  * #%L
@@ -26,16 +28,22 @@ import java.util.List;
  */
 
 import soot.Body;
+import soot.LongType;
 import soot.Unit;
 import soot.Value;
 import soot.dotnet.exceptions.NoExpressionInstructionException;
 import soot.dotnet.members.method.DotnetBody;
 import soot.dotnet.proto.ProtoIlInstructions;
+import soot.jimple.Constant;
+import soot.jimple.IntConstant;
 import soot.jimple.Jimple;
+import soot.jimple.LongConstant;
 import soot.jimple.NopStmt;
-import soot.jimple.TableSwitchStmt;
 
 public class CilSwitchInstruction extends AbstractCilnstruction {
+  /** Largest number of keys of a single interval that are listed in a switch statement. */
+  private static final int MAX_ENUMERATED_KEYS = 256;
+
   public CilSwitchInstruction(ProtoIlInstructions.IlInstructionMsg instruction, DotnetBody dotnetBody, CilBlock cilBlock) {
     super(instruction, dotnetBody, cilBlock);
   }
@@ -44,9 +52,6 @@ public class CilSwitchInstruction extends AbstractCilnstruction {
   public void jimplify(Body jb) {
     CilInstruction cilExpr = CilInstructionFactory.fromInstructionMsg(instruction.getKeyInstr(), dotnetBody, cilBlock);
     Value key = cilExpr.jimplifyExpr(jb);
-    int lowIndex = (int) instruction.getSwitchSections(0).getLabel();
-    int highIndex = (int) instruction.getSwitchSections(instruction.getSwitchSectionsCount() - 1).getLabel();
-
     // default target
     Unit defaultInstruct = Jimple.v().newNopStmt(); // dummy
     switch (instruction.getDefaultInst().getOpCode()) {
@@ -74,7 +79,6 @@ public class CilSwitchInstruction extends AbstractCilnstruction {
       switch (section.getTargetInstr().getOpCode()) {
         case BRANCH:
           targets.add(nopStmt);
-          // dotnetBody.blockEntryPointsManager.gotoTargetsInBody.put(nopStmt, section.getTargetInstr().getTargetLabel());
           cilBlock.getDeclaredBlockContainer().blockEntryPointsManager.gotoTargetsInBody.put(nopStmt,
               section.getTargetInstr().getTargetLabel());
           break;
@@ -84,8 +88,6 @@ public class CilSwitchInstruction extends AbstractCilnstruction {
             targets.add(cilBlock.getDeclaredBlockContainer().getSkipBlockContainerStmt());
           } else {
             targets.add(nopStmt);
-            // dotnetBody.blockEntryPointsManager.gotoTargetsInBody.put(nopStmt, "END_" +
-            // section.getTargetInstr().getTargetLabel());
             dotnetBody.blockEntryPointsManager.gotoTargetsInBody.put(nopStmt, "RETURNLEAVE");
           }
           break;
@@ -95,8 +97,75 @@ public class CilSwitchInstruction extends AbstractCilnstruction {
       }
     }
 
-    TableSwitchStmt tableSwitchStmt = Jimple.v().newTableSwitchStmt(key, lowIndex, highIndex, targets, defaultInstruct);
-    jb.getUnits().add(tableSwitchStmt);
+    key = simplifyComplexExpression(jb, key);
+    addJumps(jb, key, targets, defaultInstruct);
+  }
+
+  /**
+   * Adds the jumps for all sections. Sections with few keys become a switch statement. The intervals of the other ones are
+   * checked before by comparing their bounds, since they may contain billions of keys.
+   */
+  private void addJumps(Body jb, Value key, List<Unit> targets, Unit defaultTarget) {
+    Jimple j = Jimple.v();
+    boolean isLong = key.getType() instanceof LongType;
+    TreeMap<Integer, Unit> keys = new TreeMap<>();
+
+    for (int i = 0; i < targets.size(); i++) {
+      ProtoIlInstructions.IlSwitchSectionMsg section = instruction.getSwitchSections(i);
+      long start = section.getLabel();
+      long end = section.getEndLabel();
+      if (isLong || end <= Integer.MAX_VALUE) {
+        addInterval(jb, key, start, end, targets.get(i), keys);
+      } else {
+        // unsigned keys: the upper half of the value range is negative in Jimple
+        if (start <= Integer.MAX_VALUE) {
+          addInterval(jb, key, start, Integer.MAX_VALUE, targets.get(i), keys);
+        }
+        addInterval(jb, key, (int) Math.max(start, Integer.MAX_VALUE + 1L), (int) end, targets.get(i), keys);
+      }
+    }
+
+    if (keys.isEmpty()) {
+      jb.getUnits().add(j.newGotoStmt(defaultTarget));
+      return;
+    }
+    List<Unit> keyTargets = new ArrayList<>(keys.values());
+    int low = keys.firstKey();
+    int high = keys.lastKey();
+    if ((long) high - low + 1 == keys.size()) {
+      jb.getUnits().add(j.newTableSwitchStmt(key, low, high, keyTargets, defaultTarget));
+    } else {
+      List<IntConstant> values = new ArrayList<>();
+      for (int k : keys.keySet()) {
+        values.add(IntConstant.v(k));
+      }
+      jb.getUnits().add(j.newLookupSwitchStmt(key, values, keyTargets, defaultTarget));
+    }
+  }
+
+  /**
+   * Adds the keys of a small interval to the map, and comparisons for any other interval to the body.
+   */
+  private void addInterval(Body jb, Value key, long start, long end, Unit target, Map<Integer, Unit> keys) {
+    Jimple j = Jimple.v();
+    boolean isLong = key.getType() instanceof LongType;
+    // the difference overflows for huge intervals
+    if (!isLong && end - start >= 0 && end - start < MAX_ENUMERATED_KEYS) {
+      for (long k = start; k <= end; k++) {
+        keys.put((int) k, target);
+      }
+    } else if (start == end) {
+      jb.getUnits().add(j.newIfStmt(j.newEqExpr(key, constant(start, isLong)), target));
+    } else {
+      NopStmt next = j.newNopStmt();
+      jb.getUnits().add(j.newIfStmt(j.newLtExpr(key, constant(start, isLong)), next));
+      jb.getUnits().add(j.newIfStmt(j.newLeExpr(key, constant(end, isLong)), target));
+      jb.getUnits().add(next);
+    }
+  }
+
+  private static Constant constant(long value, boolean isLong) {
+    return isLong ? LongConstant.v(value) : IntConstant.v((int) value);
   }
 
   @Override

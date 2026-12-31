@@ -311,7 +311,9 @@ message IlTryCatchHandlerMsg {
   bool has_filter = 4;
 }
 
+// All keys from label to end_label (both inclusive) lead to the target
 message IlSwitchSectionMsg {
   int64 label = 1;
   IlInstructionMsg target_instr = 2;
+  int64 end_label = 3;
 }
