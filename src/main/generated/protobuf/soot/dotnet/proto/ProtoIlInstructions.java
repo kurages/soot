@@ -88,6 +88,26 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
      */
     com.google.protobuf.ByteString
         getErrorBytes();
+
+    /**
+     * <pre>
+     * Path of the source file as recorded in the debug symbols, empty if unknown
+     * </pre>
+     *
+     * <code>string source_file = 4;</code>
+     * @return The sourceFile.
+     */
+    java.lang.String getSourceFile();
+    /**
+     * <pre>
+     * Path of the source file as recorded in the debug symbols, empty if unknown
+     * </pre>
+     *
+     * <code>string source_file = 4;</code>
+     * @return The bytes for sourceFile.
+     */
+    com.google.protobuf.ByteString
+        getSourceFileBytes();
   }
   /**
    * Protobuf type {@code IlFunctionMsg}
@@ -113,6 +133,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
     private IlFunctionMsg() {
       variables_ = java.util.Collections.emptyList();
       error_ = "";
+      sourceFile_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -248,6 +269,53 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       }
     }
 
+    public static final int SOURCE_FILE_FIELD_NUMBER = 4;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object sourceFile_ = "";
+    /**
+     * <pre>
+     * Path of the source file as recorded in the debug symbols, empty if unknown
+     * </pre>
+     *
+     * <code>string source_file = 4;</code>
+     * @return The sourceFile.
+     */
+    @java.lang.Override
+    public java.lang.String getSourceFile() {
+      java.lang.Object ref = sourceFile_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        sourceFile_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Path of the source file as recorded in the debug symbols, empty if unknown
+     * </pre>
+     *
+     * <code>string source_file = 4;</code>
+     * @return The bytes for sourceFile.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSourceFileBytes() {
+      java.lang.Object ref = sourceFile_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sourceFile_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -271,6 +339,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(error_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 3, error_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(sourceFile_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 4, sourceFile_);
+      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -290,6 +361,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
           }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(error_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(3, error_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(sourceFile_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(4, sourceFile_);
       }
       return size;
     }
@@ -324,6 +398,8 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
           .equals(other.getVariablesList())) return false;
       if (!getError()
           .equals(other.getError())) return false;
+      if (!getSourceFile()
+          .equals(other.getSourceFile())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -345,6 +421,8 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       }
       hash = (37 * hash) + ERROR_FIELD_NUMBER;
       hash = (53 * hash) + getError().hashCode();
+      hash = (37 * hash) + SOURCE_FILE_FIELD_NUMBER;
+      hash = (53 * hash) + getSourceFile().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -496,6 +574,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         }
         bitField0_ = (bitField0_ & ~0x00000002);
         error_ = "";
+        sourceFile_ = "";
         return this;
       }
 
@@ -552,6 +631,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         if (((from_bitField0_ & 0x00000004) != 0)) {
           result.error_ = error_;
         }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.sourceFile_ = sourceFile_;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -599,6 +681,11 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         if (!other.getError().isEmpty()) {
           error_ = other.error_;
           bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        if (!other.getSourceFile().isEmpty()) {
+          sourceFile_ = other.sourceFile_;
+          bitField0_ |= 0x00000008;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -650,6 +737,11 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
                 bitField0_ |= 0x00000004;
                 break;
               } // case 26
+              case 34: {
+                sourceFile_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -1108,6 +1200,98 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         checkByteStringIsUtf8(value);
         error_ = value;
         bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sourceFile_ = "";
+      /**
+       * <pre>
+       * Path of the source file as recorded in the debug symbols, empty if unknown
+       * </pre>
+       *
+       * <code>string source_file = 4;</code>
+       * @return The sourceFile.
+       */
+      public java.lang.String getSourceFile() {
+        java.lang.Object ref = sourceFile_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          sourceFile_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Path of the source file as recorded in the debug symbols, empty if unknown
+       * </pre>
+       *
+       * <code>string source_file = 4;</code>
+       * @return The bytes for sourceFile.
+       */
+      public com.google.protobuf.ByteString
+          getSourceFileBytes() {
+        java.lang.Object ref = sourceFile_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sourceFile_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Path of the source file as recorded in the debug symbols, empty if unknown
+       * </pre>
+       *
+       * <code>string source_file = 4;</code>
+       * @param value The sourceFile to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSourceFile(
+          java.lang.String value) {
+        java.util.Objects.requireNonNull(value);
+        sourceFile_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Path of the source file as recorded in the debug symbols, empty if unknown
+       * </pre>
+       *
+       * <code>string source_file = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSourceFile() {
+        sourceFile_ = getDefaultInstance().getSourceFile();
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Path of the source file as recorded in the debug symbols, empty if unknown
+       * </pre>
+       *
+       * <code>string source_file = 4;</code>
+       * @param value The bytes for sourceFile to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSourceFileBytes(
+          com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        checkByteStringIsUtf8(value);
+        sourceFile_ = value;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -3882,6 +4066,16 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
      * @return The isLeavingFunction.
      */
     boolean getIsLeavingFunction();
+
+    /**
+     * <pre>
+     * Source line of a statement, 0 if unknown
+     * </pre>
+     *
+     * <code>int32 start_line = 87;</code>
+     * @return The startLine.
+     */
+    int getStartLine();
   }
   /**
    * Protobuf type {@code IlInstructionMsg}
@@ -7079,6 +7273,21 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       return isLeavingFunction_;
     }
 
+    public static final int START_LINE_FIELD_NUMBER = 87;
+    private int startLine_ = 0;
+    /**
+     * <pre>
+     * Source line of a statement, 0 if unknown
+     * </pre>
+     *
+     * <code>int32 start_line = 87;</code>
+     * @return The startLine.
+     */
+    @java.lang.Override
+    public int getStartLine() {
+      return startLine_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -7218,6 +7427,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       }
       if (((bitField0_ & 0x00000004) != 0)) {
         output.writeMessage(86, getLambdaFunction());
+      }
+      if (startLine_ != 0) {
+        output.writeInt32(87, startLine_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -7413,6 +7625,10 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(86, getLambdaFunction());
       }
+      if (startLine_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(87, startLine_);
+      }
       return size;
     }
     @java.lang.Override
@@ -7575,6 +7791,8 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
           != other.getCheckForOverflow()) return false;
       if (getIsLeavingFunction()
           != other.getIsLeavingFunction()) return false;
+      if (getStartLine()
+          != other.getStartLine()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -7725,6 +7943,8 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
       hash = (37 * hash) + IS_LEAVING_FUNCTION_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getIsLeavingFunction());
+      hash = (37 * hash) + START_LINE_FIELD_NUMBER;
+      hash = (53 * hash) + getStartLine();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -8032,6 +8252,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         bitField1_ = (bitField1_ & ~0x00000080);
         checkForOverflow_ = false;
         isLeavingFunction_ = false;
+        startLine_ = 0;
         return this;
       }
 
@@ -8287,6 +8508,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         if (((from_bitField1_ & 0x00000200) != 0)) {
           result.isLeavingFunction_ = isLeavingFunction_;
         }
+        if (((from_bitField1_ & 0x00000400) != 0)) {
+          result.startLine_ = startLine_;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -8523,6 +8747,9 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         }
         if (other.getIsLeavingFunction() != false) {
           setIsLeavingFunction(other.getIsLeavingFunction());
+        }
+        if (other.getStartLine() != 0) {
+          setStartLine(other.getStartLine());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -8830,6 +9057,11 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
                 bitField0_ |= 0x00000010;
                 break;
               } // case 690
+              case 696: {
+                startLine_ = input.readInt32();
+                bitField1_ |= 0x00000400;
+                break;
+              } // case 696
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -13584,6 +13816,50 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
         return this;
       }
 
+      private int startLine_ ;
+      /**
+       * <pre>
+       * Source line of a statement, 0 if unknown
+       * </pre>
+       *
+       * <code>int32 start_line = 87;</code>
+       * @return The startLine.
+       */
+      @java.lang.Override
+      public int getStartLine() {
+        return startLine_;
+      }
+      /**
+       * <pre>
+       * Source line of a statement, 0 if unknown
+       * </pre>
+       *
+       * <code>int32 start_line = 87;</code>
+       * @param value The startLine to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStartLine(int value) {
+
+        startLine_ = value;
+        bitField1_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Source line of a statement, 0 if unknown
+       * </pre>
+       *
+       * <code>int32 start_line = 87;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStartLine() {
+        bitField1_ = (bitField1_ & ~0x00000400);
+        startLine_ = 0;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:IlInstructionMsg)
     }
 
@@ -16506,124 +16782,125 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
   static {
     java.lang.String[] descriptorData = {
       "\n\024IlInstructions.proto\032\026AssemblyAllTypes" +
-      ".proto\"e\n\rIlFunctionMsg\022\"\n\004body\030\001 \001(\0132\024." +
+      ".proto\"z\n\rIlFunctionMsg\022\"\n\004body\030\001 \001(\0132\024." +
       "IlBlockContainerMsg\022!\n\tvariables\030\002 \003(\0132\016" +
-      ".IlVariableMsg\022\r\n\005error\030\003 \001(\t\"/\n\023IlBlock" +
-      "ContainerMsg\022\030\n\006blocks\030\001 \003(\0132\010.IlBlock\"\177" +
-      "\n\007IlBlock\0222\n\027list_of_il_instructions\030\001 \003" +
-      "(\0132\021.IlInstructionMsg\022\022\n\nblock_name\030\002 \001(" +
-      "\t\022,\n\021final_instruction\030\003 \001(\0132\021.IlInstruc" +
-      "tionMsg\"\247\034\n\020IlInstructionMsg\022+\n\007op_code\030" +
-      "\001 \001(\0162\032.IlInstructionMsg.IlOpCode\022!\n\006met" +
-      "hod\030\004 \001(\0132\021.MethodDefinition\022$\n\targument" +
-      "s\030\005 \003(\0132\021.IlInstructionMsg\022,\n\021value_inst" +
-      "ruction\030\006 \001(\0132\021.IlInstructionMsg\022&\n\016lamb" +
-      "daFunction\030V \001(\0132\016.IlFunctionMsg\022\035\n\025valu" +
-      "e_constant_string\030\007 \001(\t\022\034\n\024value_constan" +
-      "t_int64\030& \001(\003\022\034\n\024value_constant_float\030\' " +
-      "\001(\002\022\035\n\025value_constant_double\030( \001(\001\022\033\n\023va" +
-      "lue_constant_bool\030= \001(\010\022\035\n\025value_constan" +
-      "t_uint64\030A \001(\004\022\036\n\rconstant_type\030\027 \001(\0162\007." +
-      "IlType\022!\n\006target\030\010 \001(\0132\021.IlInstructionMs" +
-      "g\022\035\n\004type\030\t \001(\0132\017.TypeDefinition\022\037\n\005fiel" +
-      "d\030\n \001(\0132\020.FieldDefinition\022 \n\010variable\030\013 " +
-      "\001(\0132\016.IlVariableMsg\022;\n\010operator\030\014 \001(\0162)." +
-      "IlInstructionMsg.IlBinaryNumericOperator" +
-      "\022&\n\004sign\030\024 \001(\0162\030.IlInstructionMsg.IlSign" +
-      "\022\037\n\004left\030\016 \001(\0132\021.IlInstructionMsg\022 \n\005rig" +
-      "ht\030\017 \001(\0132\021.IlInstructionMsg\022\024\n\014target_la" +
-      "bel\030\022 \001(\t\022;\n\017comparison_kind\030\025 \001(\0162\".IlI" +
-      "nstructionMsg.IlComparisonKind\022$\n\tcondit" +
-      "ion\030\026 \001(\0132\021.IlInstructionMsg\022$\n\ttrue_ins" +
-      "t\030S \001(\0132\021.IlInstructionMsg\022%\n\nfalse_inst" +
-      "\030T \001(\0132\021.IlInstructionMsg\022 \n\005array\030\036 \001(\013" +
-      "2\021.IlInstructionMsg\022;\n\017conversion_kind\030\031" +
-      " \001(\0162\".IlInstructionMsg.IlConversionKind" +
-      "\0221\n\ninput_type\030\032 \001(\0162\035.IlInstructionMsg." +
-      "IlStackType\0226\n\013target_type\030\034 \001(\0162!.IlIns" +
-      "tructionMsg.IlPrimitiveType\022#\n\010argument\030" +
-      "\035 \001(\0132\021.IlInstructionMsg\0222\n\013result_type\030" +
-      "\033 \001(\0162\035.IlInstructionMsg.IlStackType\022\"\n\007" +
-      "indices\030\037 \003(\0132\021.IlInstructionMsg\022\'\n\ttry_" +
-      "block\030  \001(\0132\024.IlBlockContainerMsg\022\'\n\010han" +
-      "dlers\030! \003(\0132\025.IlTryCatchHandlerMsg\022+\n\rfi" +
-      "nally_block\030\" \001(\0132\024.IlBlockContainerMsg\022" +
-      ")\n\013fault_block\030# \001(\0132\024.IlBlockContainerM" +
-      "sg\022\"\n\004body\030% \001(\0132\024.IlBlockContainerMsg\022$" +
-      "\n\tkey_instr\030) \001(\0132\021.IlInstructionMsg\022\'\n\014" +
-      "default_inst\030* \001(\0132\021.IlInstructionMsg\022,\n" +
-      "\017switch_sections\030+ \003(\0132\023.IlSwitchSection" +
-      "Msg\022\032\n\022check_for_overflow\030, \001(\010\022\033\n\023is_le" +
-      "aving_function\030- \001(\010\"\246\010\n\010IlOpCode\022\013\n\007NON" +
-      "E_OP\020\000\022\007\n\003NOP\020\001\022\010\n\004CALL\020\004\022\t\n\005LEAVE\020\005\022\t\n\005" +
-      "LDSTR\020\006\022\t\n\005STOBJ\020\007\022\n\n\006LDFLDA\020\010\022\n\n\006LDC_I4" +
-      "\020\t\022\t\n\005LDLOC\020\n\022\t\n\005LDOBJ\020\013\022\t\n\005STLOC\020\014\022\n\n\006N" +
-      "EWOBJ\020\r\022\014\n\010CALLVIRT\020\016\022\036\n\032BINARY_NUMERIC_" +
-      "INSTRUCTION\020\017\022\n\n\006BRANCH\020\020\022\010\n\004COMP\020\021\022\022\n\016I" +
-      "F_INSTRUCTION\020\022\022\013\n\007LDSFLDA\020\023\022\n\n\006LDNULL\020\024" +
-      "\022\t\n\005LDLEN\020\025\022\010\n\004CONV\020\026\022\n\n\006NEWARR\020\027\022\013\n\007LDE" +
-      "LEMA\020\030\022\r\n\tCASTCLASS\020\031\022\n\n\006ISINST\020\032\022\007\n\003BOX" +
-      "\020\033\022\014\n\010UNBOXANY\020\034\022\t\n\005UNBOX\020\035\022\r\n\tTRY_CATCH" +
-      "\020\036\022\n\n\006LDLOCA\020\037\022\021\n\rDEFAULT_VALUE\020 \022\007\n\003NOT" +
-      "\020!\022\017\n\013TRY_FINALLY\020\"\022\r\n\tTRY_FAULT\020#\022\023\n\017BL" +
-      "OCK_CONTAINER\020$\022\t\n\005BLOCK\020%\022\025\n\021TRY_CATCH_" +
-      "HANDLER\020&\022\013\n\007RETHROW\020\'\022\t\n\005THROW\020(\022\017\n\013DEB" +
-      "UG_BREAK\020)\022\r\n\tCK_FINITE\020*\022\n\n\006CP_BLK\020,\022\n\n" +
-      "\006CP_OBJ\020-\022\007\n\003DUP\020.\022\014\n\010INIT_BLK\020/\022\014\n\010INIT" +
-      "_OBJ\0200\022\n\n\006LDC_I8\0201\022\n\n\006LDC_R4\0202\022\n\n\006LDC_R8" +
-      "\0203\022\n\n\006LD_FLD\0204\022\n\n\006LD_FTN\0205\022\013\n\007LD_SFLD\0206\022" +
-      "\014\n\010LD_TOKEN\0207\022\017\n\013LD_VIRT_FTN\0208\022\r\n\tLOC_AL" +
-      "LOC\0209\022\016\n\nMK_REF_ANY\020:\022\006\n\002NO\020;\022\014\n\010READONL" +
-      "Y\020<\022\020\n\014REF_ANY_TYPE\020=\022\017\n\013REF_ANY_VAL\020>\022\013" +
-      "\n\007SIZE_OF\020?\022\013\n\007ST_SFLD\020@\022\n\n\006SWITCH\020A\022\010\n\004" +
-      "TAIL\020B\022\r\n\tUNALIGNED\020C\022\014\n\010VOLATILE\020D\022\023\n\017L" +
-      "D_MEMBER_TOKEN\020E\022\021\n\rLD_TYPE_TOKEN\020F\022\022\n\016I" +
-      "NVALID_BRANCH\020G\022\021\n\rCALL_INDIRECT\020H\022\025\n\021MA" +
-      "TCH_INSTRUCTION\020I\022\017\n\013LDC_DECIMAL\020J\022\021\n\rST" +
-      "RING_TO_INT\020K\022\016\n\nILFUNCTION\020L\022\016\n\nADDRESS" +
-      "_OF\020M\"\231\001\n\027IlBinaryNumericOperator\022\017\n\013NON" +
-      "E_BINARY\020\000\022\007\n\003Add\020\001\022\007\n\003Sub\020\002\022\007\n\003Mul\020\003\022\007\n" +
-      "\003Div\020\004\022\007\n\003Rem\020\005\022\n\n\006BitAnd\020\006\022\t\n\005BitOr\020\007\022\n" +
-      "\n\006BitXor\020\010\022\r\n\tShiftLeft\020\t\022\016\n\nShiftRight\020" +
-      "\n\"1\n\006IlSign\022\r\n\tNONE_SIGN\020\000\022\n\n\006Signed\020\001\022\014" +
-      "\n\010Unsigned\020\002\"\213\001\n\020IlComparisonKind\022\r\n\tNON" +
-      "E_KIND\020\000\022\014\n\010Equality\020\001\022\016\n\nInequality\020\002\022\014" +
-      "\n\010LessThan\020\003\022\023\n\017LessThanOrEqual\020\004\022\017\n\013Gre" +
-      "aterThan\020\005\022\026\n\022GreaterThanOrEqual\020\006\"\342\001\n\020I" +
-      "lConversionKind\022\023\n\017NONE_CONVERSION\020\000\022\013\n\007" +
-      "Invalid\020\001\022\007\n\003Nop\020\002\022\016\n\nIntToFloat\020\003\022\016\n\nFl" +
-      "oatToInt\020\004\022\030\n\024FloatPrecisionChange\020\005\022\016\n\n" +
-      "SignExtend\020\006\022\016\n\nZeroExtend\020\007\022\014\n\010Truncate" +
-      "\020\010\022\022\n\016StopGCTracking\020\t\022\023\n\017StartGCTrackin" +
-      "g\020\n\022\022\n\016ObjectInterior\020\013\"\225\001\n\013IlStackType\022" +
-      "\023\n\017NONE_STACK_TYPE\020\000\022\021\n\rUnknown_STACK\020\001\022" +
-      "\014\n\010I4_STACK\020\002\022\013\n\007I_STACK\020\003\022\014\n\010I8_STACK\020\004" +
-      "\022\006\n\002F4\020\005\022\006\n\002F8\020\006\022\005\n\001O\020\007\022\r\n\tRef_STACK\020\010\022\010" +
-      "\n\004Void\020\t\022\005\n\001V\020\n\"\257\001\n\017IlPrimitiveType\022\027\n\023N" +
-      "ONE_PRIMITIVE_TYPE\020\000\022\010\n\004None\020\001\022\006\n\002I1\020\002\022\006" +
-      "\n\002I2\020\003\022\006\n\002I4\020\004\022\006\n\002I8\020\005\022\006\n\002R4\020\006\022\006\n\002R8\020\007\022\006" +
-      "\n\002U1\020\010\022\006\n\002U2\020\t\022\006\n\002U4\020\n\022\006\n\002U8\020\013\022\005\n\001I\020\014\022\005\n" +
-      "\001U\020\r\022\007\n\003Ref\020\016\022\005\n\001R\020\017\022\013\n\007Unknown\020\020\"\314\003\n\rIl" +
-      "VariableMsg\022\035\n\004type\030\001 \001(\0132\017.TypeDefiniti" +
-      "on\022\014\n\004name\030\002 \001(\t\022\031\n\021has_initial_value\030\003 " +
-      "\001(\010\0224\n\rvariable_kind\030\004 \001(\0162\035.IlVariableM" +
-      "sg.IlVariableKind\"\274\002\n\016IlVariableKind\022\010\n\004" +
-      "NONE\020\000\022\t\n\005LOCAL\020\001\022\020\n\014PINNED_LOCAL\020\002\022\027\n\023P" +
-      "INNED_REGION_LOCAL\020\003\022\017\n\013USING_LOCAL\020\004\022\021\n" +
-      "\rFOREACH_LOCAL\020\005\022\026\n\022INITIALIZER_TARGET\020\006" +
-      "\022\r\n\tPARAMETER\020\007\022\030\n\024EXCEPTION_STACK_SLOT\020" +
-      "\010\022\023\n\017EXCEPTION_LOCAL\020\t\022\r\n\tSTACKSLOT\020\n\022\022\n" +
-      "\016NAMED_ARGUMENT\020\013\022\027\n\023DISPLAY_CLASS_LOCAL" +
-      "\020\014\022\021\n\rPATTERN_LOCAL\020\r\022!\n\035DECONSTRUCTION_" +
-      "INIT_TEMPORARY\020\016\"\226\001\n\024IlTryCatchHandlerMs" +
-      "g\022\"\n\004body\030\001 \001(\0132\024.IlBlockContainerMsg\022 \n" +
-      "\010variable\030\002 \001(\0132\016.IlVariableMsg\022$\n\006filte" +
-      "r\030\003 \001(\0132\024.IlBlockContainerMsg\022\022\n\nhas_fil" +
-      "ter\030\004 \001(\010\"L\n\022IlSwitchSectionMsg\022\r\n\005label" +
-      "\030\001 \001(\003\022\'\n\014target_instr\030\002 \001(\0132\021.IlInstruc" +
-      "tionMsgBQ\n\021soot.dotnet.protoB\023ProtoIlIns" +
-      "tructions\252\002&Soot.Dotnet.Decompiler.Model" +
-      "s.Protobufb\006proto3"
+      ".IlVariableMsg\022\r\n\005error\030\003 \001(\t\022\023\n\013source_" +
+      "file\030\004 \001(\t\"/\n\023IlBlockContainerMsg\022\030\n\006blo" +
+      "cks\030\001 \003(\0132\010.IlBlock\"\177\n\007IlBlock\0222\n\027list_o" +
+      "f_il_instructions\030\001 \003(\0132\021.IlInstructionM" +
+      "sg\022\022\n\nblock_name\030\002 \001(\t\022,\n\021final_instruct" +
+      "ion\030\003 \001(\0132\021.IlInstructionMsg\"\273\034\n\020IlInstr" +
+      "uctionMsg\022+\n\007op_code\030\001 \001(\0162\032.IlInstructi" +
+      "onMsg.IlOpCode\022!\n\006method\030\004 \001(\0132\021.MethodD" +
+      "efinition\022$\n\targuments\030\005 \003(\0132\021.IlInstruc" +
+      "tionMsg\022,\n\021value_instruction\030\006 \001(\0132\021.IlI" +
+      "nstructionMsg\022&\n\016lambdaFunction\030V \001(\0132\016." +
+      "IlFunctionMsg\022\035\n\025value_constant_string\030\007" +
+      " \001(\t\022\034\n\024value_constant_int64\030& \001(\003\022\034\n\024va" +
+      "lue_constant_float\030\' \001(\002\022\035\n\025value_consta" +
+      "nt_double\030( \001(\001\022\033\n\023value_constant_bool\030=" +
+      " \001(\010\022\035\n\025value_constant_uint64\030A \001(\004\022\036\n\rc" +
+      "onstant_type\030\027 \001(\0162\007.IlType\022!\n\006target\030\010 " +
+      "\001(\0132\021.IlInstructionMsg\022\035\n\004type\030\t \001(\0132\017.T" +
+      "ypeDefinition\022\037\n\005field\030\n \001(\0132\020.FieldDefi" +
+      "nition\022 \n\010variable\030\013 \001(\0132\016.IlVariableMsg" +
+      "\022;\n\010operator\030\014 \001(\0162).IlInstructionMsg.Il" +
+      "BinaryNumericOperator\022&\n\004sign\030\024 \001(\0162\030.Il" +
+      "InstructionMsg.IlSign\022\037\n\004left\030\016 \001(\0132\021.Il" +
+      "InstructionMsg\022 \n\005right\030\017 \001(\0132\021.IlInstru" +
+      "ctionMsg\022\024\n\014target_label\030\022 \001(\t\022;\n\017compar" +
+      "ison_kind\030\025 \001(\0162\".IlInstructionMsg.IlCom" +
+      "parisonKind\022$\n\tcondition\030\026 \001(\0132\021.IlInstr" +
+      "uctionMsg\022$\n\ttrue_inst\030S \001(\0132\021.IlInstruc" +
+      "tionMsg\022%\n\nfalse_inst\030T \001(\0132\021.IlInstruct" +
+      "ionMsg\022 \n\005array\030\036 \001(\0132\021.IlInstructionMsg" +
+      "\022;\n\017conversion_kind\030\031 \001(\0162\".IlInstructio" +
+      "nMsg.IlConversionKind\0221\n\ninput_type\030\032 \001(" +
+      "\0162\035.IlInstructionMsg.IlStackType\0226\n\013targ" +
+      "et_type\030\034 \001(\0162!.IlInstructionMsg.IlPrimi" +
+      "tiveType\022#\n\010argument\030\035 \001(\0132\021.IlInstructi" +
+      "onMsg\0222\n\013result_type\030\033 \001(\0162\035.IlInstructi" +
+      "onMsg.IlStackType\022\"\n\007indices\030\037 \003(\0132\021.IlI" +
+      "nstructionMsg\022\'\n\ttry_block\030  \001(\0132\024.IlBlo" +
+      "ckContainerMsg\022\'\n\010handlers\030! \003(\0132\025.IlTry" +
+      "CatchHandlerMsg\022+\n\rfinally_block\030\" \001(\0132\024" +
+      ".IlBlockContainerMsg\022)\n\013fault_block\030# \001(" +
+      "\0132\024.IlBlockContainerMsg\022\"\n\004body\030% \001(\0132\024." +
+      "IlBlockContainerMsg\022$\n\tkey_instr\030) \001(\0132\021" +
+      ".IlInstructionMsg\022\'\n\014default_inst\030* \001(\0132" +
+      "\021.IlInstructionMsg\022,\n\017switch_sections\030+ " +
+      "\003(\0132\023.IlSwitchSectionMsg\022\032\n\022check_for_ov" +
+      "erflow\030, \001(\010\022\033\n\023is_leaving_function\030- \001(" +
+      "\010\022\022\n\nstart_line\030W \001(\005\"\246\010\n\010IlOpCode\022\013\n\007NO" +
+      "NE_OP\020\000\022\007\n\003NOP\020\001\022\010\n\004CALL\020\004\022\t\n\005LEAVE\020\005\022\t\n" +
+      "\005LDSTR\020\006\022\t\n\005STOBJ\020\007\022\n\n\006LDFLDA\020\010\022\n\n\006LDC_I" +
+      "4\020\t\022\t\n\005LDLOC\020\n\022\t\n\005LDOBJ\020\013\022\t\n\005STLOC\020\014\022\n\n\006" +
+      "NEWOBJ\020\r\022\014\n\010CALLVIRT\020\016\022\036\n\032BINARY_NUMERIC" +
+      "_INSTRUCTION\020\017\022\n\n\006BRANCH\020\020\022\010\n\004COMP\020\021\022\022\n\016" +
+      "IF_INSTRUCTION\020\022\022\013\n\007LDSFLDA\020\023\022\n\n\006LDNULL\020" +
+      "\024\022\t\n\005LDLEN\020\025\022\010\n\004CONV\020\026\022\n\n\006NEWARR\020\027\022\013\n\007LD" +
+      "ELEMA\020\030\022\r\n\tCASTCLASS\020\031\022\n\n\006ISINST\020\032\022\007\n\003BO" +
+      "X\020\033\022\014\n\010UNBOXANY\020\034\022\t\n\005UNBOX\020\035\022\r\n\tTRY_CATC" +
+      "H\020\036\022\n\n\006LDLOCA\020\037\022\021\n\rDEFAULT_VALUE\020 \022\007\n\003NO" +
+      "T\020!\022\017\n\013TRY_FINALLY\020\"\022\r\n\tTRY_FAULT\020#\022\023\n\017B" +
+      "LOCK_CONTAINER\020$\022\t\n\005BLOCK\020%\022\025\n\021TRY_CATCH" +
+      "_HANDLER\020&\022\013\n\007RETHROW\020\'\022\t\n\005THROW\020(\022\017\n\013DE" +
+      "BUG_BREAK\020)\022\r\n\tCK_FINITE\020*\022\n\n\006CP_BLK\020,\022\n" +
+      "\n\006CP_OBJ\020-\022\007\n\003DUP\020.\022\014\n\010INIT_BLK\020/\022\014\n\010INI" +
+      "T_OBJ\0200\022\n\n\006LDC_I8\0201\022\n\n\006LDC_R4\0202\022\n\n\006LDC_R" +
+      "8\0203\022\n\n\006LD_FLD\0204\022\n\n\006LD_FTN\0205\022\013\n\007LD_SFLD\0206" +
+      "\022\014\n\010LD_TOKEN\0207\022\017\n\013LD_VIRT_FTN\0208\022\r\n\tLOC_A" +
+      "LLOC\0209\022\016\n\nMK_REF_ANY\020:\022\006\n\002NO\020;\022\014\n\010READON" +
+      "LY\020<\022\020\n\014REF_ANY_TYPE\020=\022\017\n\013REF_ANY_VAL\020>\022" +
+      "\013\n\007SIZE_OF\020?\022\013\n\007ST_SFLD\020@\022\n\n\006SWITCH\020A\022\010\n" +
+      "\004TAIL\020B\022\r\n\tUNALIGNED\020C\022\014\n\010VOLATILE\020D\022\023\n\017" +
+      "LD_MEMBER_TOKEN\020E\022\021\n\rLD_TYPE_TOKEN\020F\022\022\n\016" +
+      "INVALID_BRANCH\020G\022\021\n\rCALL_INDIRECT\020H\022\025\n\021M" +
+      "ATCH_INSTRUCTION\020I\022\017\n\013LDC_DECIMAL\020J\022\021\n\rS" +
+      "TRING_TO_INT\020K\022\016\n\nILFUNCTION\020L\022\016\n\nADDRES" +
+      "S_OF\020M\"\231\001\n\027IlBinaryNumericOperator\022\017\n\013NO" +
+      "NE_BINARY\020\000\022\007\n\003Add\020\001\022\007\n\003Sub\020\002\022\007\n\003Mul\020\003\022\007" +
+      "\n\003Div\020\004\022\007\n\003Rem\020\005\022\n\n\006BitAnd\020\006\022\t\n\005BitOr\020\007\022" +
+      "\n\n\006BitXor\020\010\022\r\n\tShiftLeft\020\t\022\016\n\nShiftRight" +
+      "\020\n\"1\n\006IlSign\022\r\n\tNONE_SIGN\020\000\022\n\n\006Signed\020\001\022" +
+      "\014\n\010Unsigned\020\002\"\213\001\n\020IlComparisonKind\022\r\n\tNO" +
+      "NE_KIND\020\000\022\014\n\010Equality\020\001\022\016\n\nInequality\020\002\022" +
+      "\014\n\010LessThan\020\003\022\023\n\017LessThanOrEqual\020\004\022\017\n\013Gr" +
+      "eaterThan\020\005\022\026\n\022GreaterThanOrEqual\020\006\"\342\001\n\020" +
+      "IlConversionKind\022\023\n\017NONE_CONVERSION\020\000\022\013\n" +
+      "\007Invalid\020\001\022\007\n\003Nop\020\002\022\016\n\nIntToFloat\020\003\022\016\n\nF" +
+      "loatToInt\020\004\022\030\n\024FloatPrecisionChange\020\005\022\016\n" +
+      "\nSignExtend\020\006\022\016\n\nZeroExtend\020\007\022\014\n\010Truncat" +
+      "e\020\010\022\022\n\016StopGCTracking\020\t\022\023\n\017StartGCTracki" +
+      "ng\020\n\022\022\n\016ObjectInterior\020\013\"\225\001\n\013IlStackType" +
+      "\022\023\n\017NONE_STACK_TYPE\020\000\022\021\n\rUnknown_STACK\020\001" +
+      "\022\014\n\010I4_STACK\020\002\022\013\n\007I_STACK\020\003\022\014\n\010I8_STACK\020" +
+      "\004\022\006\n\002F4\020\005\022\006\n\002F8\020\006\022\005\n\001O\020\007\022\r\n\tRef_STACK\020\010\022" +
+      "\010\n\004Void\020\t\022\005\n\001V\020\n\"\257\001\n\017IlPrimitiveType\022\027\n\023" +
+      "NONE_PRIMITIVE_TYPE\020\000\022\010\n\004None\020\001\022\006\n\002I1\020\002\022" +
+      "\006\n\002I2\020\003\022\006\n\002I4\020\004\022\006\n\002I8\020\005\022\006\n\002R4\020\006\022\006\n\002R8\020\007\022" +
+      "\006\n\002U1\020\010\022\006\n\002U2\020\t\022\006\n\002U4\020\n\022\006\n\002U8\020\013\022\005\n\001I\020\014\022\005" +
+      "\n\001U\020\r\022\007\n\003Ref\020\016\022\005\n\001R\020\017\022\013\n\007Unknown\020\020\"\314\003\n\rI" +
+      "lVariableMsg\022\035\n\004type\030\001 \001(\0132\017.TypeDefinit" +
+      "ion\022\014\n\004name\030\002 \001(\t\022\031\n\021has_initial_value\030\003" +
+      " \001(\010\0224\n\rvariable_kind\030\004 \001(\0162\035.IlVariable" +
+      "Msg.IlVariableKind\"\274\002\n\016IlVariableKind\022\010\n" +
+      "\004NONE\020\000\022\t\n\005LOCAL\020\001\022\020\n\014PINNED_LOCAL\020\002\022\027\n\023" +
+      "PINNED_REGION_LOCAL\020\003\022\017\n\013USING_LOCAL\020\004\022\021" +
+      "\n\rFOREACH_LOCAL\020\005\022\026\n\022INITIALIZER_TARGET\020" +
+      "\006\022\r\n\tPARAMETER\020\007\022\030\n\024EXCEPTION_STACK_SLOT" +
+      "\020\010\022\023\n\017EXCEPTION_LOCAL\020\t\022\r\n\tSTACKSLOT\020\n\022\022" +
+      "\n\016NAMED_ARGUMENT\020\013\022\027\n\023DISPLAY_CLASS_LOCA" +
+      "L\020\014\022\021\n\rPATTERN_LOCAL\020\r\022!\n\035DECONSTRUCTION" +
+      "_INIT_TEMPORARY\020\016\"\226\001\n\024IlTryCatchHandlerM" +
+      "sg\022\"\n\004body\030\001 \001(\0132\024.IlBlockContainerMsg\022 " +
+      "\n\010variable\030\002 \001(\0132\016.IlVariableMsg\022$\n\006filt" +
+      "er\030\003 \001(\0132\024.IlBlockContainerMsg\022\022\n\nhas_fi" +
+      "lter\030\004 \001(\010\"L\n\022IlSwitchSectionMsg\022\r\n\005labe" +
+      "l\030\001 \001(\003\022\'\n\014target_instr\030\002 \001(\0132\021.IlInstru" +
+      "ctionMsgBQ\n\021soot.dotnet.protoB\023ProtoIlIn" +
+      "structions\252\002&Soot.Dotnet.Decompiler.Mode" +
+      "ls.Protobufb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -16635,7 +16912,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
     internal_static_IlFunctionMsg_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_IlFunctionMsg_descriptor,
-        new java.lang.String[] { "Body", "Variables", "Error", });
+        new java.lang.String[] { "Body", "Variables", "Error", "SourceFile", });
     internal_static_IlBlockContainerMsg_descriptor =
       getDescriptor().getMessageType(1);
     internal_static_IlBlockContainerMsg_fieldAccessorTable = new
@@ -16653,7 +16930,7 @@ public final class ProtoIlInstructions extends com.google.protobuf.GeneratedFile
     internal_static_IlInstructionMsg_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_IlInstructionMsg_descriptor,
-        new java.lang.String[] { "OpCode", "Method", "Arguments", "ValueInstruction", "LambdaFunction", "ValueConstantString", "ValueConstantInt64", "ValueConstantFloat", "ValueConstantDouble", "ValueConstantBool", "ValueConstantUint64", "ConstantType", "Target", "Type", "Field", "Variable", "Operator", "Sign", "Left", "Right", "TargetLabel", "ComparisonKind", "Condition", "TrueInst", "FalseInst", "Array", "ConversionKind", "InputType", "TargetType", "Argument", "ResultType", "Indices", "TryBlock", "Handlers", "FinallyBlock", "FaultBlock", "Body", "KeyInstr", "DefaultInst", "SwitchSections", "CheckForOverflow", "IsLeavingFunction", });
+        new java.lang.String[] { "OpCode", "Method", "Arguments", "ValueInstruction", "LambdaFunction", "ValueConstantString", "ValueConstantInt64", "ValueConstantFloat", "ValueConstantDouble", "ValueConstantBool", "ValueConstantUint64", "ConstantType", "Target", "Type", "Field", "Variable", "Operator", "Sign", "Left", "Right", "TargetLabel", "ComparisonKind", "Condition", "TrueInst", "FalseInst", "Array", "ConversionKind", "InputType", "TargetType", "Argument", "ResultType", "Indices", "TryBlock", "Handlers", "FinallyBlock", "FaultBlock", "Body", "KeyInstr", "DefaultInst", "SwitchSections", "CheckForOverflow", "IsLeavingFunction", "StartLine", });
     internal_static_IlVariableMsg_descriptor =
       getDescriptor().getMessageType(4);
     internal_static_IlVariableMsg_fieldAccessorTable = new

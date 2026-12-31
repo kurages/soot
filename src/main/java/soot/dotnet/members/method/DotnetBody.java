@@ -83,6 +83,8 @@ import soot.jimple.toolkits.scalar.IdentityOperationEliminator;
 import soot.jimple.toolkits.scalar.NopEliminator;
 import soot.jimple.toolkits.scalar.UnconditionalBranchFolder;
 import soot.jimple.toolkits.scalar.UnreachableCodeEliminator;
+import soot.options.Options;
+import soot.tagkit.SourceFileTag;
 import soot.toolkits.exceptions.TrapTightener;
 import soot.toolkits.graph.ExceptionalUnitGraph;
 import soot.toolkits.scalar.SimpleLocalDefs;
@@ -202,6 +204,13 @@ public class DotnetBody {
     replaceInitArray(jb);
 
     renameLocals(jb);
+
+    if (Options.v().keep_line_number() && !ilFunctionMsg.getSourceFile().isEmpty()) {
+      // partial classes may be spread over several files, thus the file belongs to the method
+      SootMethod method = dotnetMethodSig.getSootMethodSignature();
+      method.removeTag(SourceFileTag.NAME);
+      method.addTag(new SourceFileTag(ilFunctionMsg.getSourceFile()));
+    }
 
     for (Unit u : jb.getUnits()) {
       for (Iterator<ValueBox> iterator = u.getUseBoxesIterator(); iterator.hasNext();) {
@@ -373,7 +382,11 @@ public class DotnetBody {
           AssignStmt assignTrue = j.newAssignStmt(assign.getLeftOp(), BooleanConstant.v(true));
           AssignStmt assignFalse = j.newAssignStmt(assign.getLeftOp(), BooleanConstant.v(false));
           IfStmt ifs = j.newIfStmt(assign.getRightOp(), assignTrue);
-          up.insertBefore(Arrays.asList(ifs, assignFalse, j.newGotoStmt(next), assignTrue), assign);
+          List<Unit> replacement = Arrays.asList(ifs, assignFalse, j.newGotoStmt(next), assignTrue);
+          for (Unit r : replacement) {
+            r.addAllTagsOf(assign);
+          }
+          up.insertBefore(replacement, assign);
           up.remove(assign);
 
         }

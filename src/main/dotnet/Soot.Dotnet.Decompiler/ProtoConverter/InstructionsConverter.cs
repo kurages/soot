@@ -415,7 +415,7 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
             // if try catch handler has a filter
             if (tch.Filter is BlockContainer filter)
             {
-                var protoConverter = new ProtoConverter(true);
+                var protoConverter = new ProtoConverter(true, _sourceLines);
                 msg.Filter = protoConverter.ToIlBlockContainerMessage(filter);
                 msg.HasFilter = true;
                 if (msg.Variable.Type.Fullname.Equals("System.Object"))

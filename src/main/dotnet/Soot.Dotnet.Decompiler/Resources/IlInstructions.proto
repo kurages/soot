@@ -15,6 +15,8 @@ message IlFunctionMsg {
   repeated IlVariableMsg variables = 2;
   // Set when the body could not be produced; the body is empty then.
   string error = 3;
+  // Path of the source file as recorded in the debug symbols, empty if unknown
+  string source_file = 4;
 }
 
 message IlBlockContainerMsg {
@@ -275,6 +277,9 @@ message IlInstructionMsg {
 
   bool check_for_overflow = 44;
   bool is_leaving_function = 45;
+
+  // Source line of a statement, 0 if unknown
+  int32 start_line = 87;
   
 }
 

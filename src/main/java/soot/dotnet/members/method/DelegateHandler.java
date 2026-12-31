@@ -645,6 +645,7 @@ public class DelegateHandler {
               int num = d.addDelegateMethod(fpc);
               InstanceInvokeExpr instInvoke = (InstanceInvokeExpr) inv;
               InvokeStmt newInvStatement = d.getCallToDelegateCreator((Local) instInvoke.getBase(), inv.getArg(0), num);
+              newInvStatement.addAllTagsOf(c);
               u.swapWith(c, newInvStatement);
             }
           }

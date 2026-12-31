@@ -22,6 +22,7 @@
 
 using System;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using ICSharpCode.Decompiler.IL;
 using ICSharpCode.Decompiler.TypeSystem;
@@ -56,7 +57,8 @@ namespace Soot.Dotnet.Decompiler.Parser
                     throw new MethodBodyNotExistException(typeReflectionName, methodName, peToken);
 
                 var methodBody = ExtractMethodBody(methodDefinition);
-                returnValue = ProtoConverter.ProtoConverter.ConvertMethodBody(methodBody);
+                returnValue = ProtoConverter.ProtoConverter.ConvertMethodBody(methodBody,
+                    SourceLines.GetMethod((MethodDefinitionHandle)methodDefinition.MetadataToken));
             }
             catch (MethodBodyNotExistException e)
             {

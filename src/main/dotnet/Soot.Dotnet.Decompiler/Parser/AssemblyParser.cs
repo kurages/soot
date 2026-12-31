@@ -41,6 +41,7 @@ namespace Soot.Dotnet.Decompiler.Parser
         private bool DebugMode { get; }
         private CSharpDecompiler Decompiler { get; }
         private MethodBodyDisassembler Disassembler { get; }
+        private SourceLineProvider SourceLines { get; }
 
         /// <summary>
         ///     Error response for a body that could not be produced. The exception cannot travel through the reverse
@@ -61,6 +62,7 @@ namespace Soot.Dotnet.Decompiler.Parser
             DebugMode = debugMode;
             Decompiler = IlSpyUtils.GetDecompiler(AssemblyFileAbsolutePath);
             Disassembler = IlSpyUtils.GetDisassembler(AssemblyFileAbsolutePath);
+            SourceLines = new SourceLineProvider(AssemblyFileAbsolutePath);
         }
 
     }

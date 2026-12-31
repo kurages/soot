@@ -23,6 +23,7 @@
 using Google.Protobuf;
 using ICSharpCode.Decompiler.IL;
 using NLog;
+using Soot.Dotnet.Decompiler.Helper;
 using Soot.Dotnet.Decompiler.Models.Cli;
 using Soot.Dotnet.Decompiler.Models.Protobuf;
 
@@ -38,20 +39,24 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
 
         private readonly bool _isTryFilter;
 
-        public ProtoConverter()
+        private readonly MethodSourceLines _sourceLines;
+
+        public ProtoConverter() : this(false, MethodSourceLines.None)
         {
         }
 
-        private ProtoConverter(bool isTryFilter)
+        private ProtoConverter(bool isTryFilter, MethodSourceLines sourceLines)
         {
             _isTryFilter = isTryFilter;
+            _sourceLines = sourceLines;
         }
 
-        public static CliByteArray ConvertMethodBody(ILFunction ilBody)
+        public static CliByteArray ConvertMethodBody(ILFunction ilBody, MethodSourceLines sourceLines)
         {
             var returnValue = new CliByteArray();
-            var protoConverter = new ProtoConverter();
+            var protoConverter = new ProtoConverter(false, sourceLines);
             var protoBlockContainer = protoConverter.ToIlFunctionMessage(ilBody);
+            protoBlockContainer.SourceFile = sourceLines.File;
             returnValue.SetArray(protoBlockContainer.ToByteArray());
             return returnValue;
         }
@@ -60,7 +65,12 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
         {
             var b = new IlBlock { BlockName = block.Label };
             foreach (var instruction in block.Instructions)
-                b.ListOfIlInstructions.Add(VisitIlAst(instruction));
+            {
+                var message = VisitIlAst(instruction);
+                message.StartLine = _sourceLines.GetLine(instruction);
+                b.ListOfIlInstructions.Add(message);
+            }
+
             b.FinalInstruction = VisitIlAst(block.FinalInstruction);
             return b;
         }

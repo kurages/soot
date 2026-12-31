@@ -28,11 +28,14 @@ import soot.Body;
 import soot.RefType;
 import soot.SootMethod;
 import soot.Unit;
+import soot.UnitPatchingChain;
 import soot.Value;
 import soot.dotnet.exceptions.NoExpressionInstructionException;
 import soot.dotnet.members.method.DotnetBody;
 import soot.dotnet.proto.ProtoIlInstructions;
 import soot.jimple.Jimple;
+import soot.options.Options;
+import soot.tagkit.LineNumberTag;
 
 /**
  * ILSpy opcode Block BlockContainer -> Block
@@ -64,7 +67,9 @@ public class CilBlock implements CilInstruction {
 
     for (ProtoIlInstructions.IlInstructionMsg instruction : block.getListOfIlInstructionsList()) {
       CilInstruction cilInstruction = CilInstructionFactory.fromInstructionMsg(instruction, dotnetBody, this);
+      Unit previous = jbTmp.getUnits().isEmpty() ? null : jbTmp.getUnits().getLast();
       cilInstruction.jimplify(jbTmp);
+      addLineNumbers(jbTmp, previous, instruction.getStartLine());
 
       // register block with target_name
       if (!setBlockGotoStmt && jbTmp.getUnits().size() != 0) {
@@ -84,6 +89,24 @@ public class CilBlock implements CilInstruction {
     jb.getUnits().addAll(jbTmp.getUnits());
     jb.getLocals().addAll(jbTmp.getLocals());
     jb.getTraps().addAll(jbTmp.getTraps());
+  }
+
+  /**
+   * Adds the source line to all units behind the given one. Units of nested blocks already have a more precise one.
+   */
+  private static void addLineNumbers(Body jb, Unit previous, int line) {
+    if (line <= 0 || !Options.v().keep_line_number()) {
+      return;
+    }
+    UnitPatchingChain units = jb.getUnits();
+    if (units.isEmpty()) {
+      return;
+    }
+    for (Unit u = previous == null ? units.getFirst() : units.getSuccOf(previous); u != null; u = units.getSuccOf(u)) {
+      if (!u.hasTag(LineNumberTag.NAME)) {
+        u.addTag(new LineNumberTag(line));
+      }
+    }
   }
 
   @Override
