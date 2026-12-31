@@ -21,8 +21,10 @@
  */
 
 using System;
+using System.Reflection.Metadata;
 using Google.Protobuf;
 using ICSharpCode.Decompiler.CSharp;
+using ICSharpCode.Decompiler.TypeSystem;
 using Soot.Dotnet.Decompiler.Helper;
 using Soot.Dotnet.Decompiler.Models.Cli;
 using Soot.Dotnet.Decompiler.Models.Protobuf;
@@ -41,7 +43,18 @@ namespace Soot.Dotnet.Decompiler.Parser
         private bool DebugMode { get; }
         private CSharpDecompiler Decompiler { get; }
         private MethodBodyDisassembler Disassembler { get; }
-        private SourceLineProvider SourceLines { get; }
+        private Lazy<SourceLineProvider> SourceLines { get; }
+
+        /// <summary>
+        ///     Converts the body of the given method. The debug symbols are only read when they are asked for.
+        /// </summary>
+        private CliByteArray ConvertMethodBody(IMethod method, bool sourceLocations)
+        {
+            var lines = sourceLocations
+                ? SourceLines.Value.GetMethod((MethodDefinitionHandle)method.MetadataToken)
+                : MethodSourceLines.None;
+            return ProtoConverter.ProtoConverter.ConvertMethodBody(ExtractMethodBody(method), lines);
+        }
 
         /// <summary>
         ///     Error response for a body that could not be produced. The exception cannot travel through the reverse
@@ -62,7 +75,7 @@ namespace Soot.Dotnet.Decompiler.Parser
             DebugMode = debugMode;
             Decompiler = IlSpyUtils.GetDecompiler(AssemblyFileAbsolutePath);
             Disassembler = IlSpyUtils.GetDisassembler(AssemblyFileAbsolutePath);
-            SourceLines = new SourceLineProvider(AssemblyFileAbsolutePath);
+            SourceLines = new Lazy<SourceLineProvider>(() => new SourceLineProvider(AssemblyFileAbsolutePath));
         }
 
     }

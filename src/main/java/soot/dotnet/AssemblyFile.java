@@ -370,6 +370,7 @@ public class AssemblyFile extends File {
     if (Options.v().verbose() || Options.v().debug()) {
       analyzerParamsBuilder.setDebugMode(true);
     }
+    analyzerParamsBuilder.setSourceLocations(Options.v().keep_line_number());
     return analyzerParamsBuilder;
   }
 

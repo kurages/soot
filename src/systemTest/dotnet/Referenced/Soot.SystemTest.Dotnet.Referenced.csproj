@@ -5,6 +5,8 @@
     <OutputType>Library</OutputType>
     <AssemblyName>Soot.SystemTest.Dotnet.Referenced</AssemblyName>
     <RootNamespace>Soot.SystemTest.Dotnet.Referenced</RootNamespace>
+    <!-- Covers debug symbols inside of the assembly; the other one has a separate PDB file. -->
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
   <ItemGroup>

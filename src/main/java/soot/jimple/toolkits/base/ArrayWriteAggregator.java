@@ -429,7 +429,9 @@ public class ArrayWriteAggregator extends BodyTransformer {
             List<Unit> defs = ld.getDefsOfAt((Local) rop, write);
             for (Unit def : defs) {
               Unit d = mapAssignToCtor.getOrDefault(def, def);
-              units.insertAfter((Unit) assignWrite.clone(), d);
+              Unit movedWrite = (Unit) assignWrite.clone();
+              movedWrite.addAllTagsOf(assignWrite);
+              units.insertAfter(movedWrite, d);
             }
           }
 
@@ -445,6 +447,7 @@ public class ArrayWriteAggregator extends BodyTransformer {
 
           // make sure we get a new one
           AssignStmt nassign = (AssignStmt) assign.clone();
+          nassign.addAllTagsOf(assign);
           if (insertNewArrayBefore) {
             units.insertBefore(nassign, insertNewArray);
           } else {

@@ -25,119 +25,121 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "ChRJbEluc3RydWN0aW9ucy5wcm90bxoWQXNzZW1ibHlBbGxUeXBlcy5wcm90",
-            "byJ6Cg1JbEZ1bmN0aW9uTXNnEiIKBGJvZHkYASABKAsyFC5JbEJsb2NrQ29u",
+            "byJ7Cg1JbEZ1bmN0aW9uTXNnEiIKBGJvZHkYASABKAsyFC5JbEJsb2NrQ29u",
             "dGFpbmVyTXNnEiEKCXZhcmlhYmxlcxgCIAMoCzIOLklsVmFyaWFibGVNc2cS",
-            "DQoFZXJyb3IYAyABKAkSEwoLc291cmNlX2ZpbGUYBCABKAkiLwoTSWxCbG9j",
-            "a0NvbnRhaW5lck1zZxIYCgZibG9ja3MYASADKAsyCC5JbEJsb2NrIn8KB0ls",
-            "QmxvY2sSMgoXbGlzdF9vZl9pbF9pbnN0cnVjdGlvbnMYASADKAsyES5JbElu",
-            "c3RydWN0aW9uTXNnEhIKCmJsb2NrX25hbWUYAiABKAkSLAoRZmluYWxfaW5z",
-            "dHJ1Y3Rpb24YAyABKAsyES5JbEluc3RydWN0aW9uTXNnIrscChBJbEluc3Ry",
-            "dWN0aW9uTXNnEisKB29wX2NvZGUYASABKA4yGi5JbEluc3RydWN0aW9uTXNn",
-            "LklsT3BDb2RlEiEKBm1ldGhvZBgEIAEoCzIRLk1ldGhvZERlZmluaXRpb24S",
-            "JAoJYXJndW1lbnRzGAUgAygLMhEuSWxJbnN0cnVjdGlvbk1zZxIsChF2YWx1",
-            "ZV9pbnN0cnVjdGlvbhgGIAEoCzIRLklsSW5zdHJ1Y3Rpb25Nc2cSJgoObGFt",
-            "YmRhRnVuY3Rpb24YViABKAsyDi5JbEZ1bmN0aW9uTXNnEh0KFXZhbHVlX2Nv",
-            "bnN0YW50X3N0cmluZxgHIAEoCRIcChR2YWx1ZV9jb25zdGFudF9pbnQ2NBgm",
-            "IAEoAxIcChR2YWx1ZV9jb25zdGFudF9mbG9hdBgnIAEoAhIdChV2YWx1ZV9j",
-            "b25zdGFudF9kb3VibGUYKCABKAESGwoTdmFsdWVfY29uc3RhbnRfYm9vbBg9",
-            "IAEoCBIdChV2YWx1ZV9jb25zdGFudF91aW50NjQYQSABKAQSHgoNY29uc3Rh",
-            "bnRfdHlwZRgXIAEoDjIHLklsVHlwZRIhCgZ0YXJnZXQYCCABKAsyES5JbElu",
-            "c3RydWN0aW9uTXNnEh0KBHR5cGUYCSABKAsyDy5UeXBlRGVmaW5pdGlvbhIf",
-            "CgVmaWVsZBgKIAEoCzIQLkZpZWxkRGVmaW5pdGlvbhIgCgh2YXJpYWJsZRgL",
-            "IAEoCzIOLklsVmFyaWFibGVNc2cSOwoIb3BlcmF0b3IYDCABKA4yKS5JbElu",
-            "c3RydWN0aW9uTXNnLklsQmluYXJ5TnVtZXJpY09wZXJhdG9yEiYKBHNpZ24Y",
-            "FCABKA4yGC5JbEluc3RydWN0aW9uTXNnLklsU2lnbhIfCgRsZWZ0GA4gASgL",
-            "MhEuSWxJbnN0cnVjdGlvbk1zZxIgCgVyaWdodBgPIAEoCzIRLklsSW5zdHJ1",
-            "Y3Rpb25Nc2cSFAoMdGFyZ2V0X2xhYmVsGBIgASgJEjsKD2NvbXBhcmlzb25f",
-            "a2luZBgVIAEoDjIiLklsSW5zdHJ1Y3Rpb25Nc2cuSWxDb21wYXJpc29uS2lu",
-            "ZBIkCgljb25kaXRpb24YFiABKAsyES5JbEluc3RydWN0aW9uTXNnEiQKCXRy",
-            "dWVfaW5zdBhTIAEoCzIRLklsSW5zdHJ1Y3Rpb25Nc2cSJQoKZmFsc2VfaW5z",
-            "dBhUIAEoCzIRLklsSW5zdHJ1Y3Rpb25Nc2cSIAoFYXJyYXkYHiABKAsyES5J",
-            "bEluc3RydWN0aW9uTXNnEjsKD2NvbnZlcnNpb25fa2luZBgZIAEoDjIiLkls",
-            "SW5zdHJ1Y3Rpb25Nc2cuSWxDb252ZXJzaW9uS2luZBIxCgppbnB1dF90eXBl",
-            "GBogASgOMh0uSWxJbnN0cnVjdGlvbk1zZy5JbFN0YWNrVHlwZRI2Cgt0YXJn",
-            "ZXRfdHlwZRgcIAEoDjIhLklsSW5zdHJ1Y3Rpb25Nc2cuSWxQcmltaXRpdmVU",
-            "eXBlEiMKCGFyZ3VtZW50GB0gASgLMhEuSWxJbnN0cnVjdGlvbk1zZxIyCgty",
-            "ZXN1bHRfdHlwZRgbIAEoDjIdLklsSW5zdHJ1Y3Rpb25Nc2cuSWxTdGFja1R5",
-            "cGUSIgoHaW5kaWNlcxgfIAMoCzIRLklsSW5zdHJ1Y3Rpb25Nc2cSJwoJdHJ5",
-            "X2Jsb2NrGCAgASgLMhQuSWxCbG9ja0NvbnRhaW5lck1zZxInCghoYW5kbGVy",
-            "cxghIAMoCzIVLklsVHJ5Q2F0Y2hIYW5kbGVyTXNnEisKDWZpbmFsbHlfYmxv",
-            "Y2sYIiABKAsyFC5JbEJsb2NrQ29udGFpbmVyTXNnEikKC2ZhdWx0X2Jsb2Nr",
-            "GCMgASgLMhQuSWxCbG9ja0NvbnRhaW5lck1zZxIiCgRib2R5GCUgASgLMhQu",
-            "SWxCbG9ja0NvbnRhaW5lck1zZxIkCglrZXlfaW5zdHIYKSABKAsyES5JbElu",
-            "c3RydWN0aW9uTXNnEicKDGRlZmF1bHRfaW5zdBgqIAEoCzIRLklsSW5zdHJ1",
-            "Y3Rpb25Nc2cSLAoPc3dpdGNoX3NlY3Rpb25zGCsgAygLMhMuSWxTd2l0Y2hT",
-            "ZWN0aW9uTXNnEhoKEmNoZWNrX2Zvcl9vdmVyZmxvdxgsIAEoCBIbChNpc19s",
-            "ZWF2aW5nX2Z1bmN0aW9uGC0gASgIEhIKCnN0YXJ0X2xpbmUYVyABKAUipggK",
-            "CElsT3BDb2RlEgsKB05PTkVfT1AQABIHCgNOT1AQARIICgRDQUxMEAQSCQoF",
-            "TEVBVkUQBRIJCgVMRFNUUhAGEgkKBVNUT0JKEAcSCgoGTERGTERBEAgSCgoG",
-            "TERDX0k0EAkSCQoFTERMT0MQChIJCgVMRE9CShALEgkKBVNUTE9DEAwSCgoG",
-            "TkVXT0JKEA0SDAoIQ0FMTFZJUlQQDhIeChpCSU5BUllfTlVNRVJJQ19JTlNU",
-            "UlVDVElPThAPEgoKBkJSQU5DSBAQEggKBENPTVAQERISCg5JRl9JTlNUUlVD",
-            "VElPThASEgsKB0xEU0ZMREEQExIKCgZMRE5VTEwQFBIJCgVMRExFThAVEggK",
-            "BENPTlYQFhIKCgZORVdBUlIQFxILCgdMREVMRU1BEBgSDQoJQ0FTVENMQVNT",
-            "EBkSCgoGSVNJTlNUEBoSBwoDQk9YEBsSDAoIVU5CT1hBTlkQHBIJCgVVTkJP",
-            "WBAdEg0KCVRSWV9DQVRDSBAeEgoKBkxETE9DQRAfEhEKDURFRkFVTFRfVkFM",
-            "VUUQIBIHCgNOT1QQIRIPCgtUUllfRklOQUxMWRAiEg0KCVRSWV9GQVVMVBAj",
-            "EhMKD0JMT0NLX0NPTlRBSU5FUhAkEgkKBUJMT0NLECUSFQoRVFJZX0NBVENI",
-            "X0hBTkRMRVIQJhILCgdSRVRIUk9XECcSCQoFVEhST1cQKBIPCgtERUJVR19C",
-            "UkVBSxApEg0KCUNLX0ZJTklURRAqEgoKBkNQX0JMSxAsEgoKBkNQX09CShAt",
-            "EgcKA0RVUBAuEgwKCElOSVRfQkxLEC8SDAoISU5JVF9PQkoQMBIKCgZMRENf",
-            "STgQMRIKCgZMRENfUjQQMhIKCgZMRENfUjgQMxIKCgZMRF9GTEQQNBIKCgZM",
-            "RF9GVE4QNRILCgdMRF9TRkxEEDYSDAoITERfVE9LRU4QNxIPCgtMRF9WSVJU",
-            "X0ZUThA4Eg0KCUxPQ19BTExPQxA5Eg4KCk1LX1JFRl9BTlkQOhIGCgJOTxA7",
-            "EgwKCFJFQURPTkxZEDwSEAoMUkVGX0FOWV9UWVBFED0SDwoLUkVGX0FOWV9W",
-            "QUwQPhILCgdTSVpFX09GED8SCwoHU1RfU0ZMRBBAEgoKBlNXSVRDSBBBEggK",
-            "BFRBSUwQQhINCglVTkFMSUdORUQQQxIMCghWT0xBVElMRRBEEhMKD0xEX01F",
-            "TUJFUl9UT0tFThBFEhEKDUxEX1RZUEVfVE9LRU4QRhISCg5JTlZBTElEX0JS",
-            "QU5DSBBHEhEKDUNBTExfSU5ESVJFQ1QQSBIVChFNQVRDSF9JTlNUUlVDVElP",
-            "ThBJEg8KC0xEQ19ERUNJTUFMEEoSEQoNU1RSSU5HX1RPX0lOVBBLEg4KCklM",
-            "RlVOQ1RJT04QTBIOCgpBRERSRVNTX09GEE0imQEKF0lsQmluYXJ5TnVtZXJp",
-            "Y09wZXJhdG9yEg8KC05PTkVfQklOQVJZEAASBwoDQWRkEAESBwoDU3ViEAIS",
-            "BwoDTXVsEAMSBwoDRGl2EAQSBwoDUmVtEAUSCgoGQml0QW5kEAYSCQoFQml0",
-            "T3IQBxIKCgZCaXRYb3IQCBINCglTaGlmdExlZnQQCRIOCgpTaGlmdFJpZ2h0",
-            "EAoiMQoGSWxTaWduEg0KCU5PTkVfU0lHThAAEgoKBlNpZ25lZBABEgwKCFVu",
-            "c2lnbmVkEAIiiwEKEElsQ29tcGFyaXNvbktpbmQSDQoJTk9ORV9LSU5EEAAS",
-            "DAoIRXF1YWxpdHkQARIOCgpJbmVxdWFsaXR5EAISDAoITGVzc1RoYW4QAxIT",
-            "Cg9MZXNzVGhhbk9yRXF1YWwQBBIPCgtHcmVhdGVyVGhhbhAFEhYKEkdyZWF0",
-            "ZXJUaGFuT3JFcXVhbBAGIuIBChBJbENvbnZlcnNpb25LaW5kEhMKD05PTkVf",
-            "Q09OVkVSU0lPThAAEgsKB0ludmFsaWQQARIHCgNOb3AQAhIOCgpJbnRUb0Zs",
-            "b2F0EAMSDgoKRmxvYXRUb0ludBAEEhgKFEZsb2F0UHJlY2lzaW9uQ2hhbmdl",
-            "EAUSDgoKU2lnbkV4dGVuZBAGEg4KClplcm9FeHRlbmQQBxIMCghUcnVuY2F0",
-            "ZRAIEhIKDlN0b3BHQ1RyYWNraW5nEAkSEwoPU3RhcnRHQ1RyYWNraW5nEAoS",
-            "EgoOT2JqZWN0SW50ZXJpb3IQCyKVAQoLSWxTdGFja1R5cGUSEwoPTk9ORV9T",
-            "VEFDS19UWVBFEAASEQoNVW5rbm93bl9TVEFDSxABEgwKCEk0X1NUQUNLEAIS",
-            "CwoHSV9TVEFDSxADEgwKCEk4X1NUQUNLEAQSBgoCRjQQBRIGCgJGOBAGEgUK",
-            "AU8QBxINCglSZWZfU1RBQ0sQCBIICgRWb2lkEAkSBQoBVhAKIq8BCg9JbFBy",
-            "aW1pdGl2ZVR5cGUSFwoTTk9ORV9QUklNSVRJVkVfVFlQRRAAEggKBE5vbmUQ",
-            "ARIGCgJJMRACEgYKAkkyEAMSBgoCSTQQBBIGCgJJOBAFEgYKAlI0EAYSBgoC",
-            "UjgQBxIGCgJVMRAIEgYKAlUyEAkSBgoCVTQQChIGCgJVOBALEgUKAUkQDBIF",
-            "CgFVEA0SBwoDUmVmEA4SBQoBUhAPEgsKB1Vua25vd24QECLMAwoNSWxWYXJp",
-            "YWJsZU1zZxIdCgR0eXBlGAEgASgLMg8uVHlwZURlZmluaXRpb24SDAoEbmFt",
-            "ZRgCIAEoCRIZChFoYXNfaW5pdGlhbF92YWx1ZRgDIAEoCBI0Cg12YXJpYWJs",
-            "ZV9raW5kGAQgASgOMh0uSWxWYXJpYWJsZU1zZy5JbFZhcmlhYmxlS2luZCK8",
-            "AgoOSWxWYXJpYWJsZUtpbmQSCAoETk9ORRAAEgkKBUxPQ0FMEAESEAoMUElO",
-            "TkVEX0xPQ0FMEAISFwoTUElOTkVEX1JFR0lPTl9MT0NBTBADEg8KC1VTSU5H",
-            "X0xPQ0FMEAQSEQoNRk9SRUFDSF9MT0NBTBAFEhYKEklOSVRJQUxJWkVSX1RB",
-            "UkdFVBAGEg0KCVBBUkFNRVRFUhAHEhgKFEVYQ0VQVElPTl9TVEFDS19TTE9U",
-            "EAgSEwoPRVhDRVBUSU9OX0xPQ0FMEAkSDQoJU1RBQ0tTTE9UEAoSEgoOTkFN",
-            "RURfQVJHVU1FTlQQCxIXChNESVNQTEFZX0NMQVNTX0xPQ0FMEAwSEQoNUEFU",
-            "VEVSTl9MT0NBTBANEiEKHURFQ09OU1RSVUNUSU9OX0lOSVRfVEVNUE9SQVJZ",
-            "EA4ilgEKFElsVHJ5Q2F0Y2hIYW5kbGVyTXNnEiIKBGJvZHkYASABKAsyFC5J",
-            "bEJsb2NrQ29udGFpbmVyTXNnEiAKCHZhcmlhYmxlGAIgASgLMg4uSWxWYXJp",
-            "YWJsZU1zZxIkCgZmaWx0ZXIYAyABKAsyFC5JbEJsb2NrQ29udGFpbmVyTXNn",
-            "EhIKCmhhc19maWx0ZXIYBCABKAgiTAoSSWxTd2l0Y2hTZWN0aW9uTXNnEg0K",
-            "BWxhYmVsGAEgASgDEicKDHRhcmdldF9pbnN0chgCIAEoCzIRLklsSW5zdHJ1",
-            "Y3Rpb25Nc2dCUQoRc29vdC5kb3RuZXQucHJvdG9CE1Byb3RvSWxJbnN0cnVj",
-            "dGlvbnOqAiZTb290LkRvdG5ldC5EZWNvbXBpbGVyLk1vZGVscy5Qcm90b2J1",
-            "ZmIGcHJvdG8z"));
+            "DQoFZXJyb3IYAyABKAkSFAoMc291cmNlX2ZpbGVzGAQgAygJIjEKE0lsU291",
+            "cmNlTG9jYXRpb25Nc2cSDAoEbGluZRgBIAEoBRIMCgRmaWxlGAIgASgFIi8K",
+            "E0lsQmxvY2tDb250YWluZXJNc2cSGAoGYmxvY2tzGAEgAygLMgguSWxCbG9j",
+            "ayJ/CgdJbEJsb2NrEjIKF2xpc3Rfb2ZfaWxfaW5zdHJ1Y3Rpb25zGAEgAygL",
+            "MhEuSWxJbnN0cnVjdGlvbk1zZxISCgpibG9ja19uYW1lGAIgASgJEiwKEWZp",
+            "bmFsX2luc3RydWN0aW9uGAMgASgLMhEuSWxJbnN0cnVjdGlvbk1zZyLWHAoQ",
+            "SWxJbnN0cnVjdGlvbk1zZxIrCgdvcF9jb2RlGAEgASgOMhouSWxJbnN0cnVj",
+            "dGlvbk1zZy5JbE9wQ29kZRIhCgZtZXRob2QYBCABKAsyES5NZXRob2REZWZp",
+            "bml0aW9uEiQKCWFyZ3VtZW50cxgFIAMoCzIRLklsSW5zdHJ1Y3Rpb25Nc2cS",
+            "LAoRdmFsdWVfaW5zdHJ1Y3Rpb24YBiABKAsyES5JbEluc3RydWN0aW9uTXNn",
+            "EiYKDmxhbWJkYUZ1bmN0aW9uGFYgASgLMg4uSWxGdW5jdGlvbk1zZxIdChV2",
+            "YWx1ZV9jb25zdGFudF9zdHJpbmcYByABKAkSHAoUdmFsdWVfY29uc3RhbnRf",
+            "aW50NjQYJiABKAMSHAoUdmFsdWVfY29uc3RhbnRfZmxvYXQYJyABKAISHQoV",
+            "dmFsdWVfY29uc3RhbnRfZG91YmxlGCggASgBEhsKE3ZhbHVlX2NvbnN0YW50",
+            "X2Jvb2wYPSABKAgSHQoVdmFsdWVfY29uc3RhbnRfdWludDY0GEEgASgEEh4K",
+            "DWNvbnN0YW50X3R5cGUYFyABKA4yBy5JbFR5cGUSIQoGdGFyZ2V0GAggASgL",
+            "MhEuSWxJbnN0cnVjdGlvbk1zZxIdCgR0eXBlGAkgASgLMg8uVHlwZURlZmlu",
+            "aXRpb24SHwoFZmllbGQYCiABKAsyEC5GaWVsZERlZmluaXRpb24SIAoIdmFy",
+            "aWFibGUYCyABKAsyDi5JbFZhcmlhYmxlTXNnEjsKCG9wZXJhdG9yGAwgASgO",
+            "MikuSWxJbnN0cnVjdGlvbk1zZy5JbEJpbmFyeU51bWVyaWNPcGVyYXRvchIm",
+            "CgRzaWduGBQgASgOMhguSWxJbnN0cnVjdGlvbk1zZy5JbFNpZ24SHwoEbGVm",
+            "dBgOIAEoCzIRLklsSW5zdHJ1Y3Rpb25Nc2cSIAoFcmlnaHQYDyABKAsyES5J",
+            "bEluc3RydWN0aW9uTXNnEhQKDHRhcmdldF9sYWJlbBgSIAEoCRI7Cg9jb21w",
+            "YXJpc29uX2tpbmQYFSABKA4yIi5JbEluc3RydWN0aW9uTXNnLklsQ29tcGFy",
+            "aXNvbktpbmQSJAoJY29uZGl0aW9uGBYgASgLMhEuSWxJbnN0cnVjdGlvbk1z",
+            "ZxIkCgl0cnVlX2luc3QYUyABKAsyES5JbEluc3RydWN0aW9uTXNnEiUKCmZh",
+            "bHNlX2luc3QYVCABKAsyES5JbEluc3RydWN0aW9uTXNnEiAKBWFycmF5GB4g",
+            "ASgLMhEuSWxJbnN0cnVjdGlvbk1zZxI7Cg9jb252ZXJzaW9uX2tpbmQYGSAB",
+            "KA4yIi5JbEluc3RydWN0aW9uTXNnLklsQ29udmVyc2lvbktpbmQSMQoKaW5w",
+            "dXRfdHlwZRgaIAEoDjIdLklsSW5zdHJ1Y3Rpb25Nc2cuSWxTdGFja1R5cGUS",
+            "NgoLdGFyZ2V0X3R5cGUYHCABKA4yIS5JbEluc3RydWN0aW9uTXNnLklsUHJp",
+            "bWl0aXZlVHlwZRIjCghhcmd1bWVudBgdIAEoCzIRLklsSW5zdHJ1Y3Rpb25N",
+            "c2cSMgoLcmVzdWx0X3R5cGUYGyABKA4yHS5JbEluc3RydWN0aW9uTXNnLkls",
+            "U3RhY2tUeXBlEiIKB2luZGljZXMYHyADKAsyES5JbEluc3RydWN0aW9uTXNn",
+            "EicKCXRyeV9ibG9jaxggIAEoCzIULklsQmxvY2tDb250YWluZXJNc2cSJwoI",
+            "aGFuZGxlcnMYISADKAsyFS5JbFRyeUNhdGNoSGFuZGxlck1zZxIrCg1maW5h",
+            "bGx5X2Jsb2NrGCIgASgLMhQuSWxCbG9ja0NvbnRhaW5lck1zZxIpCgtmYXVs",
+            "dF9ibG9jaxgjIAEoCzIULklsQmxvY2tDb250YWluZXJNc2cSIgoEYm9keRgl",
+            "IAEoCzIULklsQmxvY2tDb250YWluZXJNc2cSJAoJa2V5X2luc3RyGCkgASgL",
+            "MhEuSWxJbnN0cnVjdGlvbk1zZxInCgxkZWZhdWx0X2luc3QYKiABKAsyES5J",
+            "bEluc3RydWN0aW9uTXNnEiwKD3N3aXRjaF9zZWN0aW9ucxgrIAMoCzITLkls",
+            "U3dpdGNoU2VjdGlvbk1zZxIaChJjaGVja19mb3Jfb3ZlcmZsb3cYLCABKAgS",
+            "GwoTaXNfbGVhdmluZ19mdW5jdGlvbhgtIAEoCBItCg9zb3VyY2VfbG9jYXRp",
+            "b24YVyABKAsyFC5JbFNvdXJjZUxvY2F0aW9uTXNnIqYICghJbE9wQ29kZRIL",
+            "CgdOT05FX09QEAASBwoDTk9QEAESCAoEQ0FMTBAEEgkKBUxFQVZFEAUSCQoF",
+            "TERTVFIQBhIJCgVTVE9CShAHEgoKBkxERkxEQRAIEgoKBkxEQ19JNBAJEgkK",
+            "BUxETE9DEAoSCQoFTERPQkoQCxIJCgVTVExPQxAMEgoKBk5FV09CShANEgwK",
+            "CENBTExWSVJUEA4SHgoaQklOQVJZX05VTUVSSUNfSU5TVFJVQ1RJT04QDxIK",
+            "CgZCUkFOQ0gQEBIICgRDT01QEBESEgoOSUZfSU5TVFJVQ1RJT04QEhILCgdM",
+            "RFNGTERBEBMSCgoGTEROVUxMEBQSCQoFTERMRU4QFRIICgRDT05WEBYSCgoG",
+            "TkVXQVJSEBcSCwoHTERFTEVNQRAYEg0KCUNBU1RDTEFTUxAZEgoKBklTSU5T",
+            "VBAaEgcKA0JPWBAbEgwKCFVOQk9YQU5ZEBwSCQoFVU5CT1gQHRINCglUUllf",
+            "Q0FUQ0gQHhIKCgZMRExPQ0EQHxIRCg1ERUZBVUxUX1ZBTFVFECASBwoDTk9U",
+            "ECESDwoLVFJZX0ZJTkFMTFkQIhINCglUUllfRkFVTFQQIxITCg9CTE9DS19D",
+            "T05UQUlORVIQJBIJCgVCTE9DSxAlEhUKEVRSWV9DQVRDSF9IQU5ETEVSECYS",
+            "CwoHUkVUSFJPVxAnEgkKBVRIUk9XECgSDwoLREVCVUdfQlJFQUsQKRINCglD",
+            "S19GSU5JVEUQKhIKCgZDUF9CTEsQLBIKCgZDUF9PQkoQLRIHCgNEVVAQLhIM",
+            "CghJTklUX0JMSxAvEgwKCElOSVRfT0JKEDASCgoGTERDX0k4EDESCgoGTERD",
+            "X1I0EDISCgoGTERDX1I4EDMSCgoGTERfRkxEEDQSCgoGTERfRlROEDUSCwoH",
+            "TERfU0ZMRBA2EgwKCExEX1RPS0VOEDcSDwoLTERfVklSVF9GVE4QOBINCglM",
+            "T0NfQUxMT0MQORIOCgpNS19SRUZfQU5ZEDoSBgoCTk8QOxIMCghSRUFET05M",
+            "WRA8EhAKDFJFRl9BTllfVFlQRRA9Eg8KC1JFRl9BTllfVkFMED4SCwoHU0la",
+            "RV9PRhA/EgsKB1NUX1NGTEQQQBIKCgZTV0lUQ0gQQRIICgRUQUlMEEISDQoJ",
+            "VU5BTElHTkVEEEMSDAoIVk9MQVRJTEUQRBITCg9MRF9NRU1CRVJfVE9LRU4Q",
+            "RRIRCg1MRF9UWVBFX1RPS0VOEEYSEgoOSU5WQUxJRF9CUkFOQ0gQRxIRCg1D",
+            "QUxMX0lORElSRUNUEEgSFQoRTUFUQ0hfSU5TVFJVQ1RJT04QSRIPCgtMRENf",
+            "REVDSU1BTBBKEhEKDVNUUklOR19UT19JTlQQSxIOCgpJTEZVTkNUSU9OEEwS",
+            "DgoKQUREUkVTU19PRhBNIpkBChdJbEJpbmFyeU51bWVyaWNPcGVyYXRvchIP",
+            "CgtOT05FX0JJTkFSWRAAEgcKA0FkZBABEgcKA1N1YhACEgcKA011bBADEgcK",
+            "A0RpdhAEEgcKA1JlbRAFEgoKBkJpdEFuZBAGEgkKBUJpdE9yEAcSCgoGQml0",
+            "WG9yEAgSDQoJU2hpZnRMZWZ0EAkSDgoKU2hpZnRSaWdodBAKIjEKBklsU2ln",
+            "bhINCglOT05FX1NJR04QABIKCgZTaWduZWQQARIMCghVbnNpZ25lZBACIosB",
+            "ChBJbENvbXBhcmlzb25LaW5kEg0KCU5PTkVfS0lORBAAEgwKCEVxdWFsaXR5",
+            "EAESDgoKSW5lcXVhbGl0eRACEgwKCExlc3NUaGFuEAMSEwoPTGVzc1RoYW5P",
+            "ckVxdWFsEAQSDwoLR3JlYXRlclRoYW4QBRIWChJHcmVhdGVyVGhhbk9yRXF1",
+            "YWwQBiLiAQoQSWxDb252ZXJzaW9uS2luZBITCg9OT05FX0NPTlZFUlNJT04Q",
+            "ABILCgdJbnZhbGlkEAESBwoDTm9wEAISDgoKSW50VG9GbG9hdBADEg4KCkZs",
+            "b2F0VG9JbnQQBBIYChRGbG9hdFByZWNpc2lvbkNoYW5nZRAFEg4KClNpZ25F",
+            "eHRlbmQQBhIOCgpaZXJvRXh0ZW5kEAcSDAoIVHJ1bmNhdGUQCBISCg5TdG9w",
+            "R0NUcmFja2luZxAJEhMKD1N0YXJ0R0NUcmFja2luZxAKEhIKDk9iamVjdElu",
+            "dGVyaW9yEAsilQEKC0lsU3RhY2tUeXBlEhMKD05PTkVfU1RBQ0tfVFlQRRAA",
+            "EhEKDVVua25vd25fU1RBQ0sQARIMCghJNF9TVEFDSxACEgsKB0lfU1RBQ0sQ",
+            "AxIMCghJOF9TVEFDSxAEEgYKAkY0EAUSBgoCRjgQBhIFCgFPEAcSDQoJUmVm",
+            "X1NUQUNLEAgSCAoEVm9pZBAJEgUKAVYQCiKvAQoPSWxQcmltaXRpdmVUeXBl",
+            "EhcKE05PTkVfUFJJTUlUSVZFX1RZUEUQABIICgROb25lEAESBgoCSTEQAhIG",
+            "CgJJMhADEgYKAkk0EAQSBgoCSTgQBRIGCgJSNBAGEgYKAlI4EAcSBgoCVTEQ",
+            "CBIGCgJVMhAJEgYKAlU0EAoSBgoCVTgQCxIFCgFJEAwSBQoBVRANEgcKA1Jl",
+            "ZhAOEgUKAVIQDxILCgdVbmtub3duEBAizAMKDUlsVmFyaWFibGVNc2cSHQoE",
+            "dHlwZRgBIAEoCzIPLlR5cGVEZWZpbml0aW9uEgwKBG5hbWUYAiABKAkSGQoR",
+            "aGFzX2luaXRpYWxfdmFsdWUYAyABKAgSNAoNdmFyaWFibGVfa2luZBgEIAEo",
+            "DjIdLklsVmFyaWFibGVNc2cuSWxWYXJpYWJsZUtpbmQivAIKDklsVmFyaWFi",
+            "bGVLaW5kEggKBE5PTkUQABIJCgVMT0NBTBABEhAKDFBJTk5FRF9MT0NBTBAC",
+            "EhcKE1BJTk5FRF9SRUdJT05fTE9DQUwQAxIPCgtVU0lOR19MT0NBTBAEEhEK",
+            "DUZPUkVBQ0hfTE9DQUwQBRIWChJJTklUSUFMSVpFUl9UQVJHRVQQBhINCglQ",
+            "QVJBTUVURVIQBxIYChRFWENFUFRJT05fU1RBQ0tfU0xPVBAIEhMKD0VYQ0VQ",
+            "VElPTl9MT0NBTBAJEg0KCVNUQUNLU0xPVBAKEhIKDk5BTUVEX0FSR1VNRU5U",
+            "EAsSFwoTRElTUExBWV9DTEFTU19MT0NBTBAMEhEKDVBBVFRFUk5fTE9DQUwQ",
+            "DRIhCh1ERUNPTlNUUlVDVElPTl9JTklUX1RFTVBPUkFSWRAOIpYBChRJbFRy",
+            "eUNhdGNoSGFuZGxlck1zZxIiCgRib2R5GAEgASgLMhQuSWxCbG9ja0NvbnRh",
+            "aW5lck1zZxIgCgh2YXJpYWJsZRgCIAEoCzIOLklsVmFyaWFibGVNc2cSJAoG",
+            "ZmlsdGVyGAMgASgLMhQuSWxCbG9ja0NvbnRhaW5lck1zZxISCgpoYXNfZmls",
+            "dGVyGAQgASgIIkwKEklsU3dpdGNoU2VjdGlvbk1zZxINCgVsYWJlbBgBIAEo",
+            "AxInCgx0YXJnZXRfaW5zdHIYAiABKAsyES5JbEluc3RydWN0aW9uTXNnQlEK",
+            "EXNvb3QuZG90bmV0LnByb3RvQhNQcm90b0lsSW5zdHJ1Y3Rpb25zqgImU29v",
+            "dC5Eb3RuZXQuRGVjb21waWxlci5Nb2RlbHMuUHJvdG9idWZiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Soot.Dotnet.Decompiler.Models.Protobuf.AssemblyAllTypesReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlFunctionMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlFunctionMsg.Parser, new[]{ "Body", "Variables", "Error", "SourceFile" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlFunctionMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlFunctionMsg.Parser, new[]{ "Body", "Variables", "Error", "SourceFiles" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSourceLocationMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSourceLocationMsg.Parser, new[]{ "Line", "File" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlBlockContainerMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlBlockContainerMsg.Parser, new[]{ "Blocks" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlBlock), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlBlock.Parser, new[]{ "ListOfIlInstructions", "BlockName", "FinalInstruction" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Parser, new[]{ "OpCode", "Method", "Arguments", "ValueInstruction", "LambdaFunction", "ValueConstantString", "ValueConstantInt64", "ValueConstantFloat", "ValueConstantDouble", "ValueConstantBool", "ValueConstantUint64", "ConstantType", "Target", "Type", "Field", "Variable", "Operator", "Sign", "Left", "Right", "TargetLabel", "ComparisonKind", "Condition", "TrueInst", "FalseInst", "Array", "ConversionKind", "InputType", "TargetType", "Argument", "ResultType", "Indices", "TryBlock", "Handlers", "FinallyBlock", "FaultBlock", "Body", "KeyInstr", "DefaultInst", "SwitchSections", "CheckForOverflow", "IsLeavingFunction", "StartLine" }, null, new[]{ typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlOpCode), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlBinaryNumericOperator), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlSign), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlComparisonKind), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlConversionKind), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlStackType), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlPrimitiveType) }, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Parser, new[]{ "OpCode", "Method", "Arguments", "ValueInstruction", "LambdaFunction", "ValueConstantString", "ValueConstantInt64", "ValueConstantFloat", "ValueConstantDouble", "ValueConstantBool", "ValueConstantUint64", "ConstantType", "Target", "Type", "Field", "Variable", "Operator", "Sign", "Left", "Right", "TargetLabel", "ComparisonKind", "Condition", "TrueInst", "FalseInst", "Array", "ConversionKind", "InputType", "TargetType", "Argument", "ResultType", "Indices", "TryBlock", "Handlers", "FinallyBlock", "FaultBlock", "Body", "KeyInstr", "DefaultInst", "SwitchSections", "CheckForOverflow", "IsLeavingFunction", "SourceLocation" }, null, new[]{ typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlOpCode), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlBinaryNumericOperator), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlSign), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlComparisonKind), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlConversionKind), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlStackType), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionMsg.Types.IlPrimitiveType) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlVariableMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlVariableMsg.Parser, new[]{ "Type", "Name", "HasInitialValue", "VariableKind" }, null, new[]{ typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlVariableMsg.Types.IlVariableKind) }, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlTryCatchHandlerMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlTryCatchHandlerMsg.Parser, new[]{ "Body", "Variable", "Filter", "HasFilter" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSwitchSectionMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSwitchSectionMsg.Parser, new[]{ "Label", "TargetInstr" }, null, null, null, null)
@@ -185,7 +187,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       body_ = other.body_ != null ? other.body_.Clone() : null;
       variables_ = other.variables_.Clone();
       error_ = other.error_;
-      sourceFile_ = other.sourceFile_;
+      sourceFiles_ = other.sourceFiles_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -233,19 +235,18 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       }
     }
 
-    /// <summary>Field number for the "source_file" field.</summary>
-    public const int SourceFileFieldNumber = 4;
-    private string sourceFile_ = "";
+    /// <summary>Field number for the "source_files" field.</summary>
+    public const int SourceFilesFieldNumber = 4;
+    private static readonly pb::FieldCodec<string> _repeated_sourceFiles_codec
+        = pb::FieldCodec.ForString(34);
+    private readonly pbc::RepeatedField<string> sourceFiles_ = new pbc::RepeatedField<string>();
     /// <summary>
-    /// Path of the source file as recorded in the debug symbols, empty if unknown
+    /// Paths of the source files as recorded in the debug symbols; the first one is where the method starts
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string SourceFile {
-      get { return sourceFile_; }
-      set {
-        sourceFile_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
+    public pbc::RepeatedField<string> SourceFiles {
+      get { return sourceFiles_; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -266,7 +267,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       if (!object.Equals(Body, other.Body)) return false;
       if(!variables_.Equals(other.variables_)) return false;
       if (Error != other.Error) return false;
-      if (SourceFile != other.SourceFile) return false;
+      if(!sourceFiles_.Equals(other.sourceFiles_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -277,7 +278,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       if (body_ != null) hash ^= Body.GetHashCode();
       hash ^= variables_.GetHashCode();
       if (Error.Length != 0) hash ^= Error.GetHashCode();
-      if (SourceFile.Length != 0) hash ^= SourceFile.GetHashCode();
+      hash ^= sourceFiles_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -305,10 +306,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
         output.WriteRawTag(26);
         output.WriteString(Error);
       }
-      if (SourceFile.Length != 0) {
-        output.WriteRawTag(34);
-        output.WriteString(SourceFile);
-      }
+      sourceFiles_.WriteTo(output, _repeated_sourceFiles_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -328,10 +326,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
         output.WriteRawTag(26);
         output.WriteString(Error);
       }
-      if (SourceFile.Length != 0) {
-        output.WriteRawTag(34);
-        output.WriteString(SourceFile);
-      }
+      sourceFiles_.WriteTo(ref output, _repeated_sourceFiles_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -349,9 +344,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       if (Error.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Error);
       }
-      if (SourceFile.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(SourceFile);
-      }
+      size += sourceFiles_.CalculateSize(_repeated_sourceFiles_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -374,9 +367,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       if (other.Error.Length != 0) {
         Error = other.Error;
       }
-      if (other.SourceFile.Length != 0) {
-        SourceFile = other.SourceFile;
-      }
+      sourceFiles_.Add(other.sourceFiles_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -412,7 +403,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
             break;
           }
           case 34: {
-            SourceFile = input.ReadString();
+            sourceFiles_.AddEntriesFrom(input, _repeated_sourceFiles_codec);
             break;
           }
         }
@@ -450,7 +441,248 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
             break;
           }
           case 34: {
-            SourceFile = input.ReadString();
+            sourceFiles_.AddEntriesFrom(ref input, _repeated_sourceFiles_codec);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class IlSourceLocationMsg : pb::IMessage<IlSourceLocationMsg>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<IlSourceLocationMsg> _parser = new pb::MessageParser<IlSourceLocationMsg>(() => new IlSourceLocationMsg());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<IlSourceLocationMsg> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[1]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public IlSourceLocationMsg() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public IlSourceLocationMsg(IlSourceLocationMsg other) : this() {
+      line_ = other.line_;
+      file_ = other.file_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public IlSourceLocationMsg Clone() {
+      return new IlSourceLocationMsg(this);
+    }
+
+    /// <summary>Field number for the "line" field.</summary>
+    public const int LineFieldNumber = 1;
+    private int line_;
+    /// <summary>
+    /// 0 if the compiler marked the code as hidden, i.e. there is definitely no source line
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Line {
+      get { return line_; }
+      set {
+        line_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "file" field.</summary>
+    public const int FileFieldNumber = 2;
+    private int file_;
+    /// <summary>
+    /// Index into IlFunctionMsg.source_files
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int File {
+      get { return file_; }
+      set {
+        file_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as IlSourceLocationMsg);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(IlSourceLocationMsg other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Line != other.Line) return false;
+      if (File != other.File) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Line != 0) hash ^= Line.GetHashCode();
+      if (File != 0) hash ^= File.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Line != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(Line);
+      }
+      if (File != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(File);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Line != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(Line);
+      }
+      if (File != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(File);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Line != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Line);
+      }
+      if (File != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(File);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(IlSourceLocationMsg other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Line != 0) {
+        Line = other.Line;
+      }
+      if (other.File != 0) {
+        File = other.File;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Line = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            File = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            Line = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            File = input.ReadInt32();
             break;
           }
         }
@@ -475,7 +707,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[1]; }
+      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[2]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -665,7 +897,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[2]; }
+      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[3]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -935,7 +1167,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[3]; }
+      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[4]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -997,7 +1229,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       switchSections_ = other.switchSections_.Clone();
       checkForOverflow_ = other.checkForOverflow_;
       isLeavingFunction_ = other.isLeavingFunction_;
-      startLine_ = other.startLine_;
+      sourceLocation_ = other.sourceLocation_ != null ? other.sourceLocation_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1558,18 +1790,18 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       }
     }
 
-    /// <summary>Field number for the "start_line" field.</summary>
-    public const int StartLineFieldNumber = 87;
-    private int startLine_;
+    /// <summary>Field number for the "source_location" field.</summary>
+    public const int SourceLocationFieldNumber = 87;
+    private global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSourceLocationMsg sourceLocation_;
     /// <summary>
-    /// Source line of a statement, 0 if unknown
+    /// Source location of a statement, not set if unknown
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int StartLine {
-      get { return startLine_; }
+    public global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSourceLocationMsg SourceLocation {
+      get { return sourceLocation_; }
       set {
-        startLine_ = value;
+        sourceLocation_ = value;
       }
     }
 
@@ -1630,7 +1862,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       if(!switchSections_.Equals(other.switchSections_)) return false;
       if (CheckForOverflow != other.CheckForOverflow) return false;
       if (IsLeavingFunction != other.IsLeavingFunction) return false;
-      if (StartLine != other.StartLine) return false;
+      if (!object.Equals(SourceLocation, other.SourceLocation)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1680,7 +1912,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       hash ^= switchSections_.GetHashCode();
       if (CheckForOverflow != false) hash ^= CheckForOverflow.GetHashCode();
       if (IsLeavingFunction != false) hash ^= IsLeavingFunction.GetHashCode();
-      if (StartLine != 0) hash ^= StartLine.GetHashCode();
+      if (sourceLocation_ != null) hash ^= SourceLocation.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1855,9 +2087,9 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
         output.WriteRawTag(178, 5);
         output.WriteMessage(LambdaFunction);
       }
-      if (StartLine != 0) {
-        output.WriteRawTag(184, 5);
-        output.WriteInt32(StartLine);
+      if (sourceLocation_ != null) {
+        output.WriteRawTag(186, 5);
+        output.WriteMessage(SourceLocation);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -2025,9 +2257,9 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
         output.WriteRawTag(178, 5);
         output.WriteMessage(LambdaFunction);
       }
-      if (StartLine != 0) {
-        output.WriteRawTag(184, 5);
-        output.WriteInt32(StartLine);
+      if (sourceLocation_ != null) {
+        output.WriteRawTag(186, 5);
+        output.WriteMessage(SourceLocation);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
@@ -2157,8 +2389,8 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       if (IsLeavingFunction != false) {
         size += 2 + 1;
       }
-      if (StartLine != 0) {
-        size += 2 + pb::CodedOutputStream.ComputeInt32Size(StartLine);
+      if (sourceLocation_ != null) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(SourceLocation);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2350,8 +2582,11 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       if (other.IsLeavingFunction != false) {
         IsLeavingFunction = other.IsLeavingFunction;
       }
-      if (other.StartLine != 0) {
-        StartLine = other.StartLine;
+      if (other.sourceLocation_ != null) {
+        if (sourceLocation_ == null) {
+          SourceLocation = new global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSourceLocationMsg();
+        }
+        SourceLocation.MergeFrom(other.SourceLocation);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2600,8 +2835,11 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
             input.ReadMessage(LambdaFunction);
             break;
           }
-          case 696: {
-            StartLine = input.ReadInt32();
+          case 698: {
+            if (sourceLocation_ == null) {
+              SourceLocation = new global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSourceLocationMsg();
+            }
+            input.ReadMessage(SourceLocation);
             break;
           }
         }
@@ -2851,8 +3089,11 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
             input.ReadMessage(LambdaFunction);
             break;
           }
-          case 696: {
-            StartLine = input.ReadInt32();
+          case 698: {
+            if (sourceLocation_ == null) {
+              SourceLocation = new global::Soot.Dotnet.Decompiler.Models.Protobuf.IlSourceLocationMsg();
+            }
+            input.ReadMessage(SourceLocation);
             break;
           }
         }
@@ -3057,7 +3298,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[4]; }
+      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[5]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3401,7 +3642,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[5]; }
+      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[6]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3737,7 +3978,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[6]; }
+      get { return global::Soot.Dotnet.Decompiler.Models.Protobuf.IlInstructionsReflection.Descriptor.MessageTypes[7]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

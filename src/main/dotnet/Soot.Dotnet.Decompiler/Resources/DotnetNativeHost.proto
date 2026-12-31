@@ -19,6 +19,8 @@ message AnalyzerParamsMsg {
   string event_name = 8;
   EventAccessorType event_accessor_type = 9;
   bool debug_mode = 10;
+  // Add the source locations from the debug symbols to method bodies
+  bool source_locations = 13;
 }
 
 enum AnalyzerMethodCall {

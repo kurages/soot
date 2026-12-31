@@ -22,7 +22,6 @@
 
 using System;
 using System.Linq;
-using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using ICSharpCode.Decompiler.IL;
 using ICSharpCode.Decompiler.TypeSystem;
@@ -34,7 +33,8 @@ namespace Soot.Dotnet.Decompiler.Parser
 {
     public partial class AssemblyParser
     {
-        public CliByteArray GetMethodBody(string typeReflectionName, string methodName, int peToken)
+        public CliByteArray GetMethodBody(string typeReflectionName, string methodName, int peToken,
+            bool sourceLocations = false)
         {
             methodName = DefinitionUtils.ConvertConstructorMethodName(methodName);
             var logger = Logger.WithProperty("TypeName", typeReflectionName)
@@ -56,9 +56,7 @@ namespace Soot.Dotnet.Decompiler.Parser
                 if (!(methodDefinition is { HasBody: true }))
                     throw new MethodBodyNotExistException(typeReflectionName, methodName, peToken);
 
-                var methodBody = ExtractMethodBody(methodDefinition);
-                returnValue = ProtoConverter.ProtoConverter.ConvertMethodBody(methodBody,
-                    SourceLines.GetMethod((MethodDefinitionHandle)methodDefinition.MetadataToken));
+                returnValue = ConvertMethodBody(methodDefinition, sourceLocations);
             }
             catch (MethodBodyNotExistException e)
             {

@@ -51,6 +51,7 @@ import soot.jimple.MonitorStmt;
 import soot.jimple.Stmt;
 import soot.jimple.StmtBody;
 import soot.options.Options;
+import soot.tagkit.Tag;
 import soot.toolkits.graph.ExceptionalUnitGraph;
 import soot.toolkits.graph.ExceptionalUnitGraphFactory;
 import soot.toolkits.graph.PseudoTopologicalOrderer;
@@ -259,7 +260,12 @@ public class Aggregator extends BodyTransformer {
         // was a simple copy". This way, when there's a load of a
         // constant followed by an invoke, the invoke gets the tags.
         if (wasSimpleCopy) {
-          // usepairUnit.removeAllTags();
+          // Tags of the same name are replaced, since only the first one would be visible.
+          for (Tag t : s.getTags()) {
+            while (usepairUnit.hasTag(t.getName())) {
+              usepairUnit.removeTag(t.getName());
+            }
+          }
           usepairUnit.addAllTagsOf(s);
         }
         hadAggregation = true;

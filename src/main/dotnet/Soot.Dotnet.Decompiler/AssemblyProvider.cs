@@ -287,11 +287,13 @@ namespace Soot.Dotnet.Decompiler
                 return paramsMsg.AnalyzerMethodCall switch
                 {
                     AnalyzerMethodCall.GetMethodBody => assemblyParser.GetMethodBody(paramsMsg.TypeReflectionName,
-                        paramsMsg.MethodName, paramsMsg.MethodPeToken),
+                        paramsMsg.MethodName, paramsMsg.MethodPeToken, paramsMsg.SourceLocations),
                     AnalyzerMethodCall.GetMethodBodyOfEvent => assemblyParser.GetMethodBodyOfEvent(
-                        paramsMsg.TypeReflectionName, paramsMsg.EventName, paramsMsg.EventAccessorType),
+                        paramsMsg.TypeReflectionName, paramsMsg.EventName, paramsMsg.EventAccessorType,
+                        paramsMsg.SourceLocations),
                     AnalyzerMethodCall.GetMethodBodyOfProperty => assemblyParser.GetMethodBodyOfProperty(
-                        paramsMsg.TypeReflectionName, paramsMsg.PropertyName, paramsMsg.PropertyIsSetter),
+                        paramsMsg.TypeReflectionName, paramsMsg.PropertyName, paramsMsg.PropertyIsSetter,
+                        paramsMsg.SourceLocations),
                     AnalyzerMethodCall.GetTypeDef => assemblyParser.GetTypeDefinition(paramsMsg.TypeReflectionName),
                     AnalyzerMethodCall.GetAllTypes => assemblyParser.GetAllTypeDefinitions(),
                     AnalyzerMethodCall.NoCall => throw new SystemException("AssemblyContent Method was not set!"),

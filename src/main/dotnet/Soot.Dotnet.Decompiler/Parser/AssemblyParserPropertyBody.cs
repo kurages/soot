@@ -22,7 +22,6 @@
 
 using System;
 using System.Linq;
-using System.Reflection.Metadata;
 using Soot.Dotnet.Decompiler.Exceptions;
 using Soot.Dotnet.Decompiler.Helper;
 using Soot.Dotnet.Decompiler.Models.Cli;
@@ -31,7 +30,8 @@ namespace Soot.Dotnet.Decompiler.Parser
 {
     public partial class AssemblyParser
     {
-        public CliByteArray GetMethodBodyOfProperty(string typeReflectionName, string propertyName, bool isSetter)
+        public CliByteArray GetMethodBodyOfProperty(string typeReflectionName, string propertyName, bool isSetter,
+            bool sourceLocations = false)
         {
             typeReflectionName = DefinitionUtils.ConvertJvmToCilNaming(typeReflectionName);
 
@@ -54,9 +54,7 @@ namespace Soot.Dotnet.Decompiler.Parser
                 if (!(methodDefinition is { HasBody: true }))
                     throw new MethodBodyNotExistException(typeReflectionName, propertyDefinition.Name, isSetter);
 
-                var methodBody = ExtractMethodBody(methodDefinition);
-                returnValue = ProtoConverter.ProtoConverter.ConvertMethodBody(methodBody,
-                    SourceLines.GetMethod((MethodDefinitionHandle)methodDefinition.MetadataToken));
+                returnValue = ConvertMethodBody(methodDefinition, sourceLocations);
             }
             catch (MethodBodyNotExistException e)
             {

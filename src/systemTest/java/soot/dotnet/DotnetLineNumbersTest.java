@@ -31,11 +31,17 @@ import org.junit.Test;
 
 import soot.SootMethod;
 import soot.Unit;
+import soot.jimple.ArrayRef;
 import soot.jimple.AssignStmt;
+import soot.jimple.IdentityStmt;
+import soot.jimple.InstanceFieldRef;
 import soot.jimple.JimpleBody;
 import soot.jimple.ReturnStmt;
+import soot.jimple.Stmt;
+import soot.jimple.ThrowStmt;
 import soot.options.Options;
 import soot.tagkit.LineNumberTag;
+import soot.tagkit.SourceFileLineNumberTag;
 import soot.tagkit.SourceFileTag;
 
 /**
@@ -93,5 +99,93 @@ public class DotnetLineNumbersTest extends AbstractDotnetTestingFramework {
     JimpleBody b = body(testClass("Lines"), "Statements", 1);
 
     assertFalse(assignment(b, 1).hasTag(LineNumberTag.NAME));
+    assertFalse(b.getMethod().hasTag(SourceFileTag.NAME));
+  }
+
+  @Test
+  public void nestedHiddenCodeHasNoLine() {
+    JimpleBody b = body(testClass("Lines"), "NestedHidden", 1);
+
+    assertEquals(304, assignment(b, 1).getJavaSourceStartLineNumber());
+    assertFalse(assignment(b, 2).hasTag(LineNumberTag.NAME));
+    assertFalse(assignment(b, 3).hasTag(LineNumberTag.NAME));
+    assertEquals(330, assignment(b, 4).getJavaSourceStartLineNumber());
+  }
+
+  @Test
+  public void codeAddedForTryBlocksHasNoLine() {
+    JimpleBody b = body(testClass("Lines"), "Statements", 1);
+
+    for (Unit u : b.getUnits()) {
+      if (u instanceof IdentityStmt || u instanceof ThrowStmt) {
+        assertFalse("Unexpected line at " + u, u.hasTag(LineNumberTag.NAME));
+      }
+    }
+  }
+
+  @Test
+  public void statementsOfOtherFilesNameTheirFile() {
+    JimpleBody b = body(testClass("Lines"), "SeveralFiles", 0);
+
+    String file = ((SourceFileTag) b.getMethod().getTag(SourceFileTag.NAME)).getSourceFile();
+    assertTrue("Unexpected file " + file, file.endsWith("Custom.cs"));
+
+    assertFalse(assignment(b, 1).getTag(LineNumberTag.NAME) instanceof SourceFileLineNumberTag);
+    SourceFileLineNumberTag other = (SourceFileLineNumberTag) assignment(b, 2).getTag(LineNumberTag.NAME);
+    assertEquals(50, other.getLineNumber());
+    assertTrue("Unexpected file " + other.getSourceFile(), other.getSourceFile().endsWith("Page.aspx"));
+    assertEquals(410, assignment(b, 3).getJavaSourceStartLineNumber());
+    assertFalse(assignment(b, 3).getTag(LineNumberTag.NAME) instanceof SourceFileLineNumberTag);
+  }
+
+  @Test
+  public void arrayWritesHaveTheLineOfTheInitializer() {
+    assertArrayWriteLines(body(testClass("Lines"), "ConstantArray", 0), 8, 502);
+    assertArrayWriteLines(body(testClass("Lines"), "MovedArrayWrites", 0), 5, 607);
+  }
+
+  private static void assertArrayWriteLines(JimpleBody b, int count, int line) {
+    int found = 0;
+    for (Unit u : b.getUnits()) {
+      if (u instanceof AssignStmt && ((AssignStmt) u).getLeftOp() instanceof ArrayRef) {
+        assertEquals("Line of " + u, line, u.getJavaSourceStartLineNumber());
+        found++;
+      }
+    }
+    assertEquals(count, found);
+  }
+
+  @Test
+  public void expressionsOverSeveralLinesHaveTheLineOfTheStatement() {
+    JimpleBody b = body(testClass("Lines"), "MultipleLines", 1);
+
+    for (Unit u : b.getUnits()) {
+      if (((Stmt) u).containsInvokeExpr() || u.toString().contains(" + ")) {
+        assertEquals("Line of " + u, 702, u.getJavaSourceStartLineNumber());
+      }
+    }
+  }
+
+  @Test
+  public void referenceUpdatesHaveTheLineOfTheAssignment() {
+    JimpleBody b = body(testClass("Lines"), "ByReference", 1);
+
+    int found = 0;
+    for (Unit u : b.getUnits()) {
+      if (u instanceof AssignStmt && ((AssignStmt) u).getLeftOp() instanceof InstanceFieldRef) {
+        assertEquals("Line of " + u, 802, u.getJavaSourceStartLineNumber());
+        found++;
+      }
+    }
+    assertEquals(1, found);
+  }
+
+  @Test
+  public void debugSymbolsMayBeEmbedded() {
+    SootMethod m = method(loadClass("Soot.SystemTest.Dotnet.Referenced.Registry"), "UseConstant", 0);
+
+    assertEquals(20, assertUnit(body(m), ReturnStmt.class).getJavaSourceStartLineNumber());
+    String file = ((SourceFileTag) m.getTag(SourceFileTag.NAME)).getSourceFile();
+    assertTrue("Unexpected file " + file, file.endsWith("Referenced.cs"));
   }
 }

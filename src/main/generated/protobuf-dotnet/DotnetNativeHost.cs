@@ -24,26 +24,27 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
     static DotnetNativeHostReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "ChZEb3RuZXROYXRpdmVIb3N0LnByb3RvIsMCChFBbmFseXplclBhcmFtc01z",
+            "ChZEb3RuZXROYXRpdmVIb3N0LnByb3RvIt0CChFBbmFseXplclBhcmFtc01z",
             "ZxIxChRhbmFseXplcl9tZXRob2RfY2FsbBgBIAEoDjITLkFuYWx5emVyTWV0",
             "aG9kQ2FsbBIjChthc3NlbWJseV9maWxlX2Fic29sdXRlX3BhdGgYAiABKAkS",
             "HAoUdHlwZV9yZWZsZWN0aW9uX25hbWUYAyABKAkSEwoLbWV0aG9kX25hbWUY",
             "BCABKAkSFwoPbWV0aG9kX3BlX3Rva2VuGAwgASgFEhUKDXByb3BlcnR5X25h",
             "bWUYBiABKAkSGgoScHJvcGVydHlfaXNfc2V0dGVyGAcgASgIEhIKCmV2ZW50",
             "X25hbWUYCCABKAkSLwoTZXZlbnRfYWNjZXNzb3JfdHlwZRgJIAEoDjISLkV2",
-            "ZW50QWNjZXNzb3JUeXBlEhIKCmRlYnVnX21vZGUYCiABKAgqmgEKEkFuYWx5",
-            "emVyTWV0aG9kQ2FsbBILCgdOT19DQUxMEAASEQoNR0VUX0FMTF9UWVBFUxAB",
-            "EhMKD0dFVF9NRVRIT0RfQk9EWRACEh8KG0dFVF9NRVRIT0RfQk9EWV9PRl9Q",
-            "Uk9QRVJUWRADEhwKGEdFVF9NRVRIT0RfQk9EWV9PRl9FVkVOVBAEEhAKDEdF",
-            "VF9UWVBFX0RFRhAFKmQKEUV2ZW50QWNjZXNzb3JUeXBlEhMKD05PX0VWRU5U",
-            "X01FVEhPRBAAEhAKDEFERF9BQ0NFU1NPUhABEhMKD0lOVk9LRV9BQ0NFU1NP",
-            "UhACEhMKD1JFTU9WRV9BQ0NFU1NPUhADQlMKEXNvb3QuZG90bmV0LnByb3Rv",
-            "QhVQcm90b0RvdG5ldE5hdGl2ZUhvc3SqAiZTb290LkRvdG5ldC5EZWNvbXBp",
-            "bGVyLk1vZGVscy5Qcm90b2J1ZmIGcHJvdG8z"));
+            "ZW50QWNjZXNzb3JUeXBlEhIKCmRlYnVnX21vZGUYCiABKAgSGAoQc291cmNl",
+            "X2xvY2F0aW9ucxgNIAEoCCqaAQoSQW5hbHl6ZXJNZXRob2RDYWxsEgsKB05P",
+            "X0NBTEwQABIRCg1HRVRfQUxMX1RZUEVTEAESEwoPR0VUX01FVEhPRF9CT0RZ",
+            "EAISHwobR0VUX01FVEhPRF9CT0RZX09GX1BST1BFUlRZEAMSHAoYR0VUX01F",
+            "VEhPRF9CT0RZX09GX0VWRU5UEAQSEAoMR0VUX1RZUEVfREVGEAUqZAoRRXZl",
+            "bnRBY2Nlc3NvclR5cGUSEwoPTk9fRVZFTlRfTUVUSE9EEAASEAoMQUREX0FD",
+            "Q0VTU09SEAESEwoPSU5WT0tFX0FDQ0VTU09SEAISEwoPUkVNT1ZFX0FDQ0VT",
+            "U09SEANCUwoRc29vdC5kb3RuZXQucHJvdG9CFVByb3RvRG90bmV0TmF0aXZl",
+            "SG9zdKoCJlNvb3QuRG90bmV0LkRlY29tcGlsZXIuTW9kZWxzLlByb3RvYnVm",
+            "YgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.AnalyzerMethodCall), typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.EventAccessorType), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.AnalyzerParamsMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.AnalyzerParamsMsg.Parser, new[]{ "AnalyzerMethodCall", "AssemblyFileAbsolutePath", "TypeReflectionName", "MethodName", "MethodPeToken", "PropertyName", "PropertyIsSetter", "EventName", "EventAccessorType", "DebugMode" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Soot.Dotnet.Decompiler.Models.Protobuf.AnalyzerParamsMsg), global::Soot.Dotnet.Decompiler.Models.Protobuf.AnalyzerParamsMsg.Parser, new[]{ "AnalyzerMethodCall", "AssemblyFileAbsolutePath", "TypeReflectionName", "MethodName", "MethodPeToken", "PropertyName", "PropertyIsSetter", "EventName", "EventAccessorType", "DebugMode", "SourceLocations" }, null, null, null, null)
           }));
     }
     #endregion
@@ -114,6 +115,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       eventName_ = other.eventName_;
       eventAccessorType_ = other.eventAccessorType_;
       debugMode_ = other.debugMode_;
+      sourceLocations_ = other.sourceLocations_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -243,6 +245,21 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       }
     }
 
+    /// <summary>Field number for the "source_locations" field.</summary>
+    public const int SourceLocationsFieldNumber = 13;
+    private bool sourceLocations_;
+    /// <summary>
+    /// Add the source locations from the debug symbols to method bodies
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool SourceLocations {
+      get { return sourceLocations_; }
+      set {
+        sourceLocations_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -268,6 +285,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       if (EventName != other.EventName) return false;
       if (EventAccessorType != other.EventAccessorType) return false;
       if (DebugMode != other.DebugMode) return false;
+      if (SourceLocations != other.SourceLocations) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -285,6 +303,7 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       if (EventName.Length != 0) hash ^= EventName.GetHashCode();
       if (EventAccessorType != global::Soot.Dotnet.Decompiler.Models.Protobuf.EventAccessorType.NoEventMethod) hash ^= EventAccessorType.GetHashCode();
       if (DebugMode != false) hash ^= DebugMode.GetHashCode();
+      if (SourceLocations != false) hash ^= SourceLocations.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -343,6 +362,10 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
         output.WriteRawTag(96);
         output.WriteInt32(MethodPeToken);
       }
+      if (SourceLocations != false) {
+        output.WriteRawTag(104);
+        output.WriteBool(SourceLocations);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -393,6 +416,10 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
         output.WriteRawTag(96);
         output.WriteInt32(MethodPeToken);
       }
+      if (SourceLocations != false) {
+        output.WriteRawTag(104);
+        output.WriteBool(SourceLocations);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -431,6 +458,9 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) EventAccessorType);
       }
       if (DebugMode != false) {
+        size += 1 + 1;
+      }
+      if (SourceLocations != false) {
         size += 1 + 1;
       }
       if (_unknownFields != null) {
@@ -474,6 +504,9 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
       }
       if (other.DebugMode != false) {
         DebugMode = other.DebugMode;
+      }
+      if (other.SourceLocations != false) {
+        SourceLocations = other.SourceLocations;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -534,6 +567,10 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
             MethodPeToken = input.ReadInt32();
             break;
           }
+          case 104: {
+            SourceLocations = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -591,6 +628,10 @@ namespace Soot.Dotnet.Decompiler.Models.Protobuf {
           }
           case 96: {
             MethodPeToken = input.ReadInt32();
+            break;
+          }
+          case 104: {
+            SourceLocations = input.ReadBool();
             break;
           }
         }

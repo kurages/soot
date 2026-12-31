@@ -56,7 +56,7 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
             var returnValue = new CliByteArray();
             var protoConverter = new ProtoConverter(false, sourceLines);
             var protoBlockContainer = protoConverter.ToIlFunctionMessage(ilBody);
-            protoBlockContainer.SourceFile = sourceLines.File;
+            protoBlockContainer.SourceFiles.Add(sourceLines.Files);
             returnValue.SetArray(protoBlockContainer.ToByteArray());
             return returnValue;
         }
@@ -67,7 +67,7 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
             foreach (var instruction in block.Instructions)
             {
                 var message = VisitIlAst(instruction);
-                message.StartLine = _sourceLines.GetLine(instruction);
+                message.SourceLocation = _sourceLines.GetLocation(instruction);
                 b.ListOfIlInstructions.Add(message);
             }
 

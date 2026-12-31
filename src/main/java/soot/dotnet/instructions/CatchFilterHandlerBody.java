@@ -92,10 +92,12 @@ public class CatchFilterHandlerBody {
       Value returnValue = ((ReturnStmt) returnStmt).getOp();
       ConditionExpr cond = Jimple.v().newEqExpr(returnValue, IntConstant.v(0));
       IfStmt ifRetCondStmt = Jimple.v().newIfStmt(cond, filterCondFalseNop); // if ret==0 ignore handler
+      ifRetCondStmt.addAllTagsOf(returnStmt);
       // jump to end of filter instructions - cond true
       if (!handlerBody.getUnits().isEmpty()) {
         // this may happen when there is an empty handler
         GotoStmt gotoHandlerBodyCondTrueStmt = Jimple.v().newGotoStmt(handlerBody.getUnits().getFirst());
+        gotoHandlerBodyCondTrueStmt.addAllTagsOf(returnStmt);
 
         handlerFilterContainerBlockBody.getUnits().insertAfter(gotoHandlerBodyCondTrueStmt, returnStmt);
       }

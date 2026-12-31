@@ -83,7 +83,8 @@ import soot.jimple.toolkits.scalar.IdentityOperationEliminator;
 import soot.jimple.toolkits.scalar.NopEliminator;
 import soot.jimple.toolkits.scalar.UnconditionalBranchFolder;
 import soot.jimple.toolkits.scalar.UnreachableCodeEliminator;
-import soot.options.Options;
+import soot.tagkit.LineNumberTag;
+import soot.tagkit.SourceFileLineNumberTag;
 import soot.tagkit.SourceFileTag;
 import soot.toolkits.exceptions.TrapTightener;
 import soot.toolkits.graph.ExceptionalUnitGraph;
@@ -102,6 +103,8 @@ public class DotnetBody {
       = "<System.Runtime.CompilerServices.RuntimeHelpers:" + "void InitializeArray(System.Array,System.RuntimeFieldHandle)>";
   private final ProtoIlInstructions.IlFunctionMsg ilFunctionMsg;
   private JimpleBody jb;
+  // units without a source line according to the debug symbols, in contrast to units whose line is just not known yet
+  private final Set<Unit> hiddenUnits = new HashSet<>();
 
   public BlockEntryPointsManager blockEntryPointsManager;
   public DotnetBodyVariableManager variableManager;
@@ -125,6 +128,22 @@ public class DotnetBody {
     this.dotnetMethodSig = methodSignature;
     this.ilFunctionMsg = ilFunctionMsg;
     blockEntryPointsManager = new BlockEntryPointsManager();
+  }
+
+  /**
+   * Sets the source location of the given unit, unless it already has a more precise one.
+   */
+  public void addSourceLocation(Unit u, ProtoIlInstructions.IlSourceLocationMsg location) {
+    if (u.hasTag(LineNumberTag.NAME) || hiddenUnits.contains(u)) {
+      return;
+    }
+    if (location.getLine() <= 0) {
+      hiddenUnits.add(u);
+    } else if (location.getFile() == 0) {
+      u.addTag(new LineNumberTag(location.getLine()));
+    } else {
+      u.addTag(new SourceFileLineNumberTag(ilFunctionMsg.getSourceFiles(location.getFile()), location.getLine()));
+    }
   }
 
   public void jimplify(JimpleBody jb) {
@@ -205,11 +224,11 @@ public class DotnetBody {
 
     renameLocals(jb);
 
-    if (Options.v().keep_line_number() && !ilFunctionMsg.getSourceFile().isEmpty()) {
+    if (ilFunctionMsg.getSourceFilesCount() > 0) {
       // partial classes may be spread over several files, thus the file belongs to the method
       SootMethod method = dotnetMethodSig.getSootMethodSignature();
       method.removeTag(SourceFileTag.NAME);
-      method.addTag(new SourceFileTag(ilFunctionMsg.getSourceFile()));
+      method.addTag(new SourceFileTag(ilFunctionMsg.getSourceFiles(0)));
     }
 
     for (Unit u : jb.getUnits()) {
@@ -262,7 +281,9 @@ public class DotnetBody {
                 byte[] val = t.getValue();
                 List<Unit> toInsert = new ArrayList<>(val.length);
                 for (int i = 0; i < val.length; i++) {
-                  toInsert.add(j.newAssignStmt(j.newArrayRef(arg, IntConstant.v(i)), ByteConstant.v(val[i])));
+                  Unit write = j.newAssignStmt(j.newArrayRef(arg, IntConstant.v(i)), ByteConstant.v(val[i]));
+                  write.addAllTagsOf(c);
+                  toInsert.add(write);
                 }
                 uchain.insertAfter(toInsert, c);
                 uchain.remove(c);
@@ -311,6 +332,7 @@ public class DotnetBody {
 
             SootMethod ctor = rt.getSootClass().getMethod("<init>", Collections.emptyList());
             InvokeStmt ctorcall = j.newInvokeStmt(j.newSpecialInvokeExpr(base, ctor.makeRef()));
+            ctorcall.addAllTagsOf(crt);
             uchain.insertAfter(ctorcall, crt);
           }
         }
@@ -339,7 +361,9 @@ public class DotnetBody {
           Local unwrapped = (Local) lop;
           Local wrapped = unwrappedToWrapped.get(unwrapped);
           if (wrapped != null) {
-            unitchain.insertAfter(ByReferenceWrapperGenerator.getUpdateWrappedValueCall(wrapped, unwrapped), u);
+            Unit update = ByReferenceWrapperGenerator.getUpdateWrappedValueCall(wrapped, unwrapped);
+            update.addAllTagsOf(u);
+            unitchain.insertAfter(update, u);
           }
         }
 

@@ -28,16 +28,23 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using ICSharpCode.Decompiler.IL;
 using NLog;
+using Soot.Dotnet.Decompiler.Models.Protobuf;
 
 namespace Soot.Dotnet.Decompiler.Helper
 {
     /// <summary>
     ///     Reads the source locations of an assembly from its portable PDB, which is either embedded into the
     ///     assembly or stored next to it. The older Windows PDB format is not supported.
+    ///     Missing or damaged debug symbols only result in missing locations.
     /// </summary>
     public class SourceLineProvider
     {
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
+
+        /// <summary>
+        ///     Owns the memory _pdb points to. Both live as long as the parser of the assembly, no file is kept open.
+        /// </summary>
+        private readonly MetadataReaderProvider _pdbProvider;
 
         private readonly MetadataReader _pdb;
 
@@ -45,13 +52,13 @@ namespace Soot.Dotnet.Decompiler.Helper
         {
             try
             {
-                var peReader = new PEReader(new MemoryStream(File.ReadAllBytes(assemblyPath)));
+                using var peReader = new PEReader(File.OpenRead(assemblyPath));
                 if (peReader.TryOpenAssociatedPortablePdb(assemblyPath,
                         path => File.Exists(path) ? new MemoryStream(File.ReadAllBytes(path)) : null,
-                        out var provider, out _))
-                    _pdb = provider.GetMetadataReader();
+                        out _pdbProvider, out _))
+                    _pdb = _pdbProvider.GetMetadataReader();
             }
-            catch (Exception e) when (e is BadImageFormatException || e is IOException)
+            catch (Exception e)
             {
                 Logger.Warn(e, "Could not read the debug symbols of " + assemblyPath);
             }
@@ -62,14 +69,24 @@ namespace Soot.Dotnet.Decompiler.Helper
             if (_pdb == null || method.IsNil)
                 return MethodSourceLines.None;
 
-            var debugInformation = _pdb.GetMethodDebugInformation(method.ToDebugInformationHandle());
-            if (debugInformation.SequencePointsBlob.IsNil)
-                return MethodSourceLines.None;
+            try
+            {
+                var debugInformation = _pdb.GetMethodDebugInformation(method.ToDebugInformationHandle());
+                if (debugInformation.SequencePointsBlob.IsNil)
+                    return MethodSourceLines.None;
 
-            var points = debugInformation.GetSequencePoints().OrderBy(p => p.Offset).ToList();
-            var document = points.FirstOrDefault(p => !p.IsHidden).Document;
-            var file = document.IsNil ? "" : _pdb.GetString(_pdb.GetDocument(document).Name);
-            return new MethodSourceLines(file, points);
+                var points = debugInformation.GetSequencePoints().OrderBy(p => p.Offset).ToList();
+                var documents = points.Where(p => !p.IsHidden).Select(p => p.Document).Distinct().ToList();
+                var files = documents.Select(d => _pdb.GetString(_pdb.GetDocument(d).Name)).ToList();
+                return new MethodSourceLines(files, points.Select(p => (p.Offset, p.IsHidden
+                    ? new IlSourceLocationMsg()
+                    : new IlSourceLocationMsg { Line = p.StartLine, File = documents.IndexOf(p.Document) })).ToList());
+            }
+            catch (Exception e)
+            {
+                Logger.Warn(e, "Could not read the source lines of a method");
+                return MethodSourceLines.None;
+            }
         }
     }
 
@@ -78,37 +95,51 @@ namespace Soot.Dotnet.Decompiler.Helper
     /// </summary>
     public class MethodSourceLines
     {
-        public static readonly MethodSourceLines None = new MethodSourceLines("", new List<SequencePoint>());
+        public static readonly MethodSourceLines None =
+            new MethodSourceLines(new List<string>(), new List<(int, IlSourceLocationMsg)>());
 
-        private readonly List<SequencePoint> _points;
+        private readonly List<(int Offset, IlSourceLocationMsg Location)> _points;
 
-        internal MethodSourceLines(string file, List<SequencePoint> points)
+        internal MethodSourceLines(IReadOnlyList<string> files, List<(int, IlSourceLocationMsg)> points)
         {
-            File = file;
+            Files = files;
             _points = points;
         }
 
         /// <summary>
-        ///     Path of the source file as recorded by the compiler, or an empty string
+        ///     Paths of the source files as recorded by the compiler, in the order of the code
         /// </summary>
-        public string File { get; }
+        public IReadOnlyList<string> Files { get; }
 
         /// <summary>
-        ///     First source line of the statement the instruction belongs to
+        ///     Location of the source statement the instruction belongs to
         /// </summary>
-        /// <returns>line number or 0 if there is none, e.g. for code generated by the compiler</returns>
-        public int GetLine(ILInstruction instruction)
+        /// <returns>the location, one without a line if the compiler hid the code, or null if it is unknown</returns>
+        public IlSourceLocationMsg GetLocation(ILInstruction instruction)
         {
             if (_points.Count == 0)
-                return 0;
+                return null;
 
-            // instructions that were created by a transformation have no range of their own
-            var origin = instruction.Descendants.Prepend(instruction).FirstOrDefault(i => !i.ILRangeIsEmpty);
-            if (origin == null)
-                return 0;
+            // instructions that were created by a transformation have no range of their own; the operands only tell the
+            // statement if they agree on it
+            var candidates = RangedInstructions(instruction)
+                .Select(i => _points.FindLastIndex(p => p.Offset <= i.StartILOffset))
+                .Distinct().Take(2).ToList();
+            return candidates.Count == 1 && candidates[0] >= 0 ? _points[candidates[0]].Location : null;
+        }
 
-            var index = _points.FindLastIndex(p => p.Offset <= origin.StartILOffset);
-            return index < 0 || _points[index].IsHidden ? 0 : _points[index].StartLine;
+        /// <summary>
+        ///     The instruction itself or the closest operands with a range. Containers of other statements are left out,
+        ///     as these statements have their own locations.
+        /// </summary>
+        private static IEnumerable<ILInstruction> RangedInstructions(ILInstruction instruction)
+        {
+            if (instruction is TryInstruction || instruction is BlockContainer || instruction is ILFunction ||
+                instruction is Block { Kind: BlockKind.ControlFlow })
+                return Enumerable.Empty<ILInstruction>();
+            return instruction.ILRangeIsEmpty
+                ? instruction.Children.SelectMany(RangedInstructions)
+                : new[] { instruction };
         }
     }
 }

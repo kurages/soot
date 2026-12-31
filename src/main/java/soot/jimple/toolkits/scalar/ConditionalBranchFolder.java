@@ -71,7 +71,9 @@ public class ConditionalBranchFolder extends BodyTransformer {
           assert (cond instanceof IntConstant);
           if (((IntConstant) cond).value == 1) {
             // if condition always true, convert if to goto
-            units.swapWith(stmt, Jimple.v().newGotoStmt(ifs.getTarget()));
+            Unit gotoStmt = Jimple.v().newGotoStmt(ifs.getTarget());
+            gotoStmt.addAllTagsOf(stmt);
+            units.swapWith(stmt, gotoStmt);
             numTrue++;
           } else {
             // if condition is always false, just remove it
