@@ -49,13 +49,11 @@ public class DotnetAttributeArgument {
 
   public static AnnotationElem toAnnotationElem(ProtoAssemblyAllTypes.AttributeArgumentDefinition arg) {
     if (arg.getType().getTypeKind().equals(ProtoAssemblyAllTypes.TypeKindDef.ENUM)) {
-      // return new AnnotationIntElem(arg.getValueInt32(0), arg.getName());
-      // enums are ints in dotnet
       String name = "";
       if (arg.getValueStringCount() > 0) {
         name = arg.getValueString(0);
       }
-      return new AnnotationEnumElem(arg.getType().getFullname(), name, arg.getName());
+      return toEnumElem(arg, name);
     }
     if (arg.getType().getTypeKind().equals(ProtoAssemblyAllTypes.TypeKindDef.ARRAY)) {
       ArrayList<AnnotationElem> arrElements = new ArrayList<>();
@@ -110,12 +108,19 @@ public class DotnetAttributeArgument {
             arrElements.add(new AnnotationIntElem(Short.valueOf((short) v), arg.getName()));
           }
           break;
-        // UInt32 - uint
-        // UInt16 - ushort
-        // Uint64 - ulong
-        // SByte
+        case DotNetBasicTypes.SYSTEM_TYPE:
+        case DotNetBasicTypes.SYSTEM_OBJECT:
+          warnUnsupportedArray(arg);
+          break;
         default:
-          logger.warn("No implemented type for array annotation element, type: " + arg.getType().getFullname());
+          // Apart from the types above, only enums are allowed as elements (ECMA-335, II.23.3). Their constants are
+          // transferred by name; numbers mean that the enum type could not be resolved.
+          if (arg.getValueInt32Count() > 0 || arg.getValueInt64Count() > 0) {
+            warnUnsupportedArray(arg);
+          }
+          for (String v : arg.getValueStringList()) {
+            arrElements.add(toEnumElem(arg, v));
+          }
       }
       return new AnnotationArrayElem(arrElements, arg.getName());
     } else {
@@ -148,5 +153,18 @@ public class DotnetAttributeArgument {
           return new AnnotationClassElem(arg.getType().getFullname(), arg.getName());
       }
     }
+  }
+
+  /**
+   * Creates the element for an enum value. .NET allows enum values without a constant of their own, such as combined flags.
+   * For these, the constant name is the decimal number of the value (e.g. "3") and does not refer to an existing constant.
+   * This is meant for Jimple output and static analysis; such an element cannot be turned back into a valid Java annotation.
+   */
+  private static AnnotationEnumElem toEnumElem(ProtoAssemblyAllTypes.AttributeArgumentDefinition arg, String constant) {
+    return new AnnotationEnumElem(arg.getType().getFullname(), constant, arg.getName());
+  }
+
+  private static void warnUnsupportedArray(ProtoAssemblyAllTypes.AttributeArgumentDefinition arg) {
+    logger.warn("No implemented type for array annotation element, type: " + arg.getType().getFullname());
   }
 }

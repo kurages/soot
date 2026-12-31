@@ -79,8 +79,17 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
             {
                 case IList valArr:
                     foreach (var element in valArr)
+                    {
                         // the elements of an array argument are typed arguments themselves
-                        switch (element is CustomAttributeTypedArgument<IType> typed ? typed.Value : element)
+                        var typed = element as CustomAttributeTypedArgument<IType>?;
+                        var elementValue = typed.HasValue ? typed.Value.Value : element;
+                        if (elementValue != null && typed?.Type.Kind == TypeKind.Enum)
+                        {
+                            aad.ValueString.Add(ToEnumConstantName(typed.Value.Type, elementValue));
+                            continue;
+                        }
+
+                        switch (elementValue)
                         {
                             case string v:
                                 aad.ValueString.Add(v);
@@ -127,10 +136,10 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
                             case var v:
                                 // object
                                 // System.Type
-                                // Enum
                                 aad.ValueString.Add(v.ToString());
                                 break;
                         }
+                    }
 
                     break;
                 case string v:
@@ -186,10 +195,12 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
 
         /// <summary>
         ///     Name of the enum constant with the given value. Values without a constant of their own, such as
-        ///     combined flags, are represented by their number.
+        ///     combined flags, are represented by their decimal number. If several constants share the value, the
+        ///     first one is used, since the metadata does not tell which one was written in the source.
         /// </summary>
         private static string ToEnumConstantName(IType enumType, object value)
         {
+            // both values are boxed as the underlying type of the enum, so Equals neither truncates nor converts them
             var constant = enumType.GetDefinition()?.Fields
                 .FirstOrDefault(f => f.IsConst && value.Equals(f.GetConstantValue()));
             return constant?.Name ??

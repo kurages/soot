@@ -80,6 +80,47 @@ public class DotnetAttributesTest extends AbstractDotnetTestingFramework {
   }
 
   @Test
+  public void enumArrayKeepsTypeAndElements() {
+    assertEnumArray("EnumArray", "System.DayOfWeek", "Monday", "42");
+    assertEnumArray("UnsignedEnumArray", TEST_NAMESPACE + "UInt64Enum", "Limit", "18446744073709551614");
+    assertEnumArray("EmptyEnumArray", "System.DayOfWeek");
+  }
+
+  private static void assertEnumArray(String method, String type, String... constants) {
+    AnnotationArrayElem elem = (AnnotationArrayElem) sampleArgument(method(testClass("Attributes"), method, 0));
+
+    assertEquals(method, constants.length, elem.getNumValues());
+    for (int i = 0; i < constants.length; i++) {
+      AnnotationEnumElem value = (AnnotationEnumElem) elem.getValueAt(i);
+      assertEquals(method, type, value.getTypeName());
+      assertEquals(method, constants[i], value.getConstantName());
+    }
+  }
+
+  @Test
+  public void enumsOfAllUnderlyingTypes() {
+    assertEnum("SByte", "-2");
+    assertEnum("Byte", "254");
+    assertEnum("Int16", "-2");
+    assertEnum("UInt16", "65534");
+    assertEnum("Int32", "-2");
+    assertEnum("UInt32", "4294967294");
+    assertEnum("Int64", "4294967297");
+    assertEnum("UInt64", "18446744073709551614");
+  }
+
+  /** Checks an enum whose constant {@code Limit} is the smallest or largest value, and a value without a constant. */
+  private static void assertEnum(String underlyingType, String number) {
+    SootClass c = testClass("Attributes");
+    AnnotationEnumElem constant = (AnnotationEnumElem) sampleArgument(method(c, underlyingType + "Constant", 0));
+    AnnotationEnumElem unnamed = (AnnotationEnumElem) sampleArgument(method(c, underlyingType + "Number", 0));
+
+    assertEquals(TEST_NAMESPACE + underlyingType + "Enum", constant.getTypeName());
+    assertEquals(underlyingType, "Limit", constant.getConstantName());
+    assertEquals(underlyingType, number, unnamed.getConstantName());
+  }
+
+  @Test
   public void classWithEnumArgumentCanBePrinted() {
     SootClass c = testClass("Attributes");
     StringWriter out = new StringWriter();
