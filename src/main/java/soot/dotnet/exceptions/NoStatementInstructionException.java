@@ -25,11 +25,24 @@ package soot.dotnet.exceptions;
 import soot.dotnet.proto.ProtoIlInstructions;
 
 public class NoStatementInstructionException extends RuntimeException {
+  private final transient ProtoIlInstructions.IlInstructionMsg instruction;
+
   public NoStatementInstructionException() {
     super("CilInstruction is not a statement instruction!");
+    this.instruction = null;
   }
 
   public NoStatementInstructionException(ProtoIlInstructions.IlInstructionMsg instructionMsg) {
     super("CilInstruction " + instructionMsg.getOpCode().name() + " is not a statement instruction!");
+    this.instruction = instructionMsg;
+  }
+
+  /**
+   * Returns the instruction that was used as a statement.
+   *
+   * @return the instruction or null if it is not known
+   */
+  public ProtoIlInstructions.IlInstructionMsg getInstruction() {
+    return instruction;
   }
 }

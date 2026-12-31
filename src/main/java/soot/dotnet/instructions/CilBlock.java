@@ -25,11 +25,14 @@ package soot.dotnet.instructions;
 import java.util.ArrayList;
 
 import soot.Body;
+import soot.Immediate;
+import soot.Local;
 import soot.RefType;
 import soot.SootMethod;
 import soot.Unit;
 import soot.Value;
 import soot.dotnet.exceptions.NoExpressionInstructionException;
+import soot.dotnet.exceptions.NoStatementInstructionException;
 import soot.dotnet.members.method.DotnetBody;
 import soot.dotnet.proto.ProtoIlInstructions;
 import soot.jimple.Jimple;
@@ -64,7 +67,17 @@ public class CilBlock implements CilInstruction {
 
     for (ProtoIlInstructions.IlInstructionMsg instruction : block.getListOfIlInstructionsList()) {
       CilInstruction cilInstruction = CilInstructionFactory.fromInstructionMsg(instruction, dotnetBody, this);
-      cilInstruction.jimplify(jbTmp);
+      try {
+        cilInstruction.jimplify(jbTmp);
+      } catch (NoStatementInstructionException e) {
+        // An expression whose result is discarded, e.g. a static field that is only loaded to trigger the type
+        // initializer. The exception is thrown before anything is generated for the instruction itself.
+        if (!(cilInstruction instanceof AbstractCilnstruction)
+            || ((AbstractCilnstruction) cilInstruction).instruction != e.getInstruction()) {
+          throw e;
+        }
+        jimplifyDiscardedExpression(jbTmp, cilInstruction);
+      }
 
       // register block with target_name
       if (!setBlockGotoStmt && jbTmp.getUnits().size() != 0) {
@@ -84,6 +97,19 @@ public class CilBlock implements CilInstruction {
     jb.getUnits().addAll(jbTmp.getUnits());
     jb.getLocals().addAll(jbTmp.getLocals());
     jb.getTraps().addAll(jbTmp.getTraps());
+  }
+
+  private void jimplifyDiscardedExpression(Body jb, CilInstruction cilInstruction) {
+    Value value = cilInstruction.jimplifyExpr(jb);
+    if (value == null) {
+      throw new NoExpressionInstructionException();
+    }
+    if (value instanceof Immediate) {
+      return;
+    }
+    Local local = dotnetBody.variableManager.localGenerator.generateLocal(value.getType());
+    jb.getLocals().add(local);
+    jb.getUnits().add(Jimple.v().newAssignStmt(local, value));
   }
 
   @Override

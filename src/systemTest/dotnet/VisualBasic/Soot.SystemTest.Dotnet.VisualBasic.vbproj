@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Visual Basic targets, for constructs that the C# compiler does not emit. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>Soot.SystemTest.Dotnet.VisualBasic</AssemblyName>
+    <RootNamespace>Soot.SystemTest.Dotnet.VisualBasic</RootNamespace>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+</Project>

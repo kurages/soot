@@ -12,10 +12,12 @@
     <Optimize>false</Optimize>
   </PropertyGroup>
 
-  <!-- The nested project below is built separately. -->
+  <!-- The nested projects below are built separately. -->
   <ItemGroup>
     <Compile Remove="Referenced/**" />
     <None Remove="Referenced/**" />
+    <Compile Remove="VisualBasic/**" />
+    <None Remove="VisualBasic/**" />
   </ItemGroup>
 
 </Project>

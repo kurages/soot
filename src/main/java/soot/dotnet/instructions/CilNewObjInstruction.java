@@ -27,6 +27,7 @@ import soot.NullType;
 import soot.Scene;
 import soot.SootClass;
 import soot.Value;
+import soot.dotnet.exceptions.NoStatementInstructionException;
 import soot.dotnet.members.DotnetMethod;
 import soot.dotnet.members.method.DotnetBody;
 import soot.dotnet.proto.ProtoIlInstructions;
@@ -52,6 +53,7 @@ public class CilNewObjInstruction extends AbstractNewObjInstanceInstruction {
 
   @Override
   public void jimplify(Body jb) {
+    throw new NoStatementInstructionException(instruction);
   }
 
   @Override
