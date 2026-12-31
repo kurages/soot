@@ -45,7 +45,6 @@ public class CilBlockContainer implements CilInstruction {
 
   protected final ProtoIlInstructions.IlBlockContainerMsg blockContainer;
   protected final DotnetBody dotnetBody;
-  public final BlockEntryPointsManager blockEntryPointsManager;
   protected final Stmt skipBlockContainerStmt;
   protected final BlockContainerKind blockContainerKind;
 
@@ -58,7 +57,6 @@ public class CilBlockContainer implements CilInstruction {
     this.blockContainer = blockContainer;
     this.dotnetBody = dotnetBody;
     this.blockContainerKind = blockContainerKind;
-    this.blockEntryPointsManager = new BlockEntryPointsManager();
 
     this.skipBlockContainerStmt = Jimple.v().newNopStmt();
   }
@@ -66,8 +64,7 @@ public class CilBlockContainer implements CilInstruction {
   @Override
   public void jimplify(Body jb) {
     // if method does not contain body
-    if (blockContainer == null || blockContainer.getBlocksList().size() == 0
-        || blockContainer.getBlocksList().get(0).getListOfIlInstructionsCount() == 0) {
+    if (blockContainer == null || blockContainer.getBlocksCount() == 0) {
       return;
     }
 
@@ -77,12 +74,14 @@ public class CilBlockContainer implements CilInstruction {
 
     if (isChildBlockContainer()) {
       jb.getUnits().add(skipBlockContainerStmt);
+      dotnetBody.blockEntryPointsManager.putEntryPoint(
+          BlockEntryPointsManager.getEndLabel(blockContainer.getBlocks(0).getBlockName()), skipBlockContainerStmt);
     }
 
     afterJimplification();
 
-    // swap labels with nop stmt to the real target
-    blockEntryPointsManager.swapGotoEntriesInJBody(jb);
+    // jumps to other containers are resolved later
+    dotnetBody.blockEntryPointsManager.resolvePlaceholders(jb);
   }
 
   protected void jimplifyBlock(Body jb, ProtoIlInstructions.IlBlock block) {

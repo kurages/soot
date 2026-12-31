@@ -29,10 +29,11 @@ import soot.Value;
 import soot.dotnet.exceptions.NoExpressionInstructionException;
 import soot.dotnet.members.method.DotnetBody;
 import soot.dotnet.proto.ProtoIlInstructions;
+import soot.dotnet.proto.ProtoIlInstructions.IlInstructionMsg.IlOpCode;
 import soot.jimple.ConditionExpr;
-import soot.jimple.IfStmt;
 import soot.jimple.IntConstant;
 import soot.jimple.Jimple;
+import soot.jimple.NopStmt;
 
 /**
  *
@@ -58,18 +59,29 @@ public class CilIfInstruction extends AbstractCilnstruction {
       eqExpr = Jimple.v().newNeExpr(tmpLocalCond, IntConstant.v(0));
     }
 
-    // for such cases in ILSpy AST as: if (comp.i4(ldloc capacity == ldloc num5)) leave IL_0000 (nop)
-    CilInstruction trueInstruction
-        = CilInstructionFactory.fromInstructionMsg(instruction.getTrueInst(), dotnetBody, cilBlock);
+    Jimple j = Jimple.v();
+    Unit target = createJumpTarget(instruction.getTrueInst());
+    if (target != null) {
+      jb.getUnits().add(j.newIfStmt(eqExpr, target));
+      jimplifyFalseInstruction(jb);
+      return;
+    }
 
-    Unit trueInstruct = Jimple.v().newNopStmt(); // dummy stmt replace later
-    IfStmt ifStmt = Jimple.v().newIfStmt(eqExpr, trueInstruct);
+    // e.g. if (comp.i4(ldloc capacity == ldloc num5)) leave IL_0000 (nop)
+    NopStmt trueStart = j.newNopStmt();
+    NopStmt end = j.newNopStmt();
+    jb.getUnits().add(j.newIfStmt(eqExpr, trueStart));
+    jimplifyFalseInstruction(jb);
+    jb.getUnits().add(j.newGotoStmt(end));
+    jb.getUnits().add(trueStart);
+    CilInstructionFactory.fromInstructionMsg(instruction.getTrueInst(), dotnetBody, cilBlock).jimplify(jb);
+    jb.getUnits().add(end);
+  }
 
-    jb.getUnits().add(ifStmt);
-    String target
-        = trueInstruction instanceof CilLeaveInstruction ? "RETURNLEAVE" : instruction.getTrueInst().getTargetLabel();
-    // dotnetBody.blockEntryPointsManager.gotoTargetsInBody.put(trueInstruct, target);
-    cilBlock.getDeclaredBlockContainer().blockEntryPointsManager.gotoTargetsInBody.put(trueInstruct, target);
+  private void jimplifyFalseInstruction(Body jb) {
+    if (instruction.hasFalseInst() && instruction.getFalseInst().getOpCode() != IlOpCode.NOP) {
+      CilInstructionFactory.fromInstructionMsg(instruction.getFalseInst(), dotnetBody, cilBlock).jimplify(jb);
+    }
   }
 
   @Override

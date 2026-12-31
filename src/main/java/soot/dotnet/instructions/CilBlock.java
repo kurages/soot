@@ -57,7 +57,6 @@ public class CilBlock implements CilInstruction {
 
   @Override
   public void jimplify(Body jb) {
-    boolean setBlockGotoStmt = false;
 
     Body jbTmp = Jimple.v().newBody();
     jbTmp.setMethod(new SootMethod("", new ArrayList<>(), RefType.v(""))); // Set dummy method
@@ -65,21 +64,13 @@ public class CilBlock implements CilInstruction {
     for (ProtoIlInstructions.IlInstructionMsg instruction : block.getListOfIlInstructionsList()) {
       CilInstruction cilInstruction = CilInstructionFactory.fromInstructionMsg(instruction, dotnetBody, this);
       cilInstruction.jimplify(jbTmp);
-
-      // register block with target_name
-      if (!setBlockGotoStmt && jbTmp.getUnits().size() != 0) {
-        setBlockGotoStmt = true;
-        entryUnit = jbTmp.getUnits().getFirst();
-        dotnetBody.blockEntryPointsManager.putBlockEntryPoint(getBlockName(), entryUnit);
-        blockContainer.blockEntryPointsManager.putBlockEntryPoint(getBlockName(), entryUnit);
-      }
     }
-
-    // register block target_name end
-    if (jbTmp.getUnits().size() != 0) {
-      dotnetBody.blockEntryPointsManager.putBlockEntryPoint("END_" + getBlockName(), jbTmp.getUnits().getLast());
-      blockContainer.blockEntryPointsManager.putBlockEntryPoint("END_" + getBlockName(), entryUnit);
+    if (jbTmp.getUnits().isEmpty()) {
+      // the block may still be a jump target
+      jbTmp.getUnits().add(Jimple.v().newNopStmt());
     }
+    entryUnit = jbTmp.getUnits().getFirst();
+    dotnetBody.blockEntryPointsManager.putEntryPoint(getBlockName(), entryUnit);
 
     jb.getUnits().addAll(jbTmp.getUnits());
     jb.getLocals().addAll(jbTmp.getLocals());

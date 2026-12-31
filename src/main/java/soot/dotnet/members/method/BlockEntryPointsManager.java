@@ -1,139 +1,116 @@
 package soot.dotnet.members.method;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-
-/*-
- * #%L
- * Soot - a J*va Optimization Framework
- * %%
- * Copyright (C) 2022 Fraunhofer SIT
- * %%
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 2.1 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Lesser Public License for more details.
- *
- * You should have received a copy of the GNU General Lesser Public
- * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-2.1.html>.
- * #L%
- */
 
 import soot.Body;
 import soot.Unit;
-import soot.jimple.GotoStmt;
-import soot.jimple.IfStmt;
-import soot.jimple.SwitchStmt;
+import soot.UnitBox;
+import soot.jimple.Jimple;
 
 /**
- * Part of DotnetBody Manager for entry points (leave, branch instructions) ILSpy AST Blocks are labeled with a string.
- * Strings are stored and replaced afterwards with the right JimpleStmt
+ * Part of DotnetBody. Manager for the jump targets of a method. The blocks and block containers of the ILSpy AST are
+ * labeled with strings, which are unique within the method. Jumps are generated with a placeholder as target, which is
+ * replaced with the first unit of the labeled block when that is known.
  */
 public class BlockEntryPointsManager {
 
   /**
-   * Every method contains blocks of instructions targeted with a label. These are stored while visiting blocks and used
-   * afterwards to swap the goto values.
+   * First units of the blocks and the end of the block containers
    */
-  private final HashMap<String, Unit> methodBlockEntryPoints = new HashMap<>();
+  private final Map<String, Unit> entryPoints = new HashMap<>();
 
   /**
-   * first goto targets are nop stmts, mapped to the real entry point string_names. These are swapped afterwards with the
-   * real goto values, after all method blocks are visited.
+   * Labels of the placeholders
    */
-  public final HashMap<Unit, String> gotoTargetsInBody = new HashMap<>();
+  private final Map<Unit, String> placeholders = new HashMap<>();
 
-  public void putBlockEntryPoint(String blockName, Unit entryUnit) {
-    methodBlockEntryPoints.put(blockName, entryUnit);
+  /**
+   * Label of the end of a block container. Leaving the container continues there.
+   *
+   * @param entryBlockName
+   *          name of the first block of the container
+   * @return label
+   */
+  public static String getEndLabel(String entryBlockName) {
+    return "END_" + entryBlockName;
   }
 
-  public Unit getBlockEntryPoint(String blockName) {
-    return methodBlockEntryPoints.get(blockName);
+  public void putEntryPoint(String label, Unit entryUnit) {
+    entryPoints.put(label, entryUnit);
   }
 
   /**
-   * After producing Jimple Body, swap all target branches (label to stmt)
+   * Creates a placeholder to be used as the target of a jump
+   *
+   * @param label
+   *          label of the jump target
+   * @return placeholder, which must not be added to a body
+   */
+  public Unit createPlaceholder(String label) {
+    Unit placeholder = Jimple.v().newNopStmt();
+    placeholders.put(placeholder, label);
+    return placeholder;
+  }
+
+  /**
+   * Label of a jump target that is not known yet
+   *
+   * @param target
+   *          target of a jump
+   * @return label, or null if the target is not a placeholder
+   */
+  public String getPlaceholderLabel(Unit target) {
+    return placeholders.get(target);
+  }
+
+  /**
+   * Replaces the placeholders whose label belongs to a unit of the given body. The other ones are left untouched, since
+   * jumps may leave the block container the body has been created from.
    *
    * @param jb
+   *          body with jumps
    */
-  public void swapGotoEntriesInJBody(Body jb) {
-    // if there is a target branch with return leave instruction add RETURNVALUE Target with end instruction
-    // e.g. if (comp.i4(ldloc capacity == ldloc num5)) leave IL_0000 (nop)
-    methodBlockEntryPoints.put("RETURNLEAVE", jb.getUnits().getLast());
-
-    // change goto / if goto targets to real targets
+  public void resolvePlaceholders(Body jb) {
     for (Unit unit : jb.getUnits()) {
-      if (unit instanceof GotoStmt) {
-        String entryPointString = gotoTargetsInBody.get(((GotoStmt) unit).getTarget());
-        if (entryPointString == null) {
-          continue;
-        }
-        Unit unitToSwap = methodBlockEntryPoints.get(entryPointString);
-        if (unitToSwap == null) {
-          continue;
-        }
-        ((GotoStmt) unit).setTarget(unitToSwap);
-      }
-      if (unit instanceof IfStmt) {
-        String entryPointString = gotoTargetsInBody.get(((IfStmt) unit).getTarget());
-        if (entryPointString == null) {
-          continue;
-        }
-        Unit unitToSwap = methodBlockEntryPoints.get(entryPointString);
-        if (unitToSwap == null) {
-          continue;
-        }
-        ((IfStmt) unit).setTarget(unitToSwap);
-      }
-      if (unit instanceof SwitchStmt) {
-        SwitchStmt switchStmt = (SwitchStmt) unit;
-        // swap all targets from nop to selected target
-        List<Unit> targets = switchStmt.getTargets();
-        for (int i = 0; i < targets.size(); i++) {
-          Unit target = targets.get(i);
-          String entryPointString = gotoTargetsInBody.get(target);
-          if (entryPointString == null) {
-            continue;
+      for (UnitBox box : unit.getUnitBoxes()) {
+        String label = placeholders.get(box.getUnit());
+        if (label != null) {
+          Unit entryPoint = entryPoints.get(label);
+          if (entryPoint != null && jb.getUnits().contains(entryPoint)) {
+            box.setUnit(entryPoint);
           }
-          Unit unitToSwap = methodBlockEntryPoints.get(entryPointString);
-          if (unitToSwap == null) {
-            continue;
-          }
-          switchStmt.setTarget(i, unitToSwap);
         }
-
-        // swap default target
-        String entryPointStringDefault = gotoTargetsInBody.get(switchStmt.getDefaultTarget());
-        if (entryPointStringDefault == null) {
-          continue;
-        }
-        Unit unitToSwap = methodBlockEntryPoints.get(entryPointStringDefault);
-        if (unitToSwap == null) {
-          continue;
-        }
-        switchStmt.setDefaultTarget(unitToSwap);
       }
     }
   }
 
   /**
-   * Swap two elements (out of the chain)
+   * Checks that all jumps of the completed method have a target
    *
-   * @param in
-   * @param out
+   * @param jb
+   *          body of the whole method
    */
-  public void swapGotoEntryUnit(Unit in, Unit out) {
-    for (Map.Entry<String, Unit> set : methodBlockEntryPoints.entrySet()) {
-      if (set.getValue() == out) {
-        set.setValue(in);
+  public void checkAllResolved(Body jb) {
+    for (Unit unit : jb.getUnits()) {
+      for (UnitBox box : unit.getUnitBoxes()) {
+        String label = placeholders.get(box.getUnit());
+        if (label != null) {
+          throw new RuntimeException("Unknown jump target " + label);
+        }
       }
     }
+  }
+
+  /**
+   * Updates the entry points after a unit has been replaced
+   *
+   * @param in
+   *          new unit
+   * @param out
+   *          replaced unit
+   */
+  public void replaceEntryPoint(Unit in, Unit out) {
+    entryPoints.replaceAll((label, unit) -> unit == out ? in : unit);
   }
 }

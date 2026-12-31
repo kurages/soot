@@ -20,6 +20,7 @@
  * #L%
  */
 
+using System.Collections.Generic;
 using Google.Protobuf;
 using ICSharpCode.Decompiler.IL;
 using NLog;
@@ -38,13 +39,36 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
 
         private readonly bool _isTryFilter;
 
+        /// <summary>
+        ///     Names of the blocks. The labels of ILSpy are based on the IL offset, which a block shares with the first
+        ///     block of a container it starts with, e.g. of a try block.
+        /// </summary>
+        private readonly Dictionary<Block, string> _blockNames;
+
+        private readonly HashSet<string> _usedBlockNames;
+
         public ProtoConverter()
         {
+            _blockNames = new Dictionary<Block, string>();
+            _usedBlockNames = new HashSet<string>();
         }
 
-        private ProtoConverter(bool isTryFilter)
+        private ProtoConverter(bool isTryFilter, ProtoConverter parent)
         {
             _isTryFilter = isTryFilter;
+            _blockNames = parent._blockNames;
+            _usedBlockNames = parent._usedBlockNames;
+        }
+
+        private string GetBlockName(Block block)
+        {
+            if (_blockNames.TryGetValue(block, out var name))
+                return name;
+            name = block.Label;
+            for (var i = 1; !_usedBlockNames.Add(name); i++)
+                name = block.Label + "_" + i;
+            _blockNames.Add(block, name);
+            return name;
         }
 
         public static CliByteArray ConvertMethodBody(ILFunction ilBody)
@@ -58,7 +82,7 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
 
         private IlBlock ToIlBlockMessage(Block block)
         {
-            var b = new IlBlock { BlockName = block.Label };
+            var b = new IlBlock { BlockName = GetBlockName(block) };
             foreach (var instruction in block.Instructions)
                 b.ListOfIlInstructions.Add(VisitIlAst(instruction));
             b.FinalInstruction = VisitIlAst(block.FinalInstruction);
@@ -105,7 +129,7 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
 
             // if void method remove "leave block x" instruction
             if (container.Blocks.Last().Instructions.Last() is Leave i &&
-                i.TargetLabel.Equals(container.Blocks.Last().Label))
+                i.TargetContainer == container)
                 container.Blocks.Last().Instructions.RemoveAt(container.Blocks.Last().Instructions.Count - 1);
         }
     }

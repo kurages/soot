@@ -1,6 +1,7 @@
 package soot.dotnet.instructions;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -56,53 +57,36 @@ public class CilSwitchInstruction extends AbstractCilnstruction {
   public void jimplify(Body jb) {
     CilInstruction cilExpr = CilInstructionFactory.fromInstructionMsg(instruction.getKeyInstr(), dotnetBody, cilBlock);
     Value key = cilExpr.jimplifyExpr(jb);
-    // default target
-    Unit defaultInstruct = Jimple.v().newNopStmt(); // dummy
-    switch (instruction.getDefaultInst().getOpCode()) {
-      case BRANCH:
-        cilBlock.getDeclaredBlockContainer().blockEntryPointsManager.gotoTargetsInBody.put(defaultInstruct,
-            instruction.getDefaultInst().getTargetLabel());
-        break;
-      case LEAVE:
-        if (cilBlock.getDeclaredBlockContainer().isChildBlockContainer()
-            && !instruction.getDefaultInst().getTargetLabel().equals("IL_0000")) {
-          defaultInstruct = cilBlock.getDeclaredBlockContainer().getSkipBlockContainerStmt(); // if child blockcontainer,
-                                                                                              // jump to end of it
-        } else {
-          dotnetBody.blockEntryPointsManager.gotoTargetsInBody.put(defaultInstruct, "RETURNLEAVE");
-        }
-        break;
-      default:
-        throw new RuntimeException(
-            "CilSwitchInstruction: Opcode " + instruction.getDefaultInst().getOpCode().name() + " not implemented!");
-    }
-
+    // sections that need statements of their own, e.g. a return
+    Map<Unit, ProtoIlInstructions.IlInstructionMsg> bodies = new LinkedHashMap<>();
+    Unit defaultInstruct = createSectionTarget(instruction.getDefaultInst(), bodies);
     List<Unit> targets = new ArrayList<>();
     for (ProtoIlInstructions.IlSwitchSectionMsg section : instruction.getSwitchSectionsList()) {
-      NopStmt nopStmt = Jimple.v().newNopStmt(); // dummy target
-      switch (section.getTargetInstr().getOpCode()) {
-        case BRANCH:
-          targets.add(nopStmt);
-          cilBlock.getDeclaredBlockContainer().blockEntryPointsManager.gotoTargetsInBody.put(nopStmt,
-              section.getTargetInstr().getTargetLabel());
-          break;
-        case LEAVE:
-          if (cilBlock.getDeclaredBlockContainer().isChildBlockContainer()
-              && !section.getTargetInstr().getTargetLabel().equals("IL_0000")) {
-            targets.add(cilBlock.getDeclaredBlockContainer().getSkipBlockContainerStmt());
-          } else {
-            targets.add(nopStmt);
-            dotnetBody.blockEntryPointsManager.gotoTargetsInBody.put(nopStmt, "RETURNLEAVE");
-          }
-          break;
-        default:
-          throw new RuntimeException(
-              "CilSwitchInstruction: Opcode " + section.getTargetInstr().getOpCode().name() + " not implemented!");
-      }
+      targets.add(createSectionTarget(section.getTargetInstr(), bodies));
     }
 
     key = simplifyComplexExpression(jb, key);
     addJumps(jb, key, targets, defaultInstruct);
+
+    if (!bodies.isEmpty()) {
+      NopStmt end = Jimple.v().newNopStmt();
+      for (Map.Entry<Unit, ProtoIlInstructions.IlInstructionMsg> body : bodies.entrySet()) {
+        jb.getUnits().add(body.getKey());
+        CilInstructionFactory.fromInstructionMsg(body.getValue(), dotnetBody, cilBlock).jimplify(jb);
+        jb.getUnits().add(Jimple.v().newGotoStmt(end));
+      }
+      jb.getUnits().add(end);
+    }
+  }
+
+  private Unit createSectionTarget(ProtoIlInstructions.IlInstructionMsg section,
+      Map<Unit, ProtoIlInstructions.IlInstructionMsg> bodies) {
+    Unit target = createJumpTarget(section);
+    if (target == null) {
+      target = Jimple.v().newNopStmt();
+      bodies.put(target, section);
+    }
+    return target;
   }
 
   /**

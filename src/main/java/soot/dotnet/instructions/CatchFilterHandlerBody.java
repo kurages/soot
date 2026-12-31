@@ -100,7 +100,7 @@ public class CatchFilterHandlerBody {
         handlerFilterContainerBlockBody.getUnits().insertAfter(gotoHandlerBodyCondTrueStmt, returnStmt);
       }
       handlerFilterContainerBlockBody.getUnits().swapWith(returnStmt, ifRetCondStmt);
-      dotnetBody.blockEntryPointsManager.swapGotoEntryUnit(ifRetCondStmt, returnStmt);
+      dotnetBody.blockEntryPointsManager.replaceEntryPoint(ifRetCondStmt, returnStmt);
     }
     jb.getUnits().addAll(handlerFilterContainerBlockBody.getUnits());
 

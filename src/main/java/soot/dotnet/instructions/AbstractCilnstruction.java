@@ -6,6 +6,7 @@ import soot.Body;
 import soot.Immediate;
 import soot.Local;
 import soot.Type;
+import soot.Unit;
 import soot.Value;
 import soot.ValueBox;
 
@@ -31,8 +32,11 @@ import soot.ValueBox;
  * #L%
  */
 
+import soot.dotnet.members.method.BlockEntryPointsManager;
 import soot.dotnet.members.method.DotnetBody;
 import soot.dotnet.proto.ProtoIlInstructions;
+import soot.dotnet.proto.ProtoIlInstructions.IlInstructionMsg;
+import soot.dotnet.proto.ProtoIlInstructions.IlInstructionMsg.IlOpCode;
 import soot.jimple.InstanceFieldRef;
 import soot.jimple.InstanceInvokeExpr;
 import soot.jimple.InvokeExpr;
@@ -49,6 +53,28 @@ public abstract class AbstractCilnstruction implements CilInstruction {
     this.instruction = instruction;
     this.dotnetBody = dotnetBody;
     this.cilBlock = cilBlock;
+  }
+
+  /**
+   * Creates the jump target for a branch or for leaving a block container.
+   *
+   * @param target
+   *          instruction to be executed
+   * @return placeholder for the jump target, or null if the instruction needs statements of its own, e.g. a return
+   */
+  protected Unit createJumpTarget(IlInstructionMsg target) {
+    switch (target.getOpCode()) {
+      case BRANCH:
+        return dotnetBody.blockEntryPointsManager.createPlaceholder(target.getTargetLabel());
+      case LEAVE:
+        if (!target.getIsLeavingFunction() && target.getValueInstruction().getOpCode() == IlOpCode.NOP) {
+          return dotnetBody.blockEntryPointsManager
+              .createPlaceholder(BlockEntryPointsManager.getEndLabel(target.getTargetLabel()));
+        }
+        return null;
+      default:
+        return null;
+    }
   }
 
   protected Value simplifyComplexExpression(Body jb, Value var) {

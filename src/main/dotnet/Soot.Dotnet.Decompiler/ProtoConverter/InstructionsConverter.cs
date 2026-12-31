@@ -62,7 +62,7 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
                     protoMsg.OpCode = IlInstructionMsg.Types.IlOpCode.Leave;
                     protoMsg.ValueInstruction = VisitIlAst(i.Value);
                     protoMsg.IsLeavingFunction = i.IsLeavingFunction;
-                    protoMsg.TargetLabel = i.TargetLabel;
+                    protoMsg.TargetLabel = GetBlockName(i.TargetContainer.EntryPoint);
                     break;
                 case LdStr i:
                     protoMsg.OpCode = IlInstructionMsg.Types.IlOpCode.Ldstr;
@@ -145,7 +145,7 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
                     break;
                 case Branch i:
                     protoMsg.OpCode = IlInstructionMsg.Types.IlOpCode.Branch;
-                    protoMsg.TargetLabel = i.TargetLabel;
+                    protoMsg.TargetLabel = GetBlockName(i.TargetBlock);
                     break;
                 case Comp i:
                     protoMsg.OpCode = IlInstructionMsg.Types.IlOpCode.Comp;
@@ -412,7 +412,7 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
             // if try catch handler has a filter
             if (tch.Filter is BlockContainer filter)
             {
-                var protoConverter = new ProtoConverter(true);
+                var protoConverter = new ProtoConverter(true, this);
                 msg.Filter = protoConverter.ToIlBlockContainerMessage(filter);
                 msg.HasFilter = true;
                 if (msg.Variable.Type.Fullname.Equals("System.Object"))

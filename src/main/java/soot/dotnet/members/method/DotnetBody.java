@@ -149,7 +149,8 @@ public class DotnetBody {
     }
     jb.getUnits().addAll(b.getUnits());
     jb.getTraps().addAll(b.getTraps());
-    blockEntryPointsManager.swapGotoEntriesInJBody(jb);
+    blockEntryPointsManager.resolvePlaceholders(jb);
+    blockEntryPointsManager.checkAllResolved(jb);
 
     replaceWrappedRefWrites(jb, unwrapCalls, unwrappedToWrapped);
 
