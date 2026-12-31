@@ -51,7 +51,7 @@ public class DotnetAttributeArgument {
     if (arg.getType().getTypeKind().equals(ProtoAssemblyAllTypes.TypeKindDef.ENUM)) {
       // return new AnnotationIntElem(arg.getValueInt32(0), arg.getName());
       // enums are ints in dotnet
-      String name = null;
+      String name = "";
       if (arg.getValueStringCount() > 0) {
         name = arg.getValueString(0);
       }

@@ -21,6 +21,7 @@
  */
 
 using System.Collections;
+using System.Linq;
 using System.Reflection.Metadata;
 using ICSharpCode.Decompiler.TypeSystem;
 using Soot.Dotnet.Decompiler.Models.Protobuf;
@@ -68,11 +69,18 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
                 Name = name ?? ""
             };
 
+            if (value != null && type.Kind == TypeKind.Enum)
+            {
+                aad.ValueString.Add(ToEnumConstantName(type, value));
+                return aad;
+            }
+
             switch (value)
             {
                 case IList valArr:
-                    foreach (var val in valArr)
-                        switch (val)
+                    foreach (var element in valArr)
+                        // the elements of an array argument are typed arguments themselves
+                        switch (element is CustomAttributeTypedArgument<IType> typed ? typed.Value : element)
                         {
                             case string v:
                                 aad.ValueString.Add(v);
@@ -113,11 +121,14 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
                             case ulong v:
                                 aad.ValueInt64.Add((long)v);
                                 break;
-                            default:
+                            case null:
+                                aad.ValueString.Add("");
+                                break;
+                            case var v:
                                 // object
                                 // System.Type
                                 // Enum
-                                aad.ValueString.Add(value.ToString());
+                                aad.ValueString.Add(v.ToString());
                                 break;
                         }
 
@@ -171,6 +182,18 @@ namespace Soot.Dotnet.Decompiler.ProtoConverter
             }
 
             return aad;
+        }
+
+        /// <summary>
+        ///     Name of the enum constant with the given value. Values without a constant of their own, such as
+        ///     combined flags, are represented by their number.
+        /// </summary>
+        private static string ToEnumConstantName(IType enumType, object value)
+        {
+            var constant = enumType.GetDefinition()?.Fields
+                .FirstOrDefault(f => f.IsConst && value.Equals(f.GetConstantValue()));
+            return constant?.Name ??
+                   System.Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
         }
     }
 }
