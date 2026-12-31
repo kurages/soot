@@ -104,10 +104,19 @@ namespace Soot.Dotnet.Decompiler.Parser
 
         private ITypeDefinition GetType(string typeReflectionName)
         {
-            typeReflectionName = DefinitionUtils.ConvertJvmToCilNaming(typeReflectionName);
+            // The conversion to JVM names is not reversible: `$` is a legal character in CIL names (e.g. the closure and
+            // state machine classes of the Visual Basic compiler), so the names are compared in their JVM form.
+            var jvmName = DefinitionUtils.ConvertCilToJvmNaming(typeReflectionName);
 
-            var type = Decompiler.TypeSystem.MainModule.TypeDefinitions
-                .FirstOrDefault(x => x.ReflectionName.Equals(typeReflectionName));
+            var candidates = Decompiler.TypeSystem.MainModule.TypeDefinitions
+                .Where(x => DefinitionUtils.ConvertCilToJvmNaming(x.ReflectionName).Equals(jvmName)).ToList();
+            // `A+B` and `A$B` share the JVM name `A$B`. Report it instead of returning the members of an arbitrary one.
+            if (candidates.Count > 1)
+                throw new Exception("Given type " + typeReflectionName + " is ambiguous in the assembly: " +
+                                    AssemblyFileAbsolutePath + "! Candidates: " +
+                                    string.Join(", ", candidates.Select(x => x.ReflectionName)));
+
+            var type = candidates.FirstOrDefault();
             if (type == null) {
                 string found = "";
                 foreach (var s in Decompiler.TypeSystem.MainModule.TypeDefinitions)

@@ -33,8 +33,10 @@ import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.apache.commons.io.FilenameUtils;
 import org.slf4j.Logger;
@@ -112,6 +114,12 @@ public class AssemblyFile extends File {
   private Map<String, TypeDefinition> allTypeMap;
 
   /**
+   * Names shared by several types of the assembly: the nested type {@code A+B} and the type {@code A$B} are both called
+   * {@code A$B} in Soot
+   */
+  private final Set<String> ambiguousTypeNames = new HashSet<>();
+
+  /**
    * e.g. "/Users/user/Soot.Dotnet.NativeHost/bin/Debug/libNativeHost.dylib"
    */
   private final String pathNativeHost;
@@ -149,7 +157,9 @@ public class AssemblyFile extends File {
       List<ProtoAssemblyAllTypes.TypeDefinition> allTypesList = a.getListOfTypesList();
       allTypeMap = new HashMap<>();
       for (TypeDefinition p : allTypesList) {
-        allTypeMap.put(p.getFullname(), p);
+        if (allTypeMap.put(p.getFullname(), p) != null) {
+          ambiguousTypeNames.add(p.getFullname());
+        }
       }
       protoAllTypes = a;
       return a;
@@ -315,6 +325,8 @@ public class AssemblyFile extends File {
    * @param className
    *          requested type
    * @return proto message with the given type definition
+   * @throws IllegalStateException
+   *           if several types of the assembly have the requested name
    */
   public ProtoAssemblyAllTypes.TypeDefinition getTypeDefinition(String className) {
     if (Strings.isNullOrEmpty(className)) {
@@ -322,6 +334,10 @@ public class AssemblyFile extends File {
     }
     if (allTypeMap == null) {
       getAllTypes();
+    }
+    if (ambiguousTypeNames.contains(className)) {
+      throw new IllegalStateException(MessageFormat.format(
+          "Type {0} is ambiguous in {1}: several CIL types map to this name", className, getAssemblyFileName()));
     }
     return allTypeMap.get(className);
   }

@@ -9,6 +9,11 @@
 
   <ItemGroup>
     <ProjectReference Include="../Soot.SystemTest.Dotnet.csproj" />
+    <!-- Not used by the code; referenced so that it is built into the same output directory. -->
+    <ProjectReference Include="../VisualBasic/Soot.SystemTest.Dotnet.VisualBasic.vbproj" />
+    <!-- Contains ambiguous type names, which cannot be resolved: built into a subdirectory that is not processed by default. -->
+    <ProjectReference Include="../IntermediateLanguage/Soot.SystemTest.Dotnet.IntermediateLanguage.ilproj"
+                      ReferenceOutputAssembly="false" AdditionalProperties="OutputPath=$(OutputPath)/il/" />
   </ItemGroup>
 
 </Project>

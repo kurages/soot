@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.IL/8.0.0">
+
+  <!-- CIL targets, for names that neither the C# nor the Visual Basic compiler accepts in source code. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>Soot.SystemTest.Dotnet.IntermediateLanguage</AssemblyName>
+  </PropertyGroup>
+
+</Project>

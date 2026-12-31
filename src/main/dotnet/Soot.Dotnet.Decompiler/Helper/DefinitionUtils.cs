@@ -39,19 +39,12 @@ namespace Soot.Dotnet.Decompiler.Helper
         {
             methodName = methodName.Replace("<init>", ".ctor");
             methodName = methodName.Replace("<clinit>", ".cctor");
-            methodName = methodName.Replace("$", "+");
             return methodName;
         }
 
         internal static string ConvertCilToJvmNaming(string typeName)
         {
             typeName = typeName.Replace("+", "$");
-            return typeName;
-        }
-        
-        internal static string ConvertJvmToCilNaming(string typeName)
-        {
-            typeName = typeName.Replace("$", "+");
             return typeName;
         }
 

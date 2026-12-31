@@ -32,8 +32,6 @@ namespace Soot.Dotnet.Decompiler.Parser
     {
         public CliByteArray GetMethodBodyOfProperty(string typeReflectionName, string propertyName, bool isSetter)
         {
-            typeReflectionName = DefinitionUtils.ConvertJvmToCilNaming(typeReflectionName);
-
             var returnValue = new CliByteArray();
             try
             {
