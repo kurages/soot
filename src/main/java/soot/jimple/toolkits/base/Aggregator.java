@@ -51,7 +51,10 @@ import soot.jimple.MonitorStmt;
 import soot.jimple.Stmt;
 import soot.jimple.StmtBody;
 import soot.options.Options;
-import soot.tagkit.Tag;
+import soot.tagkit.Host;
+import soot.tagkit.LineNumberTag;
+import soot.tagkit.SourceLineNumberTag;
+import soot.tagkit.SourceLnPosTag;
 import soot.toolkits.graph.ExceptionalUnitGraph;
 import soot.toolkits.graph.ExceptionalUnitGraphFactory;
 import soot.toolkits.graph.PseudoTopologicalOrderer;
@@ -62,6 +65,9 @@ import soot.util.Chain;
 
 public class Aggregator extends BodyTransformer {
   private static final Logger logger = LoggerFactory.getLogger(Aggregator.class);
+
+  private static final String[] SOURCE_POSITION_TAGS
+      = { SourceLnPosTag.NAME, LineNumberTag.NAME, SourceLineNumberTag.NAME };
 
   public Aggregator(Singletons.Global g) {
   }
@@ -260,10 +266,13 @@ public class Aggregator extends BodyTransformer {
         // was a simple copy". This way, when there's a load of a
         // constant followed by an invoke, the invoke gets the tags.
         if (wasSimpleCopy) {
-          // Tags of the same name are replaced, since only the first one would be visible.
-          for (Tag t : s.getTags()) {
-            while (usepairUnit.hasTag(t.getName())) {
-              usepairUnit.removeTag(t.getName());
+          // A unit has only one source position, so the one of s replaces the one of the copy.
+          // All other tags are kept, since there may be several with the same name.
+          if (hasSourcePosition(s)) {
+            for (String name : SOURCE_POSITION_TAGS) {
+              while (usepairUnit.hasTag(name)) {
+                usepairUnit.removeTag(name);
+              }
             }
           }
           usepairUnit.addAllTagsOf(s);
@@ -272,6 +281,15 @@ public class Aggregator extends BodyTransformer {
       }
     } // end for(...)
     return hadAggregation;
+  }
+
+  private static boolean hasSourcePosition(Host h) {
+    for (String name : SOURCE_POSITION_TAGS) {
+      if (h.hasTag(name)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /**

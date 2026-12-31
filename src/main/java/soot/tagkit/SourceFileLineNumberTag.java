@@ -26,6 +26,10 @@ package soot.tagkit;
  * Line number of a statement that comes from a different source file than the rest of its method, e.g. due to
  * <code>#line</code> in C# or <code>#ExternalSource</code> in VB.NET. The file of all other statements is given by the
  * {@link SourceFileTag} of the method.
+ * <p>
+ * The tag has the name of a {@link LineNumberTag}, so {@link Host#getJavaSourceStartLineNumber()} returns its line, but not
+ * that the line is in another file. To locate a statement, get its {@link LineNumberTag#NAME} tag first: if it is a
+ * {@link SourceFileLineNumberTag}, use {@link #getSourceFile()}, otherwise the {@link SourceFileTag} of the method.
  */
 public class SourceFileLineNumberTag extends LineNumberTag {
 

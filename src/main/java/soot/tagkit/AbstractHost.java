@@ -47,6 +47,10 @@ public class AbstractHost implements Host {
   private static final AtomicReferenceFieldUpdater<AbstractHost, ConcurrentList> TAG_LIST_UPDATER
       = AtomicReferenceFieldUpdater.newUpdater(AbstractHost.class, (Class) ConcurrentList.class, "mTagList");
 
+  /**
+   * Line for hosts that derive it from something else than their own tags, see
+   * {@link soot.SootMethod#getJavaSourceStartLineNumber()}.
+   */
   protected int line;
 
   // avoid creating an empty list for each element, when it is not used
@@ -167,18 +171,15 @@ public class AbstractHost implements Host {
 
   @Override
   public int getJavaSourceStartLineNumber() {
-    if (line <= 0) {
-      // get line from source
-      SourceLnPosTag tag = (SourceLnPosTag) getTag(SourceLnPosTag.NAME);
-      if (tag != null) {
-        line = tag.startLn();
-      } else {
-        // get line from bytecode
-        LineNumberTag tag2 = (LineNumberTag) getTag(LineNumberTag.NAME);
-        line = (tag2 == null) ? -1 : tag2.getLineNumber();
-      }
+    // The line is not cached, since the tags may change.
+    // get line from source
+    SourceLnPosTag tag = (SourceLnPosTag) getTag(SourceLnPosTag.NAME);
+    if (tag != null) {
+      return tag.startLn();
     }
-    return line;
+    // get line from bytecode
+    LineNumberTag tag2 = (LineNumberTag) getTag(LineNumberTag.NAME);
+    return (tag2 == null) ? -1 : tag2.getLineNumber();
   }
 
   @Override

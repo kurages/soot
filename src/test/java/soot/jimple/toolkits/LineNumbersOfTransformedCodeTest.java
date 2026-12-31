@@ -23,9 +23,11 @@ package soot.jimple.toolkits;
  */
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -53,6 +55,9 @@ import soot.jimple.toolkits.base.ArrayWriteAggregator;
 import soot.jimple.toolkits.scalar.ConditionalBranchFolder;
 import soot.options.Options;
 import soot.tagkit.LineNumberTag;
+import soot.tagkit.SourceLnPosTag;
+import soot.tagkit.StringTag;
+import soot.tagkit.Tag;
 
 /**
  * Transformers that replace or move statements have to keep the line numbers.
@@ -111,12 +116,85 @@ public class LineNumbersOfTransformedCodeTest {
     add(j.newAssignStmt(tmp, j.newNewExpr(RefType.v("java.lang.Object"))), 1);
     Unit copy = add(j.newAssignStmt(o, tmp), 2);
     add(j.newReturnStmt(o), 3);
+    // The line must not be remembered from before the transformation.
+    assertEquals(2, copy.getJavaSourceStartLineNumber());
 
     Aggregator.v().transform(body);
 
     assertEquals(2, body.getUnits().size());
     assertEquals(1, copy.getJavaSourceStartLineNumber());
     assertEquals(1, copy.getTags().size());
+  }
+
+  @Test
+  public void aggregatedCopyKeepsOtherTags() {
+    Local tmp = local("tmp", RefType.v("java.lang.Object"));
+    Local o = local("o", RefType.v("java.lang.Object"));
+    Unit computation = add(j.newAssignStmt(tmp, j.newNewExpr(RefType.v("java.lang.Object"))), 1);
+    computation.addTag(new StringTag("computation"));
+    Unit copy = add(j.newAssignStmt(o, tmp), 2);
+    copy.addTag(new StringTag("copy 1"));
+    copy.addTag(new StringTag("copy 2"));
+    add(j.newReturnStmt(o), 3);
+
+    Aggregator.v().transform(body);
+
+    assertEquals(2, body.getUnits().size());
+    assertEquals(1, copy.getJavaSourceStartLineNumber());
+    List<String> strings = new ArrayList<>();
+    for (Tag t : copy.getTags()) {
+      if (t instanceof StringTag) {
+        strings.add(((StringTag) t).getInfo());
+      }
+    }
+    assertEquals(Arrays.asList("copy 1", "copy 2", "computation"), strings);
+  }
+
+  /** {@link SourceLnPosTag} takes precedence over {@link LineNumberTag}, so a stale one must not remain. */
+  @Test
+  public void aggregatedCopyWithDifferentPositionTags() {
+    Local tmp = local("tmp", RefType.v("java.lang.Object"));
+    Local o = local("o", RefType.v("java.lang.Object"));
+    add(j.newAssignStmt(tmp, j.newNewExpr(RefType.v("java.lang.Object"))), 1);
+    Unit copy = add(j.newAssignStmt(o, tmp), 2);
+    copy.addTag(new SourceLnPosTag(2, 2, 5, 10));
+    add(j.newReturnStmt(o), 3);
+    assertEquals(2, copy.getJavaSourceStartLineNumber());
+
+    Aggregator.v().transform(body);
+
+    assertEquals(2, body.getUnits().size());
+    assertEquals(1, copy.getJavaSourceStartLineNumber());
+    assertFalse(copy.hasTag(SourceLnPosTag.NAME));
+  }
+
+  @Test
+  public void aggregatedCopyOfComputationWithoutLine() {
+    Local tmp = local("tmp", RefType.v("java.lang.Object"));
+    Local o = local("o", RefType.v("java.lang.Object"));
+    body.getUnits().add(j.newAssignStmt(tmp, j.newNewExpr(RefType.v("java.lang.Object"))));
+    Unit copy = add(j.newAssignStmt(o, tmp), 2);
+    add(j.newReturnStmt(o), 3);
+
+    Aggregator.v().transform(body);
+
+    assertEquals(2, body.getUnits().size());
+    assertEquals(2, copy.getJavaSourceStartLineNumber());
+  }
+
+  @Test
+  public void changedLineOfMethod() {
+    SootMethod method = body.getMethod();
+    add(j.newReturnStmt(IntConstant.v(0)), 5);
+    assertEquals(4, method.getJavaSourceStartLineNumber());
+
+    method.addTag(new LineNumberTag(3));
+    assertEquals(3, method.getJavaSourceStartLineNumber());
+
+    // The line found in the body stays known without the body.
+    method.removeTag(LineNumberTag.NAME);
+    method.releaseActiveBody();
+    assertEquals(4, method.getJavaSourceStartLineNumber());
   }
 
   @Test

@@ -851,16 +851,22 @@ public class SootMethod extends AbstractHost implements ClassMember, MethodOrMet
 
   @Override
   public int getJavaSourceStartLineNumber() {
-    super.getJavaSourceStartLineNumber();
-    // search statements for first line number
-    if (line == -1 && hasActiveBody()) {
-      for (Unit u : getActiveBody().getUnits()) {
-        int l = u.getJavaSourceStartLineNumber();
-        if (l > -1) {
-          // store l-1, as method header is usually one line before
-          // 1st statement
-          line = l - 1;
-          break;
+    int tagLine = super.getJavaSourceStartLineNumber();
+    if (tagLine != -1) {
+      return tagLine;
+    }
+    if (line <= 0) {
+      line = -1;
+      // search statements for first line number
+      if (hasActiveBody()) {
+        for (Unit u : getActiveBody().getUnits()) {
+          int l = u.getJavaSourceStartLineNumber();
+          if (l > -1) {
+            // store l-1, as method header is usually one line before
+            // 1st statement
+            line = l - 1;
+            break;
+          }
         }
       }
     }
