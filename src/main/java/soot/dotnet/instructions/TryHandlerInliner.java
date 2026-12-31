@@ -26,6 +26,12 @@ import soot.jimple.ReturnVoidStmt;
  * Jimple only knows catch handlers. Thus, finally and fault blocks are copied: for the exceptional path into a handler that
  * throws the exception again, and in case of a finally block also to every path that leaves the try block normally. The
  * copies are placed behind the try block, so that they are not guarded by the handler themselves.
+ *
+ * <p>
+ * Limitation: The runtime searches the handler, including the evaluation of exception filters, before it executes any
+ * finally or fault block. Here, the blocks are executed while the exception propagates, i.e. before the filters of
+ * enclosing try blocks are evaluated. A filter observes the side effects of the inner blocks, and may thus have another
+ * result.
  */
 class TryHandlerInliner {
   private final DotnetBody dotnetBody;

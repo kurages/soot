@@ -241,5 +241,187 @@ namespace Soot.SystemTest.Dotnet
                 Log("f");
             }
         }
+
+        /// <summary>The inner catch block handles the exception, the outer one must not see it.</summary>
+        public static void CaughtInside(int x)
+        {
+            try
+            {
+                try
+                {
+                    Log("t");
+                    if (x == 1)
+                    {
+                        throw new System.InvalidOperationException();
+                    }
+
+                    if (x == 2)
+                    {
+                        throw new System.ArgumentException();
+                    }
+                }
+                catch (System.InvalidOperationException)
+                {
+                    Log("c");
+                }
+                finally
+                {
+                    Log("f");
+                }
+
+                Log("i");
+            }
+            catch (System.Exception)
+            {
+                Log("o");
+            }
+            finally
+            {
+                Log("g");
+            }
+
+            Log("e");
+        }
+
+        /// <summary>The exception of the finally block replaces the one of the try block.</summary>
+        public static void FinallyThrows(int x)
+        {
+            try
+            {
+                try
+                {
+                    Log("t");
+                    if (x == 1)
+                    {
+                        throw new System.InvalidOperationException();
+                    }
+
+                    if (x == 2)
+                    {
+                        return;
+                    }
+                }
+                finally
+                {
+                    Log("f");
+                    if (x < 3)
+                    {
+                        throw new System.ArgumentException();
+                    }
+                }
+
+                Log("i");
+            }
+            catch (System.InvalidOperationException)
+            {
+                Log("c");
+            }
+            catch (System.ArgumentException)
+            {
+                Log("a");
+            }
+            finally
+            {
+                Log("g");
+            }
+
+            Log("e");
+        }
+
+        public static void CatchThrows(int x)
+        {
+            try
+            {
+                try
+                {
+                    Log("t");
+                    throw new System.InvalidOperationException();
+                }
+                catch (System.InvalidOperationException)
+                {
+                    Log("c");
+                    if (x == 1)
+                    {
+                        throw;
+                    }
+
+                    if (x == 2)
+                    {
+                        throw new System.ArgumentException();
+                    }
+                }
+                finally
+                {
+                    Log("f");
+                }
+
+                Log("i");
+            }
+            finally
+            {
+                Log("g");
+            }
+
+            Log("e");
+        }
+
+        /// <summary>The copied finally block has jumps and handlers; the try block leaves several blocks at once.</summary>
+        public static void BranchesInFinally(int x)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                try
+                {
+                    try
+                    {
+                        Log("t");
+                        if (i == x)
+                        {
+                            break;
+                        }
+
+                        if (x == 5)
+                        {
+                            throw new System.InvalidOperationException();
+                        }
+
+                        if (x == 6)
+                        {
+                            return;
+                        }
+                    }
+                    finally
+                    {
+                        for (int j = 0; j < 2; j++)
+                        {
+                            try
+                            {
+                                if (j == 0)
+                                {
+                                    continue;
+                                }
+
+                                Log("a");
+                                throw new System.ArgumentException();
+                            }
+                            catch (System.ArgumentException)
+                            {
+                                Log("b");
+                            }
+                            finally
+                            {
+                                Log("f");
+                            }
+                        }
+                    }
+                }
+                finally
+                {
+                    Log("g");
+                }
+            }
+
+            Log("e");
+        }
     }
 }
